@@ -124,6 +124,8 @@ body:not([dir="rtl"]) .search-input{padding:11px 16px 11px 42px;}
 .apps-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;}
 @media(max-width:900px){.apps-grid{grid-template-columns:repeat(2,1fr);}}
 @media(max-width:580px){.apps-grid{grid-template-columns:1fr;}}
+.picks-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px;padding:10px 16px;border:1px solid var(--gold-border);border-radius:var(--r);background:var(--gold-dim);color:var(--gold2);font-size:14px;font-weight:700;}
+.picks-bar button{background:none;border:1px solid var(--gold-border);border-radius:20px;color:var(--gold2);padding:6px 14px;font:inherit;font-size:12px;cursor:pointer;white-space:nowrap;}
 .no-results{grid-column:1/-1;text-align:center;padding:40px;color:var(--text3);font-size:14px;}
 
 .app-card{background:var(--bg3);border:1px solid rgba(255,255,255,0.06);border-radius:var(--r2);overflow:hidden;transition:border-color 0.2s,transform 0.2s,box-shadow 0.2s;cursor:pointer;display:flex;flex-direction:column;position:relative;}
@@ -469,7 +471,7 @@ var LANGS = {
     nl_apps:'אפליקציות',nl_cats:'קטגוריות',nl_submit:'הגש אפליקציה',nl_about:'אודות',
     free:'חינמי',comingSoon:'בקרוב',openApp:'פתח אפליקציה',comingStore:'בקרוב בחנות',
     features:'תכונות עיקריות',screenshots:'צילומי מסך',screenshotsSoon:'צילומי מסך בקרוב — פתח את האפליקציה לראות!',
-    ratings:'דירוגים וביקורות',rateThis:'דרג אפליקציה זו:',writeReview:'כתוב ביקורת (אופציונלי)...',
+    ratings:'דירוגים וביקורות',myRating:'הדירוג שלי',rateLocal:'הדירוג נשמר רק אצלך במכשיר.',nestyPicks:'הבחירות של נסטי: ',clearPicks:'נקה',rateThis:'דרג אפליקציה זו:',writeReview:'כתוב ביקורת (אופציונלי)...',
     submitReview:'שלח',comingStoreBtn:'🏪 בקרוב בחנות Google Play',
     shareApp:'שתף',notifyMe:'עדכן אותי בהשקה',
     notifyPh:'הכנס מייל לקבלת עדכון...',notifyBtn:'עדכן אותי',notifyDone:'✅ נרשמת בהצלחה!',
@@ -502,7 +504,7 @@ var LANGS = {
     nl_apps:'Apps',nl_cats:'Categories',nl_submit:'Submit App',nl_about:'About',
     free:'Free',comingSoon:'Coming Soon',openApp:'Open App',comingStore:'Coming to Store',
     features:'Key Features',screenshots:'Screenshots',screenshotsSoon:'Screenshots coming soon — open the app to see it in action!',
-    ratings:'Ratings & Reviews',rateThis:'Rate this app:',writeReview:'Write a review (optional)...',
+    ratings:'Ratings & Reviews',myRating:'My rating',rateLocal:'Your rating is kept only on this device.',nestyPicks:'Nesty’s picks: ',clearPicks:'Clear',rateThis:'Rate this app:',writeReview:'Write a review (optional)...',
     submitReview:'Submit',comingStoreBtn:'🏪 Coming to Google Play Soon',
     shareApp:'Share',notifyMe:'Notify me at launch',
     notifyPh:'Enter email for updates...',notifyBtn:'Notify Me',notifyDone:'✅ You\'re on the list!',
@@ -535,7 +537,7 @@ var LANGS = {
     nl_apps:'Приложения',nl_cats:'Категории',nl_submit:'Отправить',nl_about:'О нас',
     free:'Бесплатно',comingSoon:'Скоро',openApp:'Открыть',comingStore:'Скоро в магазине',
     features:'Основные функции',screenshots:'Скриншоты',screenshotsSoon:'Скриншоты скоро — откройте приложение чтобы увидеть!',
-    ratings:'Оценки и отзывы',rateThis:'Оцените приложение:',writeReview:'Написать отзыв (необязательно)...',
+    ratings:'Оценки и отзывы',myRating:'Моя оценка',rateLocal:'Оценка хранится только на этом устройстве.',nestyPicks:'Подборка Нести: ',clearPicks:'Сбросить',rateThis:'Оцените приложение:',writeReview:'Написать отзыв (необязательно)...',
     submitReview:'Отправить',comingStoreBtn:'🏪 Скоро в Google Play',
     shareApp:'Поделиться',notifyMe:'Уведомить при запуске',
     notifyPh:'Email для уведомления...',notifyBtn:'Уведомить',notifyDone:'✅ Вы в списке!',
@@ -568,7 +570,7 @@ var LANGS = {
     nl_apps:'Apps',nl_cats:'Categorías',nl_submit:'Enviar',nl_about:'Acerca',
     free:'Gratis',comingSoon:'Próximamente',openApp:'Abrir App',comingStore:'Próximamente',
     features:'Características',screenshots:'Capturas',screenshotsSoon:'Capturas próximamente — ¡abre la app para verla en acción!',
-    ratings:'Valoraciones y reseñas',rateThis:'Valora esta app:',writeReview:'Escribe una reseña (opcional)...',
+    ratings:'Valoraciones y reseñas',myRating:'Mi nota',rateLocal:'Tu valoración se guarda solo en este dispositivo.',nestyPicks:'Selección de Nesty: ',clearPicks:'Borrar',rateThis:'Valora esta app:',writeReview:'Escribe una reseña (opcional)...',
     submitReview:'Enviar',comingStoreBtn:'🏪 Próximamente en Google Play',
     shareApp:'Compartir',notifyMe:'Notificarme al lanzar',
     notifyPh:'Email para notificación...',notifyBtn:'Notificarme',notifyDone:'✅ ¡Estás en la lista!',
@@ -601,7 +603,7 @@ var LANGS = {
     nl_apps:'التطبيقات',nl_cats:'الفئات',nl_submit:'إرسال',nl_about:'عن',
     free:'مجاني',comingSoon:'قريباً',openApp:'فتح التطبيق',comingStore:'قريباً في المتجر',
     features:'الميزات الرئيسية',screenshots:'لقطات الشاشة',screenshotsSoon:'لقطات الشاشة قريباً!',
-    ratings:'التقييمات والمراجعات',rateThis:'قيّم هذا التطبيق:',writeReview:'اكتب مراجعة (اختياري)...',
+    ratings:'التقييمات والمراجعات',myRating:'تقييمي',rateLocal:'يُحفظ تقييمك على هذا الجهاز فقط.',nestyPicks:'اختيارات نستي: ',clearPicks:'مسح',rateThis:'قيّم هذا التطبيق:',writeReview:'اكتب مراجعة (اختياري)...',
     submitReview:'إرسال',comingStoreBtn:'🏪 قريباً في Google Play',
     shareApp:'مشاركة',notifyMe:'أشعرني عند الإطلاق',
     notifyPh:'البريد الإلكتروني...',notifyBtn:'أشعرني',notifyDone:'✅ تم التسجيل!',
@@ -638,32 +640,29 @@ var APPS = [
     url:'https://trapnest.pages.dev',
     badge:'new',
     category:'game',
-    rating:0, ratingCount:0,
     btnColor:'#E2A93B',btnTextColor:'#000',
   },
   {
-    id:'boltnest',
-    emoji:'🤖',
-    heroColor:'linear-gradient(135deg,#0B0B0C 0%,#1C3A1E 100%)',
-    heroImg:'pics-home/boltnest.webp',
-    name:{he:'BoltNest — מלחמת הברגים',en:'BoltNest',ru:'BoltNest',es:'BoltNest',ar:'BoltNest'},
+    id:'beginkaplan',
+    emoji:'🚦',
+    heroColor:'linear-gradient(135deg,#0B0B0C 0%,#2A2040 100%)',
+    heroImg:'pics-home/beginkaplan.webp',
+    name:{he:'בגין פינת קפלן',en:'Begin Corner Kaplan',ru:'Бегин угол Каплан',es:'Begin esquina Kaplan',ar:'بيغن زاوية كابلان'},
     cat:{he:'🎮 משחק',en:'🎮 Game',ru:'🎮 Игра',es:'🎮 Juego',ar:'🎮 لعبة'},
     tag:{he:'משחק',en:'Game',ru:'Игра',es:'Juego',ar:'لعبة'},
     tagColor:'#8B5CF61F',tagTextColor:'#8B5CF6',
-    desc:{he:'הרובוטים השתלטו על הג׳ונגל, ואתה מחזיר אותם לברגים. משחק ירי בסגנון האולמות של פעם: משחררים שבויים, זורקים רימונים ומשדרגים את הנשק.',en:'Robots took over the jungle. Turn them back into bolts! An old-school arcade shooter: free the captives, throw grenades and upgrade your weapons.',ru:'Роботы захватили джунгли — разберите их на болты! Аркадный шутер в старом стиле: освобождайте пленных и улучшайте оружие.',es:'Los robots tomaron la selva: ¡conviértelos en tornillos! Un shooter de la vieja escuela con rehenes, granadas y mejoras.',ar:'استولت الروبوتات على الأدغال، فأعدها إلى براغي! لعبة تصويب كلاسيكية: حرر الأسرى وارمِ القنابل وطوّر سلاحك.'},
+    desc:{he:'צומת אחד, שני מחנות, אפס סבלנות. אתה מפקד הגזרה, וכולם נותנים לך הוראות הפוכות. ובמצב השני: שוטר פרש שמנסה להושיב את כולם לקפה. סאטירה על כולנו: שני הצדדים מקבלים אותם מספרים ואותן בדיחות, וכל הדמויות מומצאות.',en:'One junction, two camps, zero patience. You command the sector while everyone gives you opposite orders, or ride as a mounted officer trying to sit both sides down for coffee. Satire about all of us; every character is invented. In Hebrew only.',ru:'Один перекрёсток, два лагеря, ноль терпения. Вы командуете участком, и все дают противоположные приказы. Сатира о всех нас, персонажи вымышлены. Только на иврите.',es:'Un cruce, dos bandos, cero paciencia. Tú mandas el sector y todos te dan órdenes opuestas. Sátira sobre todos nosotros, con personajes inventados. Solo en hebreo.',ar:'مفترق واحد ومعسكران وصفر صبر. أنت قائد القطاع والجميع يعطيك أوامر متناقضة. سخرية من الجميع وكل الشخصيات خيالية. بالعبرية فقط.'},
     features:[
-      {icon:'🛒',he:'חנות שדרוגים (במטבעות מהמשחק)',en:'Upgrade shop (in-game coins)',ru:'Магазин улучшений (игровые монеты)',es:'Tienda de mejoras (monedas del juego)',ar:'متجر ترقيات (بعملات اللعبة)'},
-      {icon:'📅',he:'אתגר יומי',en:'Daily challenge',ru:'Ежедневное испытание',es:'Reto diario',ar:'تحدٍ يومي'},
-      {icon:'♾️',he:'מצב אינסופי',en:'Endless mode',ru:'Бесконечный режим',es:'Modo infinito',ar:'وضع لا نهائي'},
-      {icon:'🕹️',he:'מצב ארקייד 1987',en:'Arcade 1987 mode',ru:'Режим «Аркада 1987»',es:'Modo Arcade 1987',ar:'وضع أركيد 1987'},
-      {icon:'🏅',he:'29 הישגים',en:'29 achievements',ru:'Достижений: 29',es:'29 logros',ar:'29 إنجازاً'},
+      {icon:'🎖️',he:'מפקד הגזרה: מחליט',en:'Sector commander: you decide',ru:'Командир участка',es:'Comandante: tú decides',ar:'قائد القطاع: أنت تقرر'},
+      {icon:'🐴',he:'השוטר הפרש: 5 משמרות',en:'Mounted officer: 5 shifts',ru:'Конный полицейский: 5 смен',es:'Policía a caballo: 5 turnos',ar:'شرطي خيال: 5 ورديات'},
+      {icon:'📰',he:'20 פרשות',en:'20 affairs',ru:'20 историй',es:'20 casos',ar:'20 قضية'},
+      {icon:'🏅',he:'14 מדליות',en:'14 medals',ru:'14 медалей',es:'14 medallas',ar:'14 ميدالية'},
     ],
-    screenshots:[{src:'pics-a/boltnest-1.webp',w:412,h:860},{src:'pics-a/boltnest-2.webp',w:412,h:860},{src:'pics-a/boltnest-3.webp',w:412,h:860}],
+    screenshots:[{src:'pics-a/beginkaplan-1.webp',w:412,h:860},{src:'pics-a/beginkaplan-2.webp',w:412,h:860},{src:'pics-a/beginkaplan-3.webp',w:412,h:860}],
     type:'free',
-    url:'https://boltnest.pages.dev',
+    url:'https://beginkaplan.pages.dev',
     badge:'new',
     category:'game',
-    rating:0, ratingCount:0,
     btnColor:'#D4AF37',btnTextColor:'#000',
   },
   {
@@ -687,7 +686,30 @@ var APPS = [
     url:'https://clocknest.pages.dev',
     badge:'new',
     category:'edu',
-    rating:0, ratingCount:0,
+    btnColor:'#D4AF37',btnTextColor:'#000',
+  },
+  {
+    id:'boltnest',
+    emoji:'🤖',
+    heroColor:'linear-gradient(135deg,#0B0B0C 0%,#1C3A1E 100%)',
+    heroImg:'pics-home/boltnest.webp',
+    name:{he:'BoltNest — מלחמת הברגים',en:'BoltNest',ru:'BoltNest',es:'BoltNest',ar:'BoltNest'},
+    cat:{he:'🎮 משחק',en:'🎮 Game',ru:'🎮 Игра',es:'🎮 Juego',ar:'🎮 لعبة'},
+    tag:{he:'משחק',en:'Game',ru:'Игра',es:'Juego',ar:'لعبة'},
+    tagColor:'#8B5CF61F',tagTextColor:'#8B5CF6',
+    desc:{he:'הרובוטים השתלטו על הג׳ונגל, ואתה מחזיר אותם לברגים. משחק ירי בסגנון האולמות של פעם: משחררים שבויים, זורקים רימונים ומשדרגים את הנשק.',en:'Robots took over the jungle. Turn them back into bolts! An old-school arcade shooter: free the captives, throw grenades and upgrade your weapons.',ru:'Роботы захватили джунгли — разберите их на болты! Аркадный шутер в старом стиле: освобождайте пленных и улучшайте оружие.',es:'Los robots tomaron la selva: ¡conviértelos en tornillos! Un shooter de la vieja escuela con rehenes, granadas y mejoras.',ar:'استولت الروبوتات على الأدغال، فأعدها إلى براغي! لعبة تصويب كلاسيكية: حرر الأسرى وارمِ القنابل وطوّر سلاحك.'},
+    features:[
+      {icon:'🛒',he:'חנות שדרוגים (במטבעות מהמשחק)',en:'Upgrade shop (in-game coins)',ru:'Магазин улучшений (игровые монеты)',es:'Tienda de mejoras (monedas del juego)',ar:'متجر ترقيات (بعملات اللعبة)'},
+      {icon:'📅',he:'אתגר יומי',en:'Daily challenge',ru:'Ежедневное испытание',es:'Reto diario',ar:'تحدٍ يومي'},
+      {icon:'♾️',he:'מצב אינסופי',en:'Endless mode',ru:'Бесконечный режим',es:'Modo infinito',ar:'وضع لا نهائي'},
+      {icon:'🕹️',he:'מצב ארקייד 1987',en:'Arcade 1987 mode',ru:'Режим «Аркада 1987»',es:'Modo Arcade 1987',ar:'وضع أركيد 1987'},
+      {icon:'🏅',he:'29 הישגים',en:'29 achievements',ru:'Достижений: 29',es:'29 logros',ar:'29 إنجازاً'},
+    ],
+    screenshots:[{src:'pics-a/boltnest-1.webp',w:412,h:860},{src:'pics-a/boltnest-2.webp',w:412,h:860},{src:'pics-a/boltnest-3.webp',w:412,h:860}],
+    type:'free',
+    url:'https://boltnest.pages.dev',
+    badge:'new',
+    category:'game',
     btnColor:'#D4AF37',btnTextColor:'#000',
   },
   {
@@ -712,7 +734,29 @@ var APPS = [
     url:'https://rescuenest.pages.dev',
     badge:'new',
     category:'game',
-    rating:0, ratingCount:0,
+    btnColor:'#D4AF37',btnTextColor:'#000',
+  },
+  {
+    id:'tzadik-nolad',
+    emoji:'🕯️',
+    heroColor:'linear-gradient(135deg,#0B0B0C 0%,#1A1810 100%)',
+    heroImg:'pics-home/tzadik-nolad.webp',
+    name:{he:'צדיק נולד',en:'Tzadik Nolad',ru:'Цадик Нолад',es:'Tzadik Nolad',ar:'تساديك نولاد'},
+    cat:{he:'📱 אפליקציה',en:'📱 App',ru:'📱 Приложение',es:'📱 App',ar:'📱 تطبيق'},
+    tag:{he:'אפליקציה',en:'App',ru:'Приложение',es:'App',ar:'تطبيق'},
+    tagColor:'#D4AF371F',tagTextColor:'#D4AF37',
+    desc:{he:'סידור בשלושה נוסחים, תהילים, 613 מצוות ומדריכים צעד אחר צעד, למי שמתקרב ולמי שכבר בפנים. ללמידה ולליווי, לא תחליף לפסיקת רב.',en:'A siddur in three traditions, Psalms, the 613 commandments and step-by-step guides. For learning and support, not a substitute for a rabbi’s ruling.',ru:'Сидур в трёх традициях, псалмы, 613 заповедей и пошаговые руководства. Интерфейс: иврит, английский, испанский.',es:'Sidur en tres tradiciones, Salmos, los 613 preceptos y guías paso a paso. No sustituye la decisión de un rabino.',ar:'سيدور بثلاث صيغ ومزامير و613 وصية وأدلة خطوة بخطوة. الواجهة بالعبرية والإنجليزية والإسبانية.'},
+    features:[
+      {icon:'📖',he:'סידור: אשכנז, ספרד, עדות המזרח',en:'Siddur in three traditions',ru:'Сидур в трёх традициях',es:'Sidur en tres tradiciones',ar:'سيدور بثلاث صيغ'},
+      {icon:'🎵',he:'תהילים עם חלוקה יומית',en:'Psalms with a daily portion',ru:'Псалмы на каждый день',es:'Salmos diarios',ar:'مزامير يومية'},
+      {icon:'✅',he:'מעקב מצוות אישי',en:'Personal progress',ru:'Личный прогресс',es:'Progreso personal',ar:'تقدم شخصي'},
+      {icon:'🕰️',he:'לוח וזמני היום',en:'Calendar & daily times',ru:'Календарь и время',es:'Calendario y horarios',ar:'تقويم وأوقات اليوم'},
+    ],
+    screenshots:[{src:'pics-a/tzadik-nolad-1.webp',w:412,h:860},{src:'pics-a/tzadik-nolad-2.webp',w:412,h:860},{src:'pics-a/tzadik-nolad-3.webp',w:412,h:860}],
+    type:'free',
+    url:'https://tzadik-nolad.pages.dev',
+    badge:'new',
+    category:'app',
     btnColor:'#D4AF37',btnTextColor:'#000',
   },
   {
@@ -737,31 +781,6 @@ var APPS = [
     url:'https://duonest.pages.dev',
     badge:'new',
     category:'game',
-    rating:0, ratingCount:0,
-    btnColor:'#D4AF37',btnTextColor:'#000',
-  },
-  {
-    id:'tzadik-nolad',
-    emoji:'🕯️',
-    heroColor:'linear-gradient(135deg,#0B0B0C 0%,#1A1810 100%)',
-    heroImg:'pics-home/tzadik-nolad.webp',
-    name:{he:'צדיק נולד',en:'Tzadik Nolad',ru:'Цадик Нолад',es:'Tzadik Nolad',ar:'تساديك نولاد'},
-    cat:{he:'📱 אפליקציה',en:'📱 App',ru:'📱 Приложение',es:'📱 App',ar:'📱 تطبيق'},
-    tag:{he:'אפליקציה',en:'App',ru:'Приложение',es:'App',ar:'تطبيق'},
-    tagColor:'#D4AF371F',tagTextColor:'#D4AF37',
-    desc:{he:'סידור בשלושה נוסחים, תהילים, 613 מצוות ומדריכים צעד אחר צעד, למי שמתקרב ולמי שכבר בפנים. ללמידה ולליווי, לא תחליף לפסיקת רב.',en:'A siddur in three traditions, Psalms, the 613 commandments and step-by-step guides. For learning and support, not a substitute for a rabbi’s ruling.',ru:'Сидур в трёх традициях, псалмы, 613 заповедей и пошаговые руководства. Интерфейс: иврит, английский, испанский.',es:'Sidur en tres tradiciones, Salmos, los 613 preceptos y guías paso a paso. No sustituye la decisión de un rabino.',ar:'سيدور بثلاث صيغ ومزامير و613 وصية وأدلة خطوة بخطوة. الواجهة بالعبرية والإنجليزية والإسبانية.'},
-    features:[
-      {icon:'📖',he:'סידור: אשכנז, ספרד, עדות המזרח',en:'Siddur in three traditions',ru:'Сидур в трёх традициях',es:'Sidur en tres tradiciones',ar:'سيدور بثلاث صيغ'},
-      {icon:'🎵',he:'תהילים עם חלוקה יומית',en:'Psalms with a daily portion',ru:'Псалмы на каждый день',es:'Salmos diarios',ar:'مزامير يومية'},
-      {icon:'✅',he:'מעקב מצוות אישי',en:'Personal progress',ru:'Личный прогресс',es:'Progreso personal',ar:'تقدم شخصي'},
-      {icon:'🕰️',he:'לוח וזמני היום',en:'Calendar & daily times',ru:'Календарь и время',es:'Calendario y horarios',ar:'تقويم وأوقات اليوم'},
-    ],
-    screenshots:[{src:'pics-a/tzadik-nolad-1.webp',w:412,h:860},{src:'pics-a/tzadik-nolad-2.webp',w:412,h:860},{src:'pics-a/tzadik-nolad-3.webp',w:412,h:860}],
-    type:'free',
-    url:'https://tzadik-nolad.pages.dev',
-    badge:'new',
-    category:'app',
-    rating:0, ratingCount:0,
     btnColor:'#D4AF37',btnTextColor:'#000',
   },
   {
@@ -786,7 +805,29 @@ var APPS = [
     url:'https://orbitnest.pages.dev',
     badge:'new',
     category:'game',
-    rating:0, ratingCount:0,
+    btnColor:'#D4AF37',btnTextColor:'#000',
+  },
+  {
+    id:'codenest',
+    emoji:'📜',
+    heroColor:'linear-gradient(135deg,#0B0B0C 0%,#1A1610 100%)',
+    heroImg:'pics-home/codenest.webp',
+    name:{he:'CodeNest — הצופן התנכי',en:'CodeNest — Bible Code',ru:'CodeNest — Библейский код',es:'CodeNest — Código bíblico',ar:'CodeNest — شيفرة التناخ'},
+    cat:{he:'📱 אפליקציה',en:'📱 App',ru:'📱 Приложение',es:'📱 App',ar:'📱 تطبيق'},
+    tag:{he:'אפליקציה',en:'App',ru:'Приложение',es:'App',ar:'تطبيق'},
+    tagColor:'#D4AF371F',tagTextColor:'#D4AF37',
+    desc:{he:'חיפוש דילוגי אותיות בתורה, בתנ״ך ובברית החדשה: שם, מילה או כל אות N. עם מטריצה, גימטריה ובדיקת ביקורת כנה שמראה מה צפוי במקרה.',en:'Search letter skips in the Torah, the Tanakh and the New Testament: a name, a word or every Nth letter. With a matrix, gematria and an honest control test that shows what chance alone would give.',ru:'Поиск буквенных интервалов в Торе, Танахе и Новом Завете. Матрица, гематрия и честная проверка на случайность.',es:'Busca saltos de letras en la Torá, el Tanaj y el Nuevo Testamento. Matriz, guematría y una prueba de control honesta.',ar:'ابحث عن قفزات الحروف في التوراة والتناخ والعهد الجديد، مع مصفوفة وجمّل واختبار صادق للمصادفة.'},
+    features:[
+      {icon:'🔍',he:'חיפוש שם או מילה',en:'Search a name or word',ru:'Поиск имени или слова',es:'Busca un nombre o palabra',ar:'ابحث عن اسم أو كلمة'},
+      {icon:'▦',he:'מטריצה וקריאה אנכית',en:'Matrix view',ru:'Матрица',es:'Matriz',ar:'مصفوفة'},
+      {icon:'⚖️',he:'בדיקת ביקורת',en:'Control test',ru:'Контрольная проверка',es:'Prueba de control',ar:'اختبار مقارنة'},
+      {icon:'🌍',he:'ב-5 שפות',en:'In 5 languages',ru:'На 5 языках',es:'En 5 idiomas',ar:'بخمس لغات'},
+    ],
+    screenshots:[{src:'pics-a/codenest-1.webp',w:412,h:860},{src:'pics-a/codenest-2.webp',w:412,h:860},{src:'pics-a/codenest-3.webp',w:412,h:860}],
+    type:'free',
+    url:'https://codenestapp.pages.dev',
+    badge:'new',
+    category:'app',
     btnColor:'#D4AF37',btnTextColor:'#000',
   },
   {
@@ -811,31 +852,6 @@ var APPS = [
     url:'https://dignest.pages.dev',
     badge:'new',
     category:'game',
-    rating:0, ratingCount:0,
-    btnColor:'#D4AF37',btnTextColor:'#000',
-  },
-  {
-    id:'codenest',
-    emoji:'📜',
-    heroColor:'linear-gradient(135deg,#0B0B0C 0%,#1A1610 100%)',
-    heroImg:'pics-home/codenest.webp',
-    name:{he:'CodeNest — הצופן התנכי',en:'CodeNest — Bible Code',ru:'CodeNest — Библейский код',es:'CodeNest — Código bíblico',ar:'CodeNest — شيفرة التناخ'},
-    cat:{he:'📱 אפליקציה',en:'📱 App',ru:'📱 Приложение',es:'📱 App',ar:'📱 تطبيق'},
-    tag:{he:'אפליקציה',en:'App',ru:'Приложение',es:'App',ar:'تطبيق'},
-    tagColor:'#D4AF371F',tagTextColor:'#D4AF37',
-    desc:{he:'חיפוש דילוגי אותיות בתורה, בתנ״ך ובברית החדשה: שם, מילה או כל אות N. עם מטריצה, גימטריה ובדיקת ביקורת כנה שמראה מה צפוי במקרה.',en:'Search letter skips in the Torah, the Tanakh and the New Testament: a name, a word or every Nth letter. With a matrix, gematria and an honest control test that shows what chance alone would give.',ru:'Поиск буквенных интервалов в Торе, Танахе и Новом Завете. Матрица, гематрия и честная проверка на случайность.',es:'Busca saltos de letras en la Torá, el Tanaj y el Nuevo Testamento. Matriz, guematría y una prueba de control honesta.',ar:'ابحث عن قفزات الحروف في التوراة والتناخ والعهد الجديد، مع مصفوفة وجمّل واختبار صادق للمصادفة.'},
-    features:[
-      {icon:'🔍',he:'חיפוש שם או מילה',en:'Search a name or word',ru:'Поиск имени или слова',es:'Busca un nombre o palabra',ar:'ابحث عن اسم أو كلمة'},
-      {icon:'▦',he:'מטריצה וקריאה אנכית',en:'Matrix view',ru:'Матрица',es:'Matriz',ar:'مصفوفة'},
-      {icon:'⚖️',he:'בדיקת ביקורת',en:'Control test',ru:'Контрольная проверка',es:'Prueba de control',ar:'اختبار مقارنة'},
-      {icon:'🌍',he:'ב-5 שפות',en:'In 5 languages',ru:'На 5 языках',es:'En 5 idiomas',ar:'بخمس لغات'},
-    ],
-    screenshots:[{src:'pics-a/codenest-1.webp',w:412,h:860},{src:'pics-a/codenest-2.webp',w:412,h:860},{src:'pics-a/codenest-3.webp',w:412,h:860}],
-    type:'free',
-    url:'https://codenestapp.pages.dev',
-    badge:'new',
-    category:'app',
-    rating:0, ratingCount:0,
     btnColor:'#D4AF37',btnTextColor:'#000',
   },
   {
@@ -860,31 +876,6 @@ var APPS = [
     url:'https://snakenest.pages.dev',
     badge:'new',
     category:'game',
-    rating:0, ratingCount:0,
-    btnColor:'#D4AF37',btnTextColor:'#000',
-  },
-  {
-    id:'arcade3d',
-    emoji:'🕹️',
-    heroColor:'linear-gradient(135deg,#0B0B0C 0%,#1A1430 100%)',
-    heroImg:'pics-home/arcade3d.webp',
-    name:{he:'AppNest 3D Arcade — כל משחקי התלת־ממד',en:'AppNest 3D Arcade',ru:'AppNest 3D Arcade',es:'AppNest 3D Arcade',ar:'AppNest 3D Arcade'},
-    cat:{he:'🎮 משחק',en:'🎮 Game',ru:'🎮 Игра',es:'🎮 Juego',ar:'🎮 لعبة'},
-    tag:{he:'משחק',en:'Game',ru:'Игра',es:'Juego',ar:'لعبة'},
-    tagColor:'#8B5CF61F',tagTextColor:'#8B5CF6',
-    desc:{he:'כל משחקי התלת־ממד של AppNest במקום אחד: צוללות, צפרדע, מלצר, חלל, קנגורו, תרנגולות ופוקר. ארנק מטבעות אחד לכולם.',en:'All of AppNest’s 3D games in one place: ships, frog, waiter, space, kangaroo, chickens and poker. One coin wallet for them all.',ru:'Все 3D-игры AppNest в одном месте: корабли, лягушка, официант, космос, кенгуру, куры и покер.',es:'Todos los juegos 3D de AppNest juntos: barcos, rana, camarero, espacio, canguro, gallinas y póker.',ar:'كل ألعاب AppNest ثلاثية الأبعاد في مكان واحد: سفن وضفدع ونادل وفضاء وكنغر ودجاج وبوكر.'},
-    features:[
-      {icon:'🎮',he:'תלת־ממד מלא',en:'Full 3D',ru:'Полное 3D',es:'3D completo',ar:'ثلاثي الأبعاد بالكامل'},
-      {icon:'🌐',he:'אונליין עם חברים',en:'Online with friends',ru:'Онлайн с друзьями',es:'En línea con amigos',ar:'أونلاين مع الأصدقاء'},
-      {icon:'📅',he:'אתגר יומי',en:'Daily challenge',ru:'Ежедневное испытание',es:'Reto diario',ar:'تحدٍ يومي'},
-      {icon:'🛒',he:'חנות שדרוגים (במטבעות מהמשחק)',en:'Upgrade shop (in-game coins)',ru:'Магазин улучшений (игровые монеты)',es:'Tienda de mejoras (monedas del juego)',ar:'متجر ترقيات (بعملات اللعبة)'},
-    ],
-    screenshots:[{src:'pics-a/arcade3d-1.webp',w:412,h:860}],
-    type:'free',
-    url:'https://appnest-3d-arcade-collection.pages.dev',
-    badge:'new',
-    category:'game',
-    rating:0, ratingCount:0,
     btnColor:'#D4AF37',btnTextColor:'#000',
   },
   {
@@ -908,7 +899,29 @@ var APPS = [
     url:'https://mythoughtsnest.pages.dev',
     badge:'new',
     category:'app',
-    rating:0, ratingCount:0,
+    btnColor:'#D4AF37',btnTextColor:'#000',
+  },
+  {
+    id:'arcade3d',
+    emoji:'🕹️',
+    heroColor:'linear-gradient(135deg,#0B0B0C 0%,#1A1430 100%)',
+    heroImg:'pics-home/arcade3d.webp',
+    name:{he:'AppNest 3D Arcade — כל משחקי התלת־ממד',en:'AppNest 3D Arcade',ru:'AppNest 3D Arcade',es:'AppNest 3D Arcade',ar:'AppNest 3D Arcade'},
+    cat:{he:'🎮 משחק',en:'🎮 Game',ru:'🎮 Игра',es:'🎮 Juego',ar:'🎮 لعبة'},
+    tag:{he:'משחק',en:'Game',ru:'Игра',es:'Juego',ar:'لعبة'},
+    tagColor:'#8B5CF61F',tagTextColor:'#8B5CF6',
+    desc:{he:'כל משחקי התלת־ממד של AppNest במקום אחד: צוללות, צפרדע, מלצר, חלל, קנגורו, תרנגולות ופוקר. ארנק מטבעות אחד לכולם.',en:'All of AppNest’s 3D games in one place: ships, frog, waiter, space, kangaroo, chickens and poker. One coin wallet for them all.',ru:'Все 3D-игры AppNest в одном месте: корабли, лягушка, официант, космос, кенгуру, куры и покер.',es:'Todos los juegos 3D de AppNest juntos: barcos, rana, camarero, espacio, canguro, gallinas y póker.',ar:'كل ألعاب AppNest ثلاثية الأبعاد في مكان واحد: سفن وضفدع ونادل وفضاء وكنغر ودجاج وبوكر.'},
+    features:[
+      {icon:'🎮',he:'תלת־ממד מלא',en:'Full 3D',ru:'Полное 3D',es:'3D completo',ar:'ثلاثي الأبعاد بالكامل'},
+      {icon:'🌐',he:'אונליין עם חברים',en:'Online with friends',ru:'Онлайн с друзьями',es:'En línea con amigos',ar:'أونلاين مع الأصدقاء'},
+      {icon:'📅',he:'אתגר יומי',en:'Daily challenge',ru:'Ежедневное испытание',es:'Reto diario',ar:'تحدٍ يومي'},
+      {icon:'🛒',he:'חנות שדרוגים (במטבעות מהמשחק)',en:'Upgrade shop (in-game coins)',ru:'Магазин улучшений (игровые монеты)',es:'Tienda de mejoras (monedas del juego)',ar:'متجر ترقيات (بعملات اللعبة)'},
+    ],
+    screenshots:[{src:'pics-a/arcade3d-1.webp',w:412,h:860}],
+    type:'free',
+    url:'https://appnest-3d-arcade-collection.pages.dev',
+    badge:'new',
+    category:'game',
     btnColor:'#D4AF37',btnTextColor:'#000',
   },
   {
@@ -932,7 +945,29 @@ var APPS = [
     url:'https://snipernest.pages.dev',
     badge:'new',
     category:'game',
-    rating:0, ratingCount:0,
+    btnColor:'#D4AF37',btnTextColor:'#000',
+  },
+  {
+    id:'vaultnest',
+    emoji:'🔐',
+    heroColor:'linear-gradient(135deg,#0B0B0C 0%,#1A1608 100%)',
+    heroImg:'pics-home/vaultnest.webp',
+    name:{he:'VaultNest — הכספת שלי',en:'VaultNest — My Vault',ru:'VaultNest — Мой сейф',es:'VaultNest — Mi caja fuerte',ar:'VaultNest — خزنتي'},
+    cat:{he:'📱 אפליקציה',en:'📱 App',ru:'📱 Приложение',es:'📱 App',ar:'📱 تطبيق'},
+    tag:{he:'אפליקציה',en:'App',ru:'Приложение',es:'App',ar:'تطبيق'},
+    tagColor:'#D4AF371F',tagTextColor:'#D4AF37',
+    desc:{he:'כספת מוצפנת לסיסמאות, קודים, מסמכים, פתקים ותמונות. הכול מוצפן ונשמר רק על המכשיר שלך, מאחורי סיסמה אחת.',en:'An encrypted vault for passwords, codes, documents, notes and photos. Everything is encrypted and kept only on your device, behind one password.',ru:'Зашифрованный сейф для паролей, кодов, документов, заметок и фото. Всё хранится только на вашем устройстве.',es:'Una caja fuerte cifrada para contraseñas, códigos, documentos, notas y fotos. Todo queda solo en tu dispositivo.',ar:'خزنة مشفرة لكلمات المرور والرموز والمستندات والصور. كل شيء يبقى على جهازك فقط.'},
+    features:[
+      {icon:'🔒',he:'המידע נשאר על המכשיר',en:'Data stays on your device',ru:'Данные остаются на устройстве',es:'Tus datos quedan en tu dispositivo',ar:'بياناتك تبقى على جهازك'},
+      {icon:'🔑',he:'סיסמה אחת וקוד שחזור',en:'One password & recovery code',ru:'Один пароль и код восстановления',es:'Una contraseña y código de recuperación',ar:'كلمة مرور واحدة ورمز استرداد'},
+      {icon:'🗂️',he:'קבצים ותמונות מוצפנים',en:'Encrypted files & photos',ru:'Зашифрованные файлы и фото',es:'Archivos y fotos cifrados',ar:'ملفات وصور مشفرة'},
+      {icon:'📴',he:'עובד גם בלי אינטרנט',en:'Works offline',ru:'Работает без интернета',es:'Funciona sin internet',ar:'يعمل دون إنترنت'},
+    ],
+    screenshots:[{src:'pics-a/vaultnest-1.webp',w:412,h:860}],
+    type:'free',
+    url:'https://vaultnest-app.pages.dev',
+    badge:'new',
+    category:'app',
     btnColor:'#D4AF37',btnTextColor:'#000',
   },
   {
@@ -957,31 +992,6 @@ var APPS = [
     url:'https://arrownest-el7.pages.dev',
     badge:'new',
     category:'game',
-    rating:0, ratingCount:0,
-    btnColor:'#D4AF37',btnTextColor:'#000',
-  },
-  {
-    id:'vaultnest',
-    emoji:'🔐',
-    heroColor:'linear-gradient(135deg,#0B0B0C 0%,#1A1608 100%)',
-    heroImg:'pics-home/vaultnest.webp',
-    name:{he:'VaultNest — הכספת שלי',en:'VaultNest — My Vault',ru:'VaultNest — Мой сейф',es:'VaultNest — Mi caja fuerte',ar:'VaultNest — خزنتي'},
-    cat:{he:'📱 אפליקציה',en:'📱 App',ru:'📱 Приложение',es:'📱 App',ar:'📱 تطبيق'},
-    tag:{he:'אפליקציה',en:'App',ru:'Приложение',es:'App',ar:'تطبيق'},
-    tagColor:'#D4AF371F',tagTextColor:'#D4AF37',
-    desc:{he:'כספת מוצפנת לסיסמאות, קודים, מסמכים, פתקים ותמונות. הכול מוצפן ונשמר רק על המכשיר שלך, מאחורי סיסמה אחת.',en:'An encrypted vault for passwords, codes, documents, notes and photos. Everything is encrypted and kept only on your device, behind one password.',ru:'Зашифрованный сейф для паролей, кодов, документов, заметок и фото. Всё хранится только на вашем устройстве.',es:'Una caja fuerte cifrada para contraseñas, códigos, documentos, notas y fotos. Todo queda solo en tu dispositivo.',ar:'خزنة مشفرة لكلمات المرور والرموز والمستندات والصور. كل شيء يبقى على جهازك فقط.'},
-    features:[
-      {icon:'🔒',he:'המידע נשאר על המכשיר',en:'Data stays on your device',ru:'Данные остаются на устройстве',es:'Tus datos quedan en tu dispositivo',ar:'بياناتك تبقى على جهازك'},
-      {icon:'🔑',he:'סיסמה אחת וקוד שחזור',en:'One password & recovery code',ru:'Один пароль и код восстановления',es:'Una contraseña y código de recuperación',ar:'كلمة مرور واحدة ورمز استرداد'},
-      {icon:'🗂️',he:'קבצים ותמונות מוצפנים',en:'Encrypted files & photos',ru:'Зашифрованные файлы и фото',es:'Archivos y fotos cifrados',ar:'ملفات وصور مشفرة'},
-      {icon:'📴',he:'עובד גם בלי אינטרנט',en:'Works offline',ru:'Работает без интернета',es:'Funciona sin internet',ar:'يعمل دون إنترنت'},
-    ],
-    screenshots:[{src:'pics-a/vaultnest-1.webp',w:412,h:860}],
-    type:'free',
-    url:'https://vaultnest-app.pages.dev',
-    badge:'new',
-    category:'app',
-    rating:0, ratingCount:0,
     btnColor:'#D4AF37',btnTextColor:'#000',
   },
   {
@@ -1006,31 +1016,6 @@ var APPS = [
     url:'https://nestdefense.pages.dev',
     badge:'new',
     category:'game',
-    rating:0, ratingCount:0,
-    btnColor:'#D4AF37',btnTextColor:'#000',
-  },
-  {
-    id:'spotnest',
-    emoji:'📷',
-    heroColor:'linear-gradient(135deg,#0B0B0C 0%,#1E2A1E 100%)',
-    heroImg:'pics-home/spotnest.webp',
-    name:{he:'SpotNest — עין חדה',en:'SpotNest — Sharp Eye',ru:'SpotNest — Зоркий глаз',es:'SpotNest — Buen ojo',ar:'SpotNest — عين حادة'},
-    cat:{he:'🎮 משחק',en:'🎮 Game',ru:'🎮 Игра',es:'🎮 Juego',ar:'🎮 لعبة'},
-    tag:{he:'משחק',en:'Game',ru:'Игра',es:'Juego',ar:'لعبة'},
-    tagColor:'#8B5CF61F',tagTextColor:'#8B5CF6',
-    desc:{he:'משחק משפחתי בלי נשק: מצלמים חיות בטבע ומחפשים את השובב בתוך הקהל. מצלמה, משקפת ואלבום תמונות משלך.',en:'A family game with no weapons: photograph wild animals and spot the prankster in the crowd. A camera, binoculars and your own album.',ru:'Семейная игра без оружия: фотографируйте животных и ищите шалуна в толпе.',es:'Un juego familiar sin armas: fotografía animales y encuentra al travieso entre la gente.',ar:'لعبة عائلية بلا أسلحة: صوّر الحيوانات وابحث عن المشاغب بين الناس.'},
-    features:[
-      {icon:'🎮',he:'תלת־ממד מלא',en:'Full 3D',ru:'Полное 3D',es:'3D completo',ar:'ثلاثي الأبعاد بالكامل'},
-      {icon:'🛒',he:'חנות שדרוגים (במטבעות מהמשחק)',en:'Upgrade shop (in-game coins)',ru:'Магазин улучшений (игровые монеты)',es:'Tienda de mejoras (monedas del juego)',ar:'متجر ترقيات (بعملات اللعبة)'},
-      {icon:'📅',he:'אתגר יומי',en:'Daily challenge',ru:'Ежедневное испытание',es:'Reto diario',ar:'تحدٍ يومي'},
-      {icon:'🏅',he:'16 הישגים',en:'16 achievements',ru:'Достижений: 16',es:'16 logros',ar:'16 إنجازاً'},
-    ],
-    screenshots:[{src:'pics-a/spotnest-1.webp',w:760,h:380},{src:'pics-a/spotnest-2.webp',w:760,h:380}],
-    type:'free',
-    url:'https://spotnest.pages.dev',
-    badge:'new',
-    category:'game',
-    rating:0, ratingCount:0,
     btnColor:'#D4AF37',btnTextColor:'#000',
   },
   {
@@ -1054,7 +1039,29 @@ var APPS = [
     url:'https://makom-ai.pages.dev',
     badge:'new',
     category:'tool',
-    rating:0, ratingCount:0,
+    btnColor:'#D4AF37',btnTextColor:'#000',
+  },
+  {
+    id:'spotnest',
+    emoji:'📷',
+    heroColor:'linear-gradient(135deg,#0B0B0C 0%,#1E2A1E 100%)',
+    heroImg:'pics-home/spotnest.webp',
+    name:{he:'SpotNest — עין חדה',en:'SpotNest — Sharp Eye',ru:'SpotNest — Зоркий глаз',es:'SpotNest — Buen ojo',ar:'SpotNest — عين حادة'},
+    cat:{he:'🎮 משחק',en:'🎮 Game',ru:'🎮 Игра',es:'🎮 Juego',ar:'🎮 لعبة'},
+    tag:{he:'משחק',en:'Game',ru:'Игра',es:'Juego',ar:'لعبة'},
+    tagColor:'#8B5CF61F',tagTextColor:'#8B5CF6',
+    desc:{he:'משחק משפחתי בלי נשק: מצלמים חיות בטבע ומחפשים את השובב בתוך הקהל. מצלמה, משקפת ואלבום תמונות משלך.',en:'A family game with no weapons: photograph wild animals and spot the prankster in the crowd. A camera, binoculars and your own album.',ru:'Семейная игра без оружия: фотографируйте животных и ищите шалуна в толпе.',es:'Un juego familiar sin armas: fotografía animales y encuentra al travieso entre la gente.',ar:'لعبة عائلية بلا أسلحة: صوّر الحيوانات وابحث عن المشاغب بين الناس.'},
+    features:[
+      {icon:'🎮',he:'תלת־ממד מלא',en:'Full 3D',ru:'Полное 3D',es:'3D completo',ar:'ثلاثي الأبعاد بالكامل'},
+      {icon:'🛒',he:'חנות שדרוגים (במטבעות מהמשחק)',en:'Upgrade shop (in-game coins)',ru:'Магазин улучшений (игровые монеты)',es:'Tienda de mejoras (monedas del juego)',ar:'متجر ترقيات (بعملات اللعبة)'},
+      {icon:'📅',he:'אתגר יומי',en:'Daily challenge',ru:'Ежедневное испытание',es:'Reto diario',ar:'تحدٍ يومي'},
+      {icon:'🏅',he:'16 הישגים',en:'16 achievements',ru:'Достижений: 16',es:'16 logros',ar:'16 إنجازاً'},
+    ],
+    screenshots:[{src:'pics-a/spotnest-1.webp',w:760,h:380},{src:'pics-a/spotnest-2.webp',w:760,h:380}],
+    type:'free',
+    url:'https://spotnest.pages.dev',
+    badge:'new',
+    category:'game',
     btnColor:'#D4AF37',btnTextColor:'#000',
   },
   {
@@ -1079,7 +1086,28 @@ var APPS = [
     url:'https://thinknest-app.pages.dev',
     badge:'new',
     category:'game',
-    rating:0, ratingCount:0,
+    btnColor:'#D4AF37',btnTextColor:'#000',
+  },
+  {
+    id:'vehicle-check-pro',
+    emoji:'🚘',
+    heroColor:'linear-gradient(135deg,#0B0B0C 0%,#1A1A10 100%)',
+    heroImg:'pics-home/vehicle-check-pro.webp',
+    name:{he:'בדיקת רכב Pro',en:'Vehicle Check Pro',ru:'Проверка авто Pro',es:'Revisión de vehículo Pro',ar:'فحص المركبة Pro'},
+    cat:{he:'🔧 כלי',en:'🔧 Tool',ru:'🔧 Инструмент',es:'🔧 Herramienta',ar:'🔧 أداة'},
+    tag:{he:'כלי',en:'Tool',ru:'Инструмент',es:'Herramienta',ar:'أداة'},
+    tagColor:'#22D0D81F',tagTextColor:'#22D0D8',
+    desc:{he:'הדור החדש של בדיקת הרכב: לפי מספר רישוי, שלדה או דגם, עם סריקת לוחית במצלמה, ציון, השוואה בין שני רכבים ונתונים ממשרד התחבורה.',en:'The new generation of our vehicle check: by plate, VIN or model, with plate scanning, a score, a two-car comparison and Israeli Transport Ministry data.',ru:'Новое поколение проверки авто в Израиле: по номеру, VIN или модели, со сканом номера и сравнением.',es:'La nueva generación de la revisión de vehículos en Israel: por matrícula, bastidor o modelo, con comparación.',ar:'الجيل الجديد من فحص المركبات في إسرائيل: برقم اللوحة أو الشاصي أو الطراز، مع مقارنة.'},
+    features:[
+      {icon:'🔢',he:'מספר רישוי, שלדה או דגם',en:'Plate, VIN or model',ru:'Номер, VIN или модель',es:'Matrícula, bastidor o modelo',ar:'لوحة أو شاصي أو طراز'},
+      {icon:'📷',he:'סריקת לוחית',en:'Scan the plate',ru:'Скан номера',es:'Escanea la matrícula',ar:'مسح اللوحة'},
+      {icon:'⚖️',he:'השוואת רכבים',en:'Compare cars',ru:'Сравнение авто',es:'Compara coches',ar:'مقارنة السيارات'},
+    ],
+    screenshots:[{src:'pics-a/vehicle-check-pro-1.webp',w:412,h:860},{src:'pics-a/vehicle-check-pro-2.webp',w:412,h:860}],
+    type:'free',
+    url:'https://vehicle-check-pro.pages.dev',
+    badge:'new',
+    category:'tool',
     btnColor:'#D4AF37',btnTextColor:'#000',
   },
   {
@@ -1104,30 +1132,6 @@ var APPS = [
     url:'https://sportnest.pages.dev',
     badge:'new',
     category:'game',
-    rating:0, ratingCount:0,
-    btnColor:'#D4AF37',btnTextColor:'#000',
-  },
-  {
-    id:'vehicle-check-pro',
-    emoji:'🚘',
-    heroColor:'linear-gradient(135deg,#0B0B0C 0%,#1A1A10 100%)',
-    heroImg:'pics-home/vehicle-check-pro.webp',
-    name:{he:'בדיקת רכב Pro',en:'Vehicle Check Pro',ru:'Проверка авто Pro',es:'Revisión de vehículo Pro',ar:'فحص المركبة Pro'},
-    cat:{he:'🔧 כלי',en:'🔧 Tool',ru:'🔧 Инструмент',es:'🔧 Herramienta',ar:'🔧 أداة'},
-    tag:{he:'כלי',en:'Tool',ru:'Инструмент',es:'Herramienta',ar:'أداة'},
-    tagColor:'#22D0D81F',tagTextColor:'#22D0D8',
-    desc:{he:'הדור החדש של בדיקת הרכב: לפי מספר רישוי, שלדה או דגם, עם סריקת לוחית במצלמה, ציון, השוואה בין שני רכבים ונתונים ממשרד התחבורה.',en:'The new generation of our vehicle check: by plate, VIN or model, with plate scanning, a score, a two-car comparison and Israeli Transport Ministry data.',ru:'Новое поколение проверки авто в Израиле: по номеру, VIN или модели, со сканом номера и сравнением.',es:'La nueva generación de la revisión de vehículos en Israel: por matrícula, bastidor o modelo, con comparación.',ar:'الجيل الجديد من فحص المركبات في إسرائيل: برقم اللوحة أو الشاصي أو الطراز، مع مقارنة.'},
-    features:[
-      {icon:'🔢',he:'מספר רישוי, שלדה או דגם',en:'Plate, VIN or model',ru:'Номер, VIN или модель',es:'Matrícula, bastidor o modelo',ar:'لوحة أو شاصي أو طراز'},
-      {icon:'📷',he:'סריקת לוחית',en:'Scan the plate',ru:'Скан номера',es:'Escanea la matrícula',ar:'مسح اللوحة'},
-      {icon:'⚖️',he:'השוואת רכבים',en:'Compare cars',ru:'Сравнение авто',es:'Compara coches',ar:'مقارنة السيارات'},
-    ],
-    screenshots:[{src:'pics-a/vehicle-check-pro-1.webp',w:412,h:860},{src:'pics-a/vehicle-check-pro-2.webp',w:412,h:860}],
-    type:'free',
-    url:'https://vehicle-check-pro.pages.dev',
-    badge:'new',
-    category:'tool',
-    rating:0, ratingCount:0,
     btnColor:'#D4AF37',btnTextColor:'#000',
   },
   {
@@ -1152,31 +1156,6 @@ var APPS = [
     url:'https://cuenest.pages.dev',
     badge:'new',
     category:'game',
-    rating:0, ratingCount:0,
-    btnColor:'#D4AF37',btnTextColor:'#000',
-  },
-  {
-    id:'puzzlenest',
-    emoji:'🧩',
-    heroColor:'linear-gradient(135deg,#0B0B0C 0%,#2A3A5A 100%)',
-    heroImg:'pics-home/puzzlenest.webp',
-    name:{he:'PuzzleNest — 22 משחקי פאזל',en:'PuzzleNest — 22 Puzzle Games',ru:'PuzzleNest — 22 головоломки',es:'PuzzleNest — 22 juegos de puzles',ar:'PuzzleNest — 22 لعبة ألغاز'},
-    cat:{he:'🎮 משחק',en:'🎮 Game',ru:'🎮 Игра',es:'🎮 Juego',ar:'🎮 لعبة'},
-    tag:{he:'משחק',en:'Game',ru:'Игра',es:'Juego',ar:'لعبة'},
-    tagColor:'#8B5CF61F',tagTextColor:'#8B5CF6',
-    desc:{he:'חניון פקוק, מיון מים, ברגים, סודוקו, צינורות, טנגרם, שולה המוקשים ועוד. 22 משחקים, ובכל אחד 200 שלבים.',en:'Parking jam, water sort, screws, sudoku, pipes, tangram, minesweeper and more. 22 games with 200 levels in each.',ru:'Парковка, сортировка воды, болты, судоку, трубы, танграм, сапёр и другие. 22 игры по 200 уровней.',es:'Atasco, ordenar agua, tornillos, sudoku, tuberías, tangram, buscaminas y más. 22 juegos con 200 niveles cada uno.',ar:'موقف مزدحم وفرز الماء وبراغٍ وسودوكو وأنابيب وتانغرام وكاسحة ألغام والمزيد. 22 لعبة وفي كل منها 200 مرحلة.'},
-    features:[
-      {icon:'🗺️',he:'4,400 שלבים',en:'4,400 levels',ru:'Уровней: 4,400',es:'4,400 niveles',ar:'4,400 مرحلة'},
-      {icon:'📅',he:'אתגר יומי',en:'Daily challenge',ru:'Ежедневное испытание',es:'Reto diario',ar:'تحدٍ يومي'},
-      {icon:'🃏',he:'אלבום קלפים',en:'Card album',ru:'Альбом карточек',es:'Álbum de cartas',ar:'ألبوم بطاقات'},
-      {icon:'💡',he:'רמזים וביטול מהלך',en:'Hints & undo',ru:'Подсказки и отмена',es:'Pistas y deshacer',ar:'تلميحات وتراجع'},
-    ],
-    screenshots:[{src:'pics-a/puzzlenest-1.webp',w:412,h:860},{src:'pics-a/puzzlenest-2.webp',w:412,h:860},{src:'pics-a/puzzlenest-3.webp',w:412,h:860}],
-    type:'free',
-    url:'https://puzzlenest.pages.dev',
-    badge:'new',
-    category:'game',
-    rating:0, ratingCount:0,
     btnColor:'#D4AF37',btnTextColor:'#000',
   },
   {
@@ -1200,7 +1179,29 @@ var APPS = [
     url:'https://collagenest.pages.dev',
     badge:'',
     category:'tool',
-    rating:0, ratingCount:0,
+    btnColor:'#D4AF37',btnTextColor:'#000',
+  },
+  {
+    id:'puzzlenest',
+    emoji:'🧩',
+    heroColor:'linear-gradient(135deg,#0B0B0C 0%,#2A3A5A 100%)',
+    heroImg:'pics-home/puzzlenest.webp',
+    name:{he:'PuzzleNest — 22 משחקי פאזל',en:'PuzzleNest — 22 Puzzle Games',ru:'PuzzleNest — 22 головоломки',es:'PuzzleNest — 22 juegos de puzles',ar:'PuzzleNest — 22 لعبة ألغاز'},
+    cat:{he:'🎮 משחק',en:'🎮 Game',ru:'🎮 Игра',es:'🎮 Juego',ar:'🎮 لعبة'},
+    tag:{he:'משחק',en:'Game',ru:'Игра',es:'Juego',ar:'لعبة'},
+    tagColor:'#8B5CF61F',tagTextColor:'#8B5CF6',
+    desc:{he:'חניון פקוק, מיון מים, ברגים, סודוקו, צינורות, טנגרם, שולה המוקשים ועוד. 22 משחקים, ובכל אחד 200 שלבים.',en:'Parking jam, water sort, screws, sudoku, pipes, tangram, minesweeper and more. 22 games with 200 levels in each.',ru:'Парковка, сортировка воды, болты, судоку, трубы, танграм, сапёр и другие. 22 игры по 200 уровней.',es:'Atasco, ordenar agua, tornillos, sudoku, tuberías, tangram, buscaminas y más. 22 juegos con 200 niveles cada uno.',ar:'موقف مزدحم وفرز الماء وبراغٍ وسودوكو وأنابيب وتانغرام وكاسحة ألغام والمزيد. 22 لعبة وفي كل منها 200 مرحلة.'},
+    features:[
+      {icon:'🗺️',he:'4,400 שלבים',en:'4,400 levels',ru:'Уровней: 4,400',es:'4,400 niveles',ar:'4,400 مرحلة'},
+      {icon:'📅',he:'אתגר יומי',en:'Daily challenge',ru:'Ежедневное испытание',es:'Reto diario',ar:'تحدٍ يومي'},
+      {icon:'🃏',he:'אלבום קלפים',en:'Card album',ru:'Альбом карточек',es:'Álbum de cartas',ar:'ألبوم بطاقات'},
+      {icon:'💡',he:'רמזים וביטול מהלך',en:'Hints & undo',ru:'Подсказки и отмена',es:'Pistas y deshacer',ar:'تلميحات وتراجع'},
+    ],
+    screenshots:[{src:'pics-a/puzzlenest-1.webp',w:412,h:860},{src:'pics-a/puzzlenest-2.webp',w:412,h:860},{src:'pics-a/puzzlenest-3.webp',w:412,h:860}],
+    type:'free',
+    url:'https://puzzlenest.pages.dev',
+    badge:'new',
+    category:'game',
     btnColor:'#D4AF37',btnTextColor:'#000',
   },
   {
@@ -1225,31 +1226,6 @@ var APPS = [
     url:'https://familynest-app.pages.dev',
     badge:'new',
     category:'game',
-    rating:0, ratingCount:0,
-    btnColor:'#D4AF37',btnTextColor:'#000',
-  },
-  {
-    id:'tycoonnest',
-    emoji:'🏙️',
-    heroColor:'linear-gradient(135deg,#0B0B0C 0%,#1E2A3A 100%)',
-    heroImg:'pics-home/tycoonnest.webp',
-    name:{he:'TycoonNest — טייקון',en:'TycoonNest',ru:'TycoonNest',es:'TycoonNest',ar:'TycoonNest'},
-    cat:{he:'🎮 משחק',en:'🎮 Game',ru:'🎮 Игра',es:'🎮 Juego',ar:'🎮 لعبة'},
-    tag:{he:'משחק',en:'Game',ru:'Игра',es:'Juego',ar:'لعبة'},
-    tagColor:'#8B5CF61F',tagTextColor:'#8B5CF6',
-    desc:{he:'קונים, בונים ומתעשרים. משחק נדל״ן קלאסי על שלושה לוחות: ישראל, ערי העולם וממלכת הקן. 2 עד 6 שחקנים.',en:'Buy, build and get rich. A classic property game on three boards: Israel, world cities and the Nest kingdom. 2 to 6 players.',ru:'Покупай, строй, богатей. Классическая игра в недвижимость на трёх полях. От 2 до 6 игроков.',es:'Compra, construye y hazte rico. Juego inmobiliario clásico en tres tableros. De 2 a 6 jugadores.',ar:'اشترِ وابنِ واغتنِ. لعبة عقارات كلاسيكية على ثلاث لوحات. من 2 إلى 6 لاعبين.'},
-    features:[
-      {icon:'🤖',he:'מול המחשב',en:'Vs. computer',ru:'Против компьютера',es:'Contra la máquina',ar:'ضد الحاسوب'},
-      {icon:'📱',he:'כמה שחקנים בטלפון אחד',en:'Several players on one phone',ru:'Вместе на одном телефоне',es:'Varios en un móvil',ar:'عدة لاعبين على هاتف واحد'},
-      {icon:'🌐',he:'אונליין עם חברים',en:'Online with friends',ru:'Онлайн с друзьями',es:'En línea con amigos',ar:'أونلاين مع الأصدقاء'},
-      {icon:'🎙️',he:'דיבור בזמן המשחק',en:'Talk while you play',ru:'Голос во время игры',es:'Habla mientras juegas',ar:'تحدث أثناء اللعب'},
-    ],
-    screenshots:[{src:'pics-a/tycoonnest-1.webp',w:412,h:860},{src:'pics-a/tycoonnest-2.webp',w:412,h:860}],
-    type:'free',
-    url:'https://tycoonnest.pages.dev',
-    badge:'new',
-    category:'game',
-    rating:0, ratingCount:0,
     btnColor:'#D4AF37',btnTextColor:'#000',
   },
   {
@@ -1281,8 +1257,30 @@ var APPS = [
     url:'https://lo-shachachti.pages.dev',
     badge:'',
     category:'app',
-    rating:4.8, ratingCount:24,
     btnColor:'#6366f1',btnTextColor:'#fff',
+  },
+  {
+    id:'tycoonnest',
+    emoji:'🏙️',
+    heroColor:'linear-gradient(135deg,#0B0B0C 0%,#1E2A3A 100%)',
+    heroImg:'pics-home/tycoonnest.webp',
+    name:{he:'TycoonNest — טייקון',en:'TycoonNest',ru:'TycoonNest',es:'TycoonNest',ar:'TycoonNest'},
+    cat:{he:'🎮 משחק',en:'🎮 Game',ru:'🎮 Игра',es:'🎮 Juego',ar:'🎮 لعبة'},
+    tag:{he:'משחק',en:'Game',ru:'Игра',es:'Juego',ar:'لعبة'},
+    tagColor:'#8B5CF61F',tagTextColor:'#8B5CF6',
+    desc:{he:'קונים, בונים ומתעשרים. משחק נדל״ן קלאסי על שלושה לוחות: ישראל, ערי העולם וממלכת הקן. 2 עד 6 שחקנים.',en:'Buy, build and get rich. A classic property game on three boards: Israel, world cities and the Nest kingdom. 2 to 6 players.',ru:'Покупай, строй, богатей. Классическая игра в недвижимость на трёх полях. От 2 до 6 игроков.',es:'Compra, construye y hazte rico. Juego inmobiliario clásico en tres tableros. De 2 a 6 jugadores.',ar:'اشترِ وابنِ واغتنِ. لعبة عقارات كلاسيكية على ثلاث لوحات. من 2 إلى 6 لاعبين.'},
+    features:[
+      {icon:'🤖',he:'מול המחשב',en:'Vs. computer',ru:'Против компьютера',es:'Contra la máquina',ar:'ضد الحاسوب'},
+      {icon:'📱',he:'כמה שחקנים בטלפון אחד',en:'Several players on one phone',ru:'Вместе на одном телефоне',es:'Varios en un móvil',ar:'عدة لاعبين على هاتف واحد'},
+      {icon:'🌐',he:'אונליין עם חברים',en:'Online with friends',ru:'Онлайн с друзьями',es:'En línea con amigos',ar:'أونلاين مع الأصدقاء'},
+      {icon:'🎙️',he:'דיבור בזמן המשחק',en:'Talk while you play',ru:'Голос во время игры',es:'Habla mientras juegas',ar:'تحدث أثناء اللعب'},
+    ],
+    screenshots:[{src:'pics-a/tycoonnest-1.webp',w:412,h:860},{src:'pics-a/tycoonnest-2.webp',w:412,h:860}],
+    type:'free',
+    url:'https://tycoonnest.pages.dev',
+    badge:'new',
+    category:'game',
+    btnColor:'#D4AF37',btnTextColor:'#000',
   },
   {
     id:'chessnest',
@@ -1306,32 +1304,6 @@ var APPS = [
     url:'https://chessnest.pages.dev',
     badge:'new',
     category:'game',
-    rating:0, ratingCount:0,
-    btnColor:'#D4AF37',btnTextColor:'#000',
-  },
-  {
-    id:'trickynest',
-    emoji:'🃏',
-    heroColor:'linear-gradient(135deg,#0B0B0C 0%,#2A1240 100%)',
-    heroImg:'pics-home/trickynest.webp',
-    name:{he:'TrickyNest — תדפוק את החבר!',en:'TrickyNest',ru:'TrickyNest',es:'TrickyNest',ar:'TrickyNest'},
-    cat:{he:'🎮 משחק',en:'🎮 Game',ru:'🎮 Игра',es:'🎮 Juego',ar:'🎮 لعبة'},
-    tag:{he:'משחק',en:'Game',ru:'Игра',es:'Juego',ar:'لعبة'},
-    tagColor:'#8B5CF61F',tagTextColor:'#8B5CF6',
-    desc:{he:'משחק הקלפים הצבעוני עם ‎+2, עצור, רצף ומלך. מי שנפטר מכל הקלפים ראשון מנצח, וכל יריב מגיע עם אופי משלו.',en:'The colorful card game with +2, stop, run and king. First to get rid of all cards wins, and every rival has a personality.',ru:'Цветная карточная игра с +2, стопом и королём. Кто первым избавится от карт — победил.',es:'El juego de cartas de colores con +2, alto, serie y rey. Gana quien se quede sin cartas primero.',ar:'لعبة الورق الملونة مع +2 وقف وتسلسل وملك. الفائز من يتخلص من أوراقه أولاً.'},
-    features:[
-      {icon:'🤖',he:'מול המחשב',en:'Vs. computer',ru:'Против компьютера',es:'Contra la máquina',ar:'ضد الحاسوب'},
-      {icon:'📱',he:'כמה שחקנים בטלפון אחד',en:'Several players on one phone',ru:'Вместе на одном телефоне',es:'Varios en un móvil',ar:'عدة لاعبين على هاتف واحد'},
-      {icon:'🌐',he:'אונליין עם חברים',en:'Online with friends',ru:'Онлайн с друзьями',es:'En línea con amigos',ar:'أونلاين مع الأصدقاء'},
-      {icon:'🎙️',he:'דיבור בזמן המשחק',en:'Talk while you play',ru:'Голос во время игры',es:'Habla mientras juegas',ar:'تحدث أثناء اللعب'},
-      {icon:'🌍',he:'ב-5 שפות',en:'In 5 languages',ru:'На 5 языках',es:'En 5 idiomas',ar:'بخمس لغات'},
-    ],
-    screenshots:[{src:'pics-a/trickynest-1.webp',w:412,h:860},{src:'pics-a/trickynest-2.webp',w:412,h:860}],
-    type:'free',
-    url:'https://trickynest.pages.dev',
-    badge:'new',
-    category:'game',
-    rating:0, ratingCount:0,
     btnColor:'#D4AF37',btnTextColor:'#000',
   },
   {
@@ -1363,8 +1335,31 @@ var APPS = [
     url:'https://moneynest-app.pages.dev',
     badge:'',
     category:'app',
-    rating:0, ratingCount:0,
     btnColor:'var(--green)',btnTextColor:'#000',
+  },
+  {
+    id:'trickynest',
+    emoji:'🃏',
+    heroColor:'linear-gradient(135deg,#0B0B0C 0%,#2A1240 100%)',
+    heroImg:'pics-home/trickynest.webp',
+    name:{he:'TrickyNest — תדפוק את החבר!',en:'TrickyNest',ru:'TrickyNest',es:'TrickyNest',ar:'TrickyNest'},
+    cat:{he:'🎮 משחק',en:'🎮 Game',ru:'🎮 Игра',es:'🎮 Juego',ar:'🎮 لعبة'},
+    tag:{he:'משחק',en:'Game',ru:'Игра',es:'Juego',ar:'لعبة'},
+    tagColor:'#8B5CF61F',tagTextColor:'#8B5CF6',
+    desc:{he:'משחק הקלפים הצבעוני עם ‎+2, עצור, רצף ומלך. מי שנפטר מכל הקלפים ראשון מנצח, וכל יריב מגיע עם אופי משלו.',en:'The colorful card game with +2, stop, run and king. First to get rid of all cards wins, and every rival has a personality.',ru:'Цветная карточная игра с +2, стопом и королём. Кто первым избавится от карт — победил.',es:'El juego de cartas de colores con +2, alto, serie y rey. Gana quien se quede sin cartas primero.',ar:'لعبة الورق الملونة مع +2 وقف وتسلسل وملك. الفائز من يتخلص من أوراقه أولاً.'},
+    features:[
+      {icon:'🤖',he:'מול המחשב',en:'Vs. computer',ru:'Против компьютера',es:'Contra la máquina',ar:'ضد الحاسوب'},
+      {icon:'📱',he:'כמה שחקנים בטלפון אחד',en:'Several players on one phone',ru:'Вместе на одном телефоне',es:'Varios en un móvil',ar:'عدة لاعبين على هاتف واحد'},
+      {icon:'🌐',he:'אונליין עם חברים',en:'Online with friends',ru:'Онлайн с друзьями',es:'En línea con amigos',ar:'أونلاين مع الأصدقاء'},
+      {icon:'🎙️',he:'דיבור בזמן המשחק',en:'Talk while you play',ru:'Голос во время игры',es:'Habla mientras juegas',ar:'تحدث أثناء اللعب'},
+      {icon:'🌍',he:'ב-5 שפות',en:'In 5 languages',ru:'На 5 языках',es:'En 5 idiomas',ar:'بخمس لغات'},
+    ],
+    screenshots:[{src:'pics-a/trickynest-1.webp',w:412,h:860},{src:'pics-a/trickynest-2.webp',w:412,h:860}],
+    type:'free',
+    url:'https://trickynest.pages.dev',
+    badge:'new',
+    category:'game',
+    btnColor:'#D4AF37',btnTextColor:'#000',
   },
   {
     id:'pokernest',
@@ -1388,31 +1383,6 @@ var APPS = [
     url:'https://pokernest.pages.dev',
     badge:'new',
     category:'game',
-    rating:0, ratingCount:0,
-    btnColor:'#D4AF37',btnTextColor:'#000',
-  },
-  {
-    id:'solitairenest',
-    emoji:'🂡',
-    heroColor:'linear-gradient(135deg,#0B0B0C 0%,#0E3A22 100%)',
-    heroImg:'pics-home/solitairenest.webp',
-    name:{he:'SolitaireNest — 13 משחקי סוליטר',en:'SolitaireNest — 13 Solitaires',ru:'SolitaireNest — 13 пасьянсов',es:'SolitaireNest — 13 solitarios',ar:'SolitaireNest — 13 لعبة سوليتير'},
-    cat:{he:'🎮 משחק',en:'🎮 Game',ru:'🎮 Игра',es:'🎮 Juego',ar:'🎮 لعبة'},
-    tag:{he:'משחק',en:'Game',ru:'Игра',es:'Juego',ar:'لعبة'},
-    tagColor:'#8B5CF61F',tagTextColor:'#8B5CF6',
-    desc:{he:'קלונדייק, פריסל, עכביש, פירמידה, טרייפיקס ועוד. חלוקה יומית שזהה לכולם, ומרוץ מול חבר על אותם קלפים בדיוק.',en:'Klondike, FreeCell, Spider, Pyramid, TriPeaks and more. A daily deal that is the same for everyone, and a race against a friend on the very same cards.',ru:'Косынка, свободная ячейка, паук, пирамида и другие. Ежедневный расклад и гонка с другом.',es:'Klondike, FreeCell, Spider, Pirámide, TriPeaks y más. Reparto diario y carrera con un amigo.',ar:'كلوندايك وفري سيل وعنكبوت وهرم والمزيد. توزيعة يومية وسباق مع صديق على الأوراق نفسها.'},
-    features:[
-      {icon:'📅',he:'אתגר יומי',en:'Daily challenge',ru:'Ежедневное испытание',es:'Reto diario',ar:'تحدٍ يومي'},
-      {icon:'🌐',he:'אונליין עם חברים',en:'Online with friends',ru:'Онлайн с друзьями',es:'En línea con amigos',ar:'أونلاين مع الأصدقاء'},
-      {icon:'📴',he:'עובד גם בלי אינטרנט',en:'Works offline',ru:'Работает без интернета',es:'Funciona sin internet',ar:'يعمل دون إنترنت'},
-      {icon:'💡',he:'רמזים וביטול בלי הגבלה',en:'Hints & unlimited undo',ru:'Подсказки и отмена без лимита',es:'Pistas y deshacer sin límite',ar:'تلميحات وتراجع بلا حد'},
-    ],
-    screenshots:[{src:'pics-a/solitairenest-1.webp',w:412,h:860},{src:'pics-a/solitairenest-2.webp',w:412,h:860},{src:'pics-a/solitairenest-3.webp',w:412,h:860}],
-    type:'free',
-    url:'https://solitairenest.pages.dev',
-    badge:'new',
-    category:'game',
-    rating:0, ratingCount:0,
     btnColor:'#D4AF37',btnTextColor:'#000',
   },
   {
@@ -1439,13 +1409,35 @@ var APPS = [
       {icon:'📆',he:'סנכרון Google Calendar',en:'Google Calendar sync',ru:'Синхронизация с Google',es:'Sincronización con Google',ar:'مزامنة Google Calendar'},
       {icon:'🔒',he:'פרטיות מלאה',en:'Full privacy — local only',ru:'Полная конфиденциальность',es:'Privacidad total',ar:'خصوصية كاملة'},
     ],
-    screenshots:[{src:'pics-a/lexcalendar-1.webp',w:760,h:474},{src:'pics-a/lexcalendar-2.webp',w:760,h:474}],
+    screenshots:[{src:'pics-a/lexcalendar-1.webp',w:760,h:474},{src:'pics-b/lexcalendar-2.webp',w:760,h:474}],
     type:'free',
     url:'https://lexcalendar.pages.dev',
     badge:'',
     category:'business',
-    rating:0, ratingCount:0,
     btnColor:'#1a56db',btnTextColor:'#fff',
+  },
+  {
+    id:'solitairenest',
+    emoji:'🂡',
+    heroColor:'linear-gradient(135deg,#0B0B0C 0%,#0E3A22 100%)',
+    heroImg:'pics-home/solitairenest.webp',
+    name:{he:'SolitaireNest — 13 משחקי סוליטר',en:'SolitaireNest — 13 Solitaires',ru:'SolitaireNest — 13 пасьянсов',es:'SolitaireNest — 13 solitarios',ar:'SolitaireNest — 13 لعبة سوليتير'},
+    cat:{he:'🎮 משחק',en:'🎮 Game',ru:'🎮 Игра',es:'🎮 Juego',ar:'🎮 لعبة'},
+    tag:{he:'משחק',en:'Game',ru:'Игра',es:'Juego',ar:'لعبة'},
+    tagColor:'#8B5CF61F',tagTextColor:'#8B5CF6',
+    desc:{he:'קלונדייק, פריסל, עכביש, פירמידה, טרייפיקס ועוד. חלוקה יומית שזהה לכולם, ומרוץ מול חבר על אותם קלפים בדיוק.',en:'Klondike, FreeCell, Spider, Pyramid, TriPeaks and more. A daily deal that is the same for everyone, and a race against a friend on the very same cards.',ru:'Косынка, свободная ячейка, паук, пирамида и другие. Ежедневный расклад и гонка с другом.',es:'Klondike, FreeCell, Spider, Pirámide, TriPeaks y más. Reparto diario y carrera con un amigo.',ar:'كلوندايك وفري سيل وعنكبوت وهرم والمزيد. توزيعة يومية وسباق مع صديق على الأوراق نفسها.'},
+    features:[
+      {icon:'📅',he:'אתגר יומי',en:'Daily challenge',ru:'Ежедневное испытание',es:'Reto diario',ar:'تحدٍ يومي'},
+      {icon:'🌐',he:'אונליין עם חברים',en:'Online with friends',ru:'Онлайн с друзьями',es:'En línea con amigos',ar:'أونلاين مع الأصدقاء'},
+      {icon:'📴',he:'עובד גם בלי אינטרנט',en:'Works offline',ru:'Работает без интернета',es:'Funciona sin internet',ar:'يعمل دون إنترنت'},
+      {icon:'💡',he:'רמזים וביטול בלי הגבלה',en:'Hints & unlimited undo',ru:'Подсказки и отмена без лимита',es:'Pistas y deshacer sin límite',ar:'تلميحات وتراجع بلا حد'},
+    ],
+    screenshots:[{src:'pics-a/solitairenest-1.webp',w:412,h:860},{src:'pics-a/solitairenest-2.webp',w:412,h:860},{src:'pics-a/solitairenest-3.webp',w:412,h:860}],
+    type:'free',
+    url:'https://solitairenest.pages.dev',
+    badge:'new',
+    category:'game',
+    btnColor:'#D4AF37',btnTextColor:'#000',
   },
   {
     id:'touchnest',
@@ -1468,31 +1460,6 @@ var APPS = [
     url:'https://touchnest.pages.dev',
     badge:'new',
     category:'game',
-    rating:0, ratingCount:0,
-    btnColor:'#D4AF37',btnTextColor:'#000',
-  },
-  {
-    id:'pirates-fortune',
-    emoji:'🏴‍☠️',
-    heroColor:'linear-gradient(135deg,#0B0B0C 0%,#3A220E 100%)',
-    heroImg:'pics-home/pirates-fortune.webp',
-    name:{he:'שודד הים',en:'Pirate’s Fortune',ru:'Пиратская удача',es:'La fortuna del pirata',ar:'ثروة القرصان'},
-    cat:{he:'🎮 משחק',en:'🎮 Game',ru:'🎮 Игра',es:'🎮 Juego',ar:'🎮 لعبة'},
-    tag:{he:'משחק',en:'Game',ru:'Игра',es:'Juego',ar:'لعبة'},
-    tagColor:'#8B5CF61F',tagTextColor:'#8B5CF6',
-    desc:{he:'עונה אחת, קריביים שלמים של זהב. קונים בזול בנמל אחד, מוכרים ביוקר באחר, משדרגים ספינה וצוות ונזהרים מסערות.',en:'One season, a whole Caribbean of gold. Buy low in one port, sell high in another, upgrade your ship and crew and watch out for storms.',ru:'Один сезон и целые Карибы золота. Покупай дёшево, продавай дорого, улучшай корабль.',es:'Una temporada y todo un Caribe de oro. Compra barato, vende caro y mejora tu barco.',ar:'موسم واحد وكاريبي مليء بالذهب. اشترِ رخيصاً وبع غالياً وطوّر سفينتك.'},
-    features:[
-      {icon:'📖',he:'מצב סיפור',en:'Story mode',ru:'Режим истории',es:'Modo historia',ar:'وضع القصة'},
-      {icon:'📅',he:'אתגר יומי',en:'Daily challenge',ru:'Ежедневное испытание',es:'Reto diario',ar:'تحدٍ يومي'},
-      {icon:'🏅',he:'32 הישגים',en:'32 achievements',ru:'Достижений: 32',es:'32 logros',ar:'32 إنجازاً'},
-      {icon:'🌍',he:'ב-5 שפות',en:'In 5 languages',ru:'На 5 языках',es:'En 5 idiomas',ar:'بخمس لغات'},
-    ],
-    screenshots:[{src:'pics-a/pirates-fortune-1.webp',w:412,h:860},{src:'pics-a/pirates-fortune-2.webp',w:412,h:860}],
-    type:'free',
-    url:'https://pirate-s-fortune.pages.dev',
-    badge:'new',
-    category:'game',
-    rating:0, ratingCount:0,
     btnColor:'#D4AF37',btnTextColor:'#000',
   },
   {
@@ -1519,13 +1486,35 @@ var APPS = [
       {icon:'⚡',he:'עדכון בזמן אמת',en:'Real-time updates',ru:'Обновления в реальном времени',es:'Actualizaciones en tiempo real',ar:'تحديثات فورية'},
       {icon:'🆓',he:'חינמי לחלוטין',en:'Completely free',ru:'Полностью бесплатно',es:'Completamente gratis',ar:'مجاني تماماً'},
     ],
-    screenshots:[{src:'pics-a/lotto-1.webp',w:412,h:860},{src:'pics-a/lotto-2.webp',w:412,h:860},{src:'pics-b/lotto-3.webp',w:412,h:860}],
+    screenshots:[{src:'pics-b/lotto-1.webp',w:412,h:860},{src:'pics-b/lotto-2.webp',w:412,h:860},{src:'pics-b/lotto-3.webp',w:412,h:860}],
     type:'free',
     url:'https://lotto-appnest.pages.dev',
     badge:'',
     category:'tool',
-    rating:4.5, ratingCount:12,
     btnColor:'#f5c842',btnTextColor:'#000',
+  },
+  {
+    id:'pirates-fortune',
+    emoji:'🏴‍☠️',
+    heroColor:'linear-gradient(135deg,#0B0B0C 0%,#3A220E 100%)',
+    heroImg:'pics-home/pirates-fortune.webp',
+    name:{he:'שודד הים',en:'Pirate’s Fortune',ru:'Пиратская удача',es:'La fortuna del pirata',ar:'ثروة القرصان'},
+    cat:{he:'🎮 משחק',en:'🎮 Game',ru:'🎮 Игра',es:'🎮 Juego',ar:'🎮 لعبة'},
+    tag:{he:'משחק',en:'Game',ru:'Игра',es:'Juego',ar:'لعبة'},
+    tagColor:'#8B5CF61F',tagTextColor:'#8B5CF6',
+    desc:{he:'עונה אחת, קריביים שלמים של זהב. קונים בזול בנמל אחד, מוכרים ביוקר באחר, משדרגים ספינה וצוות ונזהרים מסערות.',en:'One season, a whole Caribbean of gold. Buy low in one port, sell high in another, upgrade your ship and crew and watch out for storms.',ru:'Один сезон и целые Карибы золота. Покупай дёшево, продавай дорого, улучшай корабль.',es:'Una temporada y todo un Caribe de oro. Compra barato, vende caro y mejora tu barco.',ar:'موسم واحد وكاريبي مليء بالذهب. اشترِ رخيصاً وبع غالياً وطوّر سفينتك.'},
+    features:[
+      {icon:'📖',he:'מצב סיפור',en:'Story mode',ru:'Режим истории',es:'Modo historia',ar:'وضع القصة'},
+      {icon:'📅',he:'אתגר יומי',en:'Daily challenge',ru:'Ежедневное испытание',es:'Reto diario',ar:'تحدٍ يومي'},
+      {icon:'🏅',he:'32 הישגים',en:'32 achievements',ru:'Достижений: 32',es:'32 logros',ar:'32 إنجازاً'},
+      {icon:'🌍',he:'ב-5 שפות',en:'In 5 languages',ru:'На 5 языках',es:'En 5 idiomas',ar:'بخمس لغات'},
+    ],
+    screenshots:[{src:'pics-a/pirates-fortune-1.webp',w:412,h:860},{src:'pics-a/pirates-fortune-2.webp',w:412,h:860}],
+    type:'free',
+    url:'https://pirate-s-fortune.pages.dev',
+    badge:'new',
+    category:'game',
+    btnColor:'#D4AF37',btnTextColor:'#000',
   },
   {
     id:'startrader',
@@ -1548,31 +1537,6 @@ var APPS = [
     url:'https://startrader-app.pages.dev',
     badge:'new',
     category:'game',
-    rating:0, ratingCount:0,
-    btnColor:'#D4AF37',btnTextColor:'#000',
-  },
-  {
-    id:'falafel-king',
-    emoji:'🧆',
-    heroColor:'linear-gradient(135deg,#0B0B0C 0%,#2A3010 100%)',
-    heroImg:'pics-home/falafel-king.webp',
-    name:{he:'מלך הפלאפל',en:'Falafel King',ru:'Король фалафеля',es:'El rey del falafel',ar:'ملك الفلافل'},
-    cat:{he:'🎮 משחק',en:'🎮 Game',ru:'🎮 Игра',es:'🎮 Juego',ar:'🎮 لعبة'},
-    tag:{he:'משחק',en:'Game',ru:'Игра',es:'Juego',ar:'لعبة'},
-    tagColor:'#8B5CF61F',tagTextColor:'#8B5CF6',
-    desc:{he:'דוכן אחד בתל אביב, וחלום על כל הארץ. קונים מצרכים, קובעים מחיר למנה, מטפלים בלקוחות ונלחמים במתחרה.',en:'One stand in Tel Aviv and a dream about the whole country. Buy ingredients, set your price, handle customers and beat the competition.',ru:'Один ларёк в Тель-Авиве и мечта о всей стране. Закупайте продукты и назначайте цену.',es:'Un puesto en Tel Aviv y el sueño de todo el país. Compra ingredientes, fija el precio y vence a la competencia.',ar:'كشك واحد في تل أبيب وحلم بالبلاد كلها. اشترِ المكونات وحدد السعر وتغلب على المنافس.'},
-    features:[
-      {icon:'📖',he:'מצב סיפור',en:'Story mode',ru:'Режим истории',es:'Modo historia',ar:'وضع القصة'},
-      {icon:'📅',he:'אתגר יומי',en:'Daily challenge',ru:'Ежедневное испытание',es:'Reto diario',ar:'تحدٍ يومي'},
-      {icon:'🏅',he:'24 הישגים',en:'24 achievements',ru:'Достижений: 24',es:'24 logros',ar:'24 إنجازاً'},
-      {icon:'🌍',he:'ב-5 שפות',en:'In 5 languages',ru:'На 5 языках',es:'En 5 idiomas',ar:'بخمس لغات'},
-    ],
-    screenshots:[{src:'pics-a/falafel-king-1.webp',w:412,h:860},{src:'pics-a/falafel-king-2.webp',w:412,h:860}],
-    type:'free',
-    url:'https://falafel-king-app.pages.dev',
-    badge:'new',
-    category:'game',
-    rating:0, ratingCount:0,
     btnColor:'#D4AF37',btnTextColor:'#000',
   },
   {
@@ -1604,8 +1568,30 @@ var APPS = [
     url:'https://toto-app.pages.dev',
     badge:'updated',
     category:'tool',
-    rating:4.2, ratingCount:8,
     btnColor:'#534AB7',btnTextColor:'#fff',
+  },
+  {
+    id:'falafel-king',
+    emoji:'🧆',
+    heroColor:'linear-gradient(135deg,#0B0B0C 0%,#2A3010 100%)',
+    heroImg:'pics-home/falafel-king.webp',
+    name:{he:'מלך הפלאפל',en:'Falafel King',ru:'Король фалафеля',es:'El rey del falafel',ar:'ملك الفلافل'},
+    cat:{he:'🎮 משחק',en:'🎮 Game',ru:'🎮 Игра',es:'🎮 Juego',ar:'🎮 لعبة'},
+    tag:{he:'משחק',en:'Game',ru:'Игра',es:'Juego',ar:'لعبة'},
+    tagColor:'#8B5CF61F',tagTextColor:'#8B5CF6',
+    desc:{he:'דוכן אחד בתל אביב, וחלום על כל הארץ. קונים מצרכים, קובעים מחיר למנה, מטפלים בלקוחות ונלחמים במתחרה.',en:'One stand in Tel Aviv and a dream about the whole country. Buy ingredients, set your price, handle customers and beat the competition.',ru:'Один ларёк в Тель-Авиве и мечта о всей стране. Закупайте продукты и назначайте цену.',es:'Un puesto en Tel Aviv y el sueño de todo el país. Compra ingredientes, fija el precio y vence a la competencia.',ar:'كشك واحد في تل أبيب وحلم بالبلاد كلها. اشترِ المكونات وحدد السعر وتغلب على المنافس.'},
+    features:[
+      {icon:'📖',he:'מצב סיפור',en:'Story mode',ru:'Режим истории',es:'Modo historia',ar:'وضع القصة'},
+      {icon:'📅',he:'אתגר יומי',en:'Daily challenge',ru:'Ежедневное испытание',es:'Reto diario',ar:'تحدٍ يومي'},
+      {icon:'🏅',he:'24 הישגים',en:'24 achievements',ru:'Достижений: 24',es:'24 logros',ar:'24 إنجازاً'},
+      {icon:'🌍',he:'ב-5 שפות',en:'In 5 languages',ru:'На 5 языках',es:'En 5 idiomas',ar:'بخمس لغات'},
+    ],
+    screenshots:[{src:'pics-a/falafel-king-1.webp',w:412,h:860},{src:'pics-a/falafel-king-2.webp',w:412,h:860}],
+    type:'free',
+    url:'https://falafel-king-app.pages.dev',
+    badge:'new',
+    category:'game',
+    btnColor:'#D4AF37',btnTextColor:'#000',
   },
   {
     id:'grandma-stocks',
@@ -1628,33 +1614,7 @@ var APPS = [
     url:'https://grandma-stocks.pages.dev',
     badge:'new',
     category:'game',
-    rating:0, ratingCount:0,
     btnColor:'#D4AF37',btnTextColor:'#000',
-  },
-  {
-    id:'waiter3d',
-    emoji:'🍽️',
-    heroColor:'linear-gradient(135deg,#1A0A1A 0%,#2A1A2A 100%)',
-    heroImg:'pics-home/waiter3d.webp',
-    name:{he:'המלצר העסוק 3D',en:'Busy Waiter 3D',ru:'Занятой официант 3D',es:'Camarero Ocupado 3D',ar:'النادل المشغول 3D'},
-    cat:{he:'🍽️ משחק · תלת-ממד',en:'🍽️ Game · 3D',ru:'🍽️ Игра · 3D',es:'🍽️ Juego · 3D',ar:'🍽️ لعبة · 3D'},
-    tag:{he:'3D',en:'3D',ru:'3D',es:'3D',ar:'3D'},
-    tagColor:'rgba(224,80,80,0.12)',tagTextColor:'#E05050',
-    desc:{he:'הגש מנות לפני שהלקוחות מגיעים לסוף הדלפק! גרסה חדשה בתלת־ממד: 3 דלפקים, צלחות שחוזרות, לקוחות VIP, ובית קפה, דיינר וגלידרייה.',en:'Serve before customers reach the end of the counter! All-new 3D version: 3 counters, returning plates, VIP guests, and a café, diner and ice-cream parlor.',ru:'Обслужи гостей, пока они не дошли до конца стойки! Новая 3D-версия: 3 стойки, VIP-гости, кафе, закусочная и мороженое.',es:'¡Sirve antes de que lleguen al final de la barra! Nueva versión 3D: 3 barras, clientes VIP, cafetería, diner y heladería.',ar:'قدّم الطلبات قبل وصول الزبائن إلى آخر المنضدة! نسخة جديدة ثلاثية الأبعاد: 3 مناضد وزبائن VIP.'},
-    features:[
-      {icon:'🎮',he:'תלת־ממד מלא',en:'Full 3D',ru:'Полное 3D',es:'3D completo',ar:'ثلاثي الأبعاد بالكامل'},
-      {icon:'🌐',he:'אונליין עם חברים',en:'Online with friends',ru:'Онлайн с друзьями',es:'En línea con amigos',ar:'أونلاين مع الأصدقاء'},
-      {icon:'📅',he:'אתגר יומי',en:'Daily challenge',ru:'Ежедневное испытание',es:'Reto diario',ar:'تحدٍ يومي'},
-      {icon:'🛒',he:'חנות שדרוגים (במטבעות מהמשחק)',en:'Upgrade shop (in-game coins)',ru:'Магазин улучшений (игровые монеты)',es:'Tienda de mejoras (monedas del juego)',ar:'متجر ترقيات (بعملات اللعبة)'},
-      {icon:'🏅',he:'16 הישגים',en:'16 achievements',ru:'Достижений: 16',es:'16 logros',ar:'16 إنجازاً'},
-    ],
-    screenshots:[{src:'pics-b/waiter3d-1.webp',w:412,h:860},{src:'pics-b/waiter3d-2.webp',w:412,h:860}],
-    type:'free',
-    url:'https://appnest-3d-arcade-collection.pages.dev/waiter/',
-    badge:'updated',
-    category:'game',
-    rating:0, ratingCount:0,
-    btnColor:'#E05050',btnTextColor:'#fff',
   },
   {
     id:'stockai',
@@ -1685,8 +1645,31 @@ var APPS = [
     url:'https://stock-analyzer-appnest.pages.dev',
     badge:'updated',
     category:'tool',
-    rating:0, ratingCount:0,
     btnColor:'#c9a84c',btnTextColor:'#000',
+  },
+  {
+    id:'waiter3d',
+    emoji:'🍽️',
+    heroColor:'linear-gradient(135deg,#1A0A1A 0%,#2A1A2A 100%)',
+    heroImg:'pics-home/waiter3d.webp',
+    name:{he:'המלצר העסוק 3D',en:'Busy Waiter 3D',ru:'Занятой официант 3D',es:'Camarero Ocupado 3D',ar:'النادل المشغول 3D'},
+    cat:{he:'🍽️ משחק · תלת-ממד',en:'🍽️ Game · 3D',ru:'🍽️ Игра · 3D',es:'🍽️ Juego · 3D',ar:'🍽️ لعبة · 3D'},
+    tag:{he:'3D',en:'3D',ru:'3D',es:'3D',ar:'3D'},
+    tagColor:'rgba(224,80,80,0.12)',tagTextColor:'#E05050',
+    desc:{he:'הגש מנות לפני שהלקוחות מגיעים לסוף הדלפק! גרסה חדשה בתלת־ממד: 3 דלפקים, צלחות שחוזרות, לקוחות VIP, ובית קפה, דיינר וגלידרייה.',en:'Serve before customers reach the end of the counter! All-new 3D version: 3 counters, returning plates, VIP guests, and a café, diner and ice-cream parlor.',ru:'Обслужи гостей, пока они не дошли до конца стойки! Новая 3D-версия: 3 стойки, VIP-гости, кафе, закусочная и мороженое.',es:'¡Sirve antes de que lleguen al final de la barra! Nueva versión 3D: 3 barras, clientes VIP, cafetería, diner y heladería.',ar:'قدّم الطلبات قبل وصول الزبائن إلى آخر المنضدة! نسخة جديدة ثلاثية الأبعاد: 3 مناضد وزبائن VIP.'},
+    features:[
+      {icon:'🎮',he:'תלת־ממד מלא',en:'Full 3D',ru:'Полное 3D',es:'3D completo',ar:'ثلاثي الأبعاد بالكامل'},
+      {icon:'🌐',he:'אונליין עם חברים',en:'Online with friends',ru:'Онлайн с друзьями',es:'En línea con amigos',ar:'أونلاين مع الأصدقاء'},
+      {icon:'📅',he:'אתגר יומי',en:'Daily challenge',ru:'Ежедневное испытание',es:'Reto diario',ar:'تحدٍ يومي'},
+      {icon:'🛒',he:'חנות שדרוגים (במטבעות מהמשחק)',en:'Upgrade shop (in-game coins)',ru:'Магазин улучшений (игровые монеты)',es:'Tienda de mejoras (monedas del juego)',ar:'متجر ترقيات (بعملات اللعبة)'},
+      {icon:'🏅',he:'16 הישגים',en:'16 achievements',ru:'Достижений: 16',es:'16 logros',ar:'16 إنجازاً'},
+    ],
+    screenshots:[{src:'pics-b/waiter3d-1.webp',w:412,h:860},{src:'pics-b/waiter3d-2.webp',w:412,h:860}],
+    type:'free',
+    url:'https://appnest-3d-arcade-collection.pages.dev/waiter/',
+    badge:'updated',
+    category:'game',
+    btnColor:'#E05050',btnTextColor:'#fff',
   },
   {
     id:'heli3d',
@@ -1710,33 +1693,7 @@ var APPS = [
     url:'https://helistrike3d.pages.dev',
     badge:'updated',
     category:'game',
-    rating:0, ratingCount:0,
     btnColor:'#4A8FD4',btnTextColor:'#fff',
-  },
-  {
-    id:'naval3d',
-    emoji:'🚢',
-    heroColor:'linear-gradient(135deg,#0A0A1A 0%,#0A1A2A 100%)',
-    heroImg:'pics-home/naval3d.webp',
-    name:{he:'צוללות — Naval Strike',en:'Naval Strike',ru:'Морской бой',es:'Naval Strike',ar:'ضربة بحرية'},
-    cat:{he:'🚢 משחק · אסטרטגיה',en:'🚢 Game · Strategy',ru:'🚢 Игра · Стратегия',es:'🚢 Juego · Estrategia',ar:'🚢 لعبة · استراتيجية'},
-    tag:{he:'אסטרטגיה',en:'Strategy',ru:'Стратегия',es:'Estrategia',ar:'استراتيجية'},
-    tagColor:'rgba(0,229,255,0.1)',tagTextColor:'#00E5FF',
-    desc:{he:'צוללות בים תלת־ממדי חי, עם ספינות מפרש, פגזים מיוחדים, מוקשים וטורפדו. מול המחשב, שניים בטלפון אחד או אונליין.',en:'Battleships on a living 3D sea, with sailing ships, special shells, mines and torpedoes. Vs. computer, two on one phone or online.',ru:'Морской бой на живом 3D-море: парусники, особые снаряды, мины и торпеды.',es:'Batalla naval en un mar 3D vivo, con veleros, proyectiles especiales, minas y torpedos.',ar:'معركة بحرية في بحر ثلاثي الأبعاد مع سفن شراعية وقذائف خاصة وألغام وطوربيد.'},
-    features:[
-      {icon:'🎮',he:'תלת־ממד מלא',en:'Full 3D',ru:'Полное 3D',es:'3D completo',ar:'ثلاثي الأبعاد بالكامل'},
-      {icon:'🤖',he:'מול המחשב',en:'Vs. computer',ru:'Против компьютера',es:'Contra la máquina',ar:'ضد الحاسوب'},
-      {icon:'📱',he:'כמה שחקנים בטלפון אחד',en:'Several players on one phone',ru:'Вместе на одном телефоне',es:'Varios en un móvil',ar:'عدة لاعبين على هاتف واحد'},
-      {icon:'🌐',he:'אונליין עם חברים',en:'Online with friends',ru:'Онлайн с друзьями',es:'En línea con amigos',ar:'أونلاين مع الأصدقاء'},
-      {icon:'🏅',he:'18 הישגים',en:'18 achievements',ru:'Достижений: 18',es:'18 logros',ar:'18 إنجازاً'},
-    ],
-    screenshots:[{src:'pics-b/naval3d-1.webp',w:412,h:860},{src:'pics-b/naval3d-2.webp',w:412,h:860}],
-    type:'free',
-    url:'https://appnest-3d-arcade-collection.pages.dev/naval/',
-    badge:'updated',
-    category:'game',
-    rating:0, ratingCount:0,
-    btnColor:'#00E5FF',btnTextColor:'#000',
   },
   {
     id:'educol',
@@ -1767,8 +1724,31 @@ var APPS = [
     url:'https://games-appnest.pages.dev/edu-collection.html',
     badge:'',
     category:'edu',
-    rating:5.0, ratingCount:9,
     btnColor:'#4CAF7A',btnTextColor:'#000',
+  },
+  {
+    id:'naval3d',
+    emoji:'🚢',
+    heroColor:'linear-gradient(135deg,#0A0A1A 0%,#0A1A2A 100%)',
+    heroImg:'pics-home/naval3d.webp',
+    name:{he:'צוללות — Naval Strike',en:'Naval Strike',ru:'Морской бой',es:'Naval Strike',ar:'ضربة بحرية'},
+    cat:{he:'🚢 משחק · אסטרטגיה',en:'🚢 Game · Strategy',ru:'🚢 Игра · Стратегия',es:'🚢 Juego · Estrategia',ar:'🚢 لعبة · استراتيجية'},
+    tag:{he:'אסטרטגיה',en:'Strategy',ru:'Стратегия',es:'Estrategia',ar:'استراتيجية'},
+    tagColor:'rgba(0,229,255,0.1)',tagTextColor:'#00E5FF',
+    desc:{he:'צוללות בים תלת־ממדי חי, עם ספינות מפרש, פגזים מיוחדים, מוקשים וטורפדו. מול המחשב, שניים בטלפון אחד או אונליין.',en:'Battleships on a living 3D sea, with sailing ships, special shells, mines and torpedoes. Vs. computer, two on one phone or online.',ru:'Морской бой на живом 3D-море: парусники, особые снаряды, мины и торпеды.',es:'Batalla naval en un mar 3D vivo, con veleros, proyectiles especiales, minas y torpedos.',ar:'معركة بحرية في بحر ثلاثي الأبعاد مع سفن شراعية وقذائف خاصة وألغام وطوربيد.'},
+    features:[
+      {icon:'🎮',he:'תלת־ממד מלא',en:'Full 3D',ru:'Полное 3D',es:'3D completo',ar:'ثلاثي الأبعاد بالكامل'},
+      {icon:'🤖',he:'מול המחשב',en:'Vs. computer',ru:'Против компьютера',es:'Contra la máquina',ar:'ضد الحاسوب'},
+      {icon:'📱',he:'כמה שחקנים בטלפון אחד',en:'Several players on one phone',ru:'Вместе на одном телефоне',es:'Varios en un móvil',ar:'عدة لاعبين على هاتف واحد'},
+      {icon:'🌐',he:'אונליין עם חברים',en:'Online with friends',ru:'Онлайн с друзьями',es:'En línea con amigos',ar:'أونلاين مع الأصدقاء'},
+      {icon:'🏅',he:'18 הישגים',en:'18 achievements',ru:'Достижений: 18',es:'18 logros',ar:'18 إنجازاً'},
+    ],
+    screenshots:[{src:'pics-b/naval3d-1.webp',w:412,h:860},{src:'pics-b/naval3d-2.webp',w:412,h:860}],
+    type:'free',
+    url:'https://appnest-3d-arcade-collection.pages.dev/naval/',
+    badge:'updated',
+    category:'game',
+    btnColor:'#00E5FF',btnTextColor:'#000',
   },
   {
     id:'frogger3d',
@@ -1792,40 +1772,7 @@ var APPS = [
     url:'https://appnest-3d-arcade-collection.pages.dev/frogger/',
     badge:'updated',
     category:'game',
-    rating:0, ratingCount:0,
     btnColor:'#4CAF7A',btnTextColor:'#000',
-  },
-  {
-    id:'arcadecol',
-    emoji:'🕹️',
-    heroColor:'linear-gradient(135deg,#0A0A1A 0%,#1A1A2A 100%)',
-    heroImg:'pics-home/arcadecol.webp',
-    name:{he:'ArcadeNest — אוסף ארקייד',en:'ArcadeNest — Arcade Collection',ru:'ArcadeNest — Аркады',es:'ArcadeNest — Arcade',ar:'ArcadeNest — أركيد'},
-    cat:{he:'🕹️ אוסף · 8 משחקים',en:'🕹️ Collection · 8 games',ru:'🕹️ Коллекция · 8 игр',es:'🕹️ Colección · 8 juegos',ar:'🕹️ مجموعة · 8 ألعاب'},
-    tag:{he:'אוסף',en:'Collection',ru:'Коллекция',es:'Colección',ar:'مجموعة'},
-    tagColor:'rgba(201,168,76,0.12)',tagTextColor:'#c9a84c',
-    desc:{
-      he:'8 משחקי פעולה ורפלקסים במקום אחד — טטריס, נחש, פונג, תפוס, ראנר, סיימון, פנדלים וצינורות. ב-5 שפות עם מצב יום/לילה.',
-      en:'8 action & reflex games in one — Tetris, Snake, Pong, Catch, Runner, Simon, Penalty and Pipes. 5 languages, day/night mode.',
-      ru:'8 аркадных игр в одном — Тетрис, Змейка, Понг, Лови, Раннер, Саймон, Пенальти и Трубы. 5 языков.',
-      es:'8 juegos de acción en uno — Tetris, Serpiente, Pong, Atrapa, Runner, Simon, Penaltis y Tuberías. 5 idiomas.',
-      ar:'8 ألعاب حركة في مكان واحد — تتريس، ثعبان، بونغ، التقط، عدّاء، سايمون، ركلات جزاء وأنابيب. 5 لغات.'
-    },
-    features:[
-      {icon:'🧩',he:'טטריס קלאסי',en:'Classic Tetris',ru:'Классический Тетрис',es:'Tetris clásico',ar:'تتريس كلاسيكي'},
-      {icon:'🐍',he:'נחש',en:'Snake',ru:'Змейка',es:'Serpiente',ar:'ثعبان'},
-      {icon:'🏓',he:'פונג רטרו',en:'Retro Pong',ru:'Ретро Понг',es:'Pong retro',ar:'بونغ ريترو'},
-      {icon:'⚽',he:'פנדלים',en:'Penalty kicks',ru:'Пенальти',es:'Penaltis',ar:'ركلات جزاء'},
-      {icon:'🎵',he:'סיימון — משחק זיכרון',en:'Simon memory game',ru:'Саймон',es:'Simon',ar:'سايمون'},
-      {icon:'🌐',he:'5 שפות + יום/לילה',en:'5 languages + day/night',ru:'5 языков',es:'5 idiomas',ar:'5 لغات'},
-    ],
-    screenshots:[{src:'pics-b/arcadecol-1.webp',w:412,h:860},{src:'pics-b/arcadecol-2.webp',w:412,h:860},{src:'pics-b/arcadecol-3.webp',w:412,h:860}],
-    type:'free',
-    url:'https://games-appnest.pages.dev/arcade-collection.html',
-    badge:'',
-    category:'game',
-    rating:5.0, ratingCount:8,
-    btnColor:'#c9a84c',btnTextColor:'#000',
   },
   {
     id:'partynest',
@@ -1856,8 +1803,38 @@ var APPS = [
     url:'https://partynest.pages.dev',
     badge:'updated',
     category:'party',
-    rating:0, ratingCount:0,
     btnColor:'#c24ac8',btnTextColor:'#fff',
+  },
+  {
+    id:'arcadecol',
+    emoji:'🕹️',
+    heroColor:'linear-gradient(135deg,#0A0A1A 0%,#1A1A2A 100%)',
+    heroImg:'pics-home/arcadecol.webp',
+    name:{he:'ArcadeNest — אוסף ארקייד',en:'ArcadeNest — Arcade Collection',ru:'ArcadeNest — Аркады',es:'ArcadeNest — Arcade',ar:'ArcadeNest — أركيد'},
+    cat:{he:'🕹️ אוסף · 8 משחקים',en:'🕹️ Collection · 8 games',ru:'🕹️ Коллекция · 8 игр',es:'🕹️ Colección · 8 juegos',ar:'🕹️ مجموعة · 8 ألعاب'},
+    tag:{he:'אוסף',en:'Collection',ru:'Коллекция',es:'Colección',ar:'مجموعة'},
+    tagColor:'rgba(201,168,76,0.12)',tagTextColor:'#c9a84c',
+    desc:{
+      he:'8 משחקי פעולה ורפלקסים במקום אחד — טטריס, נחש, פונג, תפוס, ראנר, סיימון, פנדלים וצינורות. ב-5 שפות עם מצב יום/לילה.',
+      en:'8 action & reflex games in one — Tetris, Snake, Pong, Catch, Runner, Simon, Penalty and Pipes. 5 languages, day/night mode.',
+      ru:'8 аркадных игр в одном — Тетрис, Змейка, Понг, Лови, Раннер, Саймон, Пенальти и Трубы. 5 языков.',
+      es:'8 juegos de acción en uno — Tetris, Serpiente, Pong, Atrapa, Runner, Simon, Penaltis y Tuberías. 5 idiomas.',
+      ar:'8 ألعاب حركة في مكان واحد — تتريس، ثعبان، بونغ، التقط، عدّاء، سايمون، ركلات جزاء وأنابيب. 5 لغات.'
+    },
+    features:[
+      {icon:'🧩',he:'טטריס קלאסי',en:'Classic Tetris',ru:'Классический Тетрис',es:'Tetris clásico',ar:'تتريس كلاسيكي'},
+      {icon:'🐍',he:'נחש',en:'Snake',ru:'Змейка',es:'Serpiente',ar:'ثعبان'},
+      {icon:'🏓',he:'פונג רטרו',en:'Retro Pong',ru:'Ретро Понг',es:'Pong retro',ar:'بونغ ريترو'},
+      {icon:'⚽',he:'פנדלים',en:'Penalty kicks',ru:'Пенальти',es:'Penaltis',ar:'ركلات جزاء'},
+      {icon:'🎵',he:'סיימון — משחק זיכרון',en:'Simon memory game',ru:'Саймон',es:'Simon',ar:'سايمون'},
+      {icon:'🌐',he:'5 שפות + יום/לילה',en:'5 languages + day/night',ru:'5 языков',es:'5 idiomas',ar:'5 لغات'},
+    ],
+    screenshots:[{src:'pics-b/arcadecol-1.webp',w:412,h:860},{src:'pics-b/arcadecol-2.webp',w:412,h:860},{src:'pics-b/arcadecol-3.webp',w:412,h:860}],
+    type:'free',
+    url:'https://games-appnest.pages.dev/arcade-collection.html',
+    badge:'',
+    category:'game',
+    btnColor:'#c9a84c',btnTextColor:'#000',
   },
   {
     id:'mindcol',
@@ -1888,32 +1865,7 @@ var APPS = [
     url:'https://games-appnest.pages.dev/mind-collection.html',
     badge:'',
     category:'game',
-    rating:5.0, ratingCount:10,
     btnColor:'#c9a84c',btnTextColor:'#000',
-  },
-  {
-    id:'sam-smuggler',
-    emoji:'🚢',
-    heroColor:'linear-gradient(135deg,#140A0A 0%,#301414 100%)',
-    heroImg:'pics-home/sam-smuggler.webp',
-    name:{he:'סוחר הסם — משחק מסחר קומי',en:'Sam the Smuggler — Comedy Trading Game',ru:'Сэм-контрабандист',es:'Sam el contrabandista',ar:'سام المهرب'},
-    cat:{he:'🎮 משחק · קומדיה',en:'🎮 Game · Comedy',ru:'🎮 Игра',es:'🎮 Juego',ar:'🎮 لعبة'},
-    tag:{he:'משחק',en:'Game',ru:'Игра',es:'Juego',ar:'لعبة'},
-    tagColor:'#E056561F',tagTextColor:'#E05656',
-    desc:{he:'פרודיה קומית על המשחק הישראלי הקלאסי סוחר הים: קונים בזול, מוכרים ביוקר ומתחמקים מהשוטרים. עכשיו עם מצב סיפור, אתגר יומי ואיורים חדשים.',en:'A comic parody of the classic Israeli Sea Trader: buy low, sell high and dodge the cops. Now with a story mode, a daily challenge and new art.',ru:'Комическая пародия на классическую израильскую игру: покупай дёшево, продавай дорого. Теперь с историей и новым артом.',es:'Parodia cómica del clásico juego israelí: compra barato, vende caro y esquiva a la policía. Ahora con historia y arte nuevo.',ar:'محاكاة ساخرة للعبة إسرائيلية كلاسيكية: اشترِ رخيصاً وبع غالياً. الآن مع قصة ورسوم جديدة.'},
-    features:[
-      {icon:'📖',he:'מצב סיפור',en:'Story mode',ru:'Режим истории',es:'Modo historia',ar:'وضع القصة'},
-      {icon:'📅',he:'אתגר יומי',en:'Daily challenge',ru:'Ежедневное испытание',es:'Reto diario',ar:'تحدٍ يومي'},
-      {icon:'🏅',he:'24 הישגים',en:'24 achievements',ru:'Достижений: 24',es:'24 logros',ar:'24 إنجازاً'},
-      {icon:'🌍',he:'ב-5 שפות',en:'In 5 languages',ru:'На 5 языках',es:'En 5 idiomas',ar:'بخمس لغات'},
-    ],
-    screenshots:[{src:'pics-b/sam-smuggler-1.webp',w:412,h:860},{src:'pics-b/sam-smuggler-2.webp',w:412,h:860}],
-    type:'free',
-    url:'https://sam-the-smuggler.pages.dev',
-    badge:'updated',
-    category:'game',
-    rating:0, ratingCount:0,
-    btnColor:'#E05656',btnTextColor:'#fff',
   },
 {
     id:'plateai',
@@ -1943,8 +1895,30 @@ var APPS = [
     url:'https://plateai.pages.dev',
     badge:'',
     category:'tool',
-    rating:0, ratingCount:0,
     btnColor:'#4CAF7A',btnTextColor:'#000',
+  },
+  {
+    id:'sam-smuggler',
+    emoji:'🚢',
+    heroColor:'linear-gradient(135deg,#140A0A 0%,#301414 100%)',
+    heroImg:'pics-home/sam-smuggler.webp',
+    name:{he:'סוחר הסם — משחק מסחר קומי',en:'Sam the Smuggler — Comedy Trading Game',ru:'Сэм-контрабандист',es:'Sam el contrabandista',ar:'سام المهرب'},
+    cat:{he:'🎮 משחק · קומדיה',en:'🎮 Game · Comedy',ru:'🎮 Игра',es:'🎮 Juego',ar:'🎮 لعبة'},
+    tag:{he:'משחק',en:'Game',ru:'Игра',es:'Juego',ar:'لعبة'},
+    tagColor:'#E056561F',tagTextColor:'#E05656',
+    desc:{he:'פרודיה קומית על המשחק הישראלי הקלאסי סוחר הים: קונים בזול, מוכרים ביוקר ומתחמקים מהשוטרים. עכשיו עם מצב סיפור, אתגר יומי ואיורים חדשים.',en:'A comic parody of the classic Israeli Sea Trader: buy low, sell high and dodge the cops. Now with a story mode, a daily challenge and new art.',ru:'Комическая пародия на классическую израильскую игру: покупай дёшево, продавай дорого. Теперь с историей и новым артом.',es:'Parodia cómica del clásico juego israelí: compra barato, vende caro y esquiva a la policía. Ahora con historia y arte nuevo.',ar:'محاكاة ساخرة للعبة إسرائيلية كلاسيكية: اشترِ رخيصاً وبع غالياً. الآن مع قصة ورسوم جديدة.'},
+    features:[
+      {icon:'📖',he:'מצב סיפור',en:'Story mode',ru:'Режим истории',es:'Modo historia',ar:'وضع القصة'},
+      {icon:'📅',he:'אתגר יומי',en:'Daily challenge',ru:'Ежедневное испытание',es:'Reto diario',ar:'تحدٍ يومي'},
+      {icon:'🏅',he:'24 הישגים',en:'24 achievements',ru:'Достижений: 24',es:'24 logros',ar:'24 إنجازاً'},
+      {icon:'🌍',he:'ב-5 שפות',en:'In 5 languages',ru:'На 5 языках',es:'En 5 idiomas',ar:'بخمس لغات'},
+    ],
+    screenshots:[{src:'pics-b/sam-smuggler-1.webp',w:412,h:860},{src:'pics-b/sam-smuggler-2.webp',w:412,h:860}],
+    type:'free',
+    url:'https://sam-the-smuggler.pages.dev',
+    badge:'updated',
+    category:'game',
+    btnColor:'#E05656',btnTextColor:'#fff',
   },
   {
     id:'appnest-casino',
@@ -1966,30 +1940,6 @@ var APPS = [
     url:'https://appnest-casino.pages.dev',
     badge:'',
     category:'game',
-    rating:0, ratingCount:0,
-    btnColor:'#D4AF37',btnTextColor:'#000',
-  },
-  {
-    id:'tavlanest',
-    emoji:'🎲',
-    heroColor:'linear-gradient(135deg,#140A04 0%,#3A2008 100%)',
-    heroImg:'pics-home/tavlanest.webp',
-    name:{he:'TavlaNest — שש-בש ודמקה',en:'TavlaNest — Backgammon & Checkers',ru:'TavlaNest — Нарды и шашки',es:'TavlaNest — Backgammon y damas',ar:'TavlaNest — طاولة وداما'},
-    cat:{he:'🎮 משחק',en:'🎮 Game',ru:'🎮 Игра',es:'🎮 Juego',ar:'🎮 لعبة'},
-    tag:{he:'משחק',en:'Game',ru:'Игра',es:'Juego',ar:'لعبة'},
-    tagColor:'#D4AF371F',tagTextColor:'#D4AF37',
-    desc:{he:'שש-בש ודמקה — מול המחשב, שניים בטלפון אחד, ואונליין עם חבר כולל שיחה קולית.',en:'Backgammon and checkers — vs the computer, two players on one phone, or online with a friend including voice chat.',ru:'Нарды и шашки — против компьютера, вдвоём или онлайн с голосом.',es:'Backgammon y damas — contra la máquina, dos en un móvil u online con voz.',ar:'طاولة وداما — ضد الحاسوب أو اثنان على هاتف أو أونلاين مع صوت.'},
-    features:[
-      {icon:'🤖',he:'מול המחשב',en:'Vs computer',ru:'Против ИИ',es:'Contra la máquina',ar:'ضد الحاسوب'},
-      {icon:'📱',he:'שניים בטלפון אחד',en:'Two on one phone',ru:'Вдвоём',es:'Dos en un móvil',ar:'اثنان على هاتف'},
-      {icon:'🎙️',he:'אונליין עם קול',en:'Online with voice',ru:'Онлайн с голосом',es:'Online con voz',ar:'أونلاين مع صوت'},
-    ],
-    screenshots:[{src:'pics-b/tavlanest-1.webp',w:412,h:860},{src:'pics-b/tavlanest-2.webp',w:412,h:860},{src:'pics-b/tavlanest-3.webp',w:412,h:860}],
-    type:'free',
-    url:'https://tavlanest.pages.dev',
-    badge:'updated',
-    category:'game',
-    rating:0, ratingCount:0,
     btnColor:'#D4AF37',btnTextColor:'#000',
   },
   {
@@ -2012,8 +1962,29 @@ var APPS = [
     url:'https://lingonest.pages.dev',
     badge:'',
     category:'edu',
-    rating:0, ratingCount:0,
     btnColor:'#4A9EFF',btnTextColor:'#000',
+  },
+  {
+    id:'tavlanest',
+    emoji:'🎲',
+    heroColor:'linear-gradient(135deg,#140A04 0%,#3A2008 100%)',
+    heroImg:'pics-home/tavlanest.webp',
+    name:{he:'TavlaNest — שש-בש ודמקה',en:'TavlaNest — Backgammon & Checkers',ru:'TavlaNest — Нарды и шашки',es:'TavlaNest — Backgammon y damas',ar:'TavlaNest — طاولة وداما'},
+    cat:{he:'🎮 משחק',en:'🎮 Game',ru:'🎮 Игра',es:'🎮 Juego',ar:'🎮 لعبة'},
+    tag:{he:'משחק',en:'Game',ru:'Игра',es:'Juego',ar:'لعبة'},
+    tagColor:'#D4AF371F',tagTextColor:'#D4AF37',
+    desc:{he:'שש-בש ודמקה — מול המחשב, שניים בטלפון אחד, ואונליין עם חבר כולל שיחה קולית.',en:'Backgammon and checkers — vs the computer, two players on one phone, or online with a friend including voice chat.',ru:'Нарды и шашки — против компьютера, вдвоём или онлайн с голосом.',es:'Backgammon y damas — contra la máquina, dos en un móvil u online con voz.',ar:'طاولة وداما — ضد الحاسوب أو اثنان على هاتف أو أونلاين مع صوت.'},
+    features:[
+      {icon:'🤖',he:'מול המחשב',en:'Vs computer',ru:'Против ИИ',es:'Contra la máquina',ar:'ضد الحاسوب'},
+      {icon:'📱',he:'שניים בטלפון אחד',en:'Two on one phone',ru:'Вдвоём',es:'Dos en un móvil',ar:'اثنان على هاتف'},
+      {icon:'🎙️',he:'אונליין עם קול',en:'Online with voice',ru:'Онлайн с голосом',es:'Online con voz',ar:'أونلاين مع صوت'},
+    ],
+    screenshots:[{src:'pics-b/tavlanest-1.webp',w:412,h:860},{src:'pics-b/tavlanest-2.webp',w:412,h:860},{src:'pics-b/tavlanest-3.webp',w:412,h:860}],
+    type:'free',
+    url:'https://tavlanest.pages.dev',
+    badge:'updated',
+    category:'game',
+    btnColor:'#D4AF37',btnTextColor:'#000',
   },
   {
     id:'yanivnest',
@@ -2035,31 +2006,7 @@ var APPS = [
     url:'https://yanivnest.pages.dev',
     badge:'',
     category:'game',
-    rating:0, ratingCount:0,
     btnColor:'#4CAF7A',btnTextColor:'#000',
-  },
-  {
-    id:'rummynest',
-    emoji:'🀄',
-    heroColor:'linear-gradient(135deg,#0A0F1A 0%,#14243A 100%)',
-    heroImg:'pics-home/rummynest.webp',
-    name:{he:'RummyNest — ג׳ין רמי',en:'RummyNest — Gin Rummy',ru:'RummyNest — Джин рамми',es:'RummyNest — Gin Rummy',ar:'RummyNest — جين رامي'},
-    cat:{he:'🎮 משחק',en:'🎮 Game',ru:'🎮 Игра',es:'🎮 Juego',ar:'🎮 لعبة'},
-    tag:{he:'משחק',en:'Game',ru:'Игра',es:'Juego',ar:'لعبة'},
-    tagColor:'#4A9EFF1F',tagTextColor:'#4A9EFF',
-    desc:{he:'שלושה משחקי רמי באפליקציה אחת: ג׳ין רמי, רמי הורדות ורמיקוב. מול המחשב, בטלפון אחד או אונליין, עם קלפים או אבנים.',en:'Three rummy games in one app: gin rummy, meld rummy and tile rummy. Vs. computer, on one phone or online, with cards or tiles.',ru:'Три игры рамми в одном приложении: джин, рамми с выкладкой и рамми с фишками.',es:'Tres juegos de rummy en una app: gin rummy, rummy con bajadas y rummy de fichas.',ar:'ثلاث ألعاب رمي في تطبيق واحد: جين رمي ورمي بالتنزيل ورمي بالأحجار.'},
-    features:[
-      {icon:'🃏',he:'קלפים או אבנים',en:'Cards or tiles',ru:'Карты или фишки',es:'Cartas o fichas',ar:'ورق أو أحجار'},
-      {icon:'🤖',he:'מול המחשב',en:'Vs computer',ru:'Против ИИ',es:'Contra la máquina',ar:'ضد الحاسوب'},
-      {icon:'🌐',he:'אונליין עם חבר',en:'Online with a friend',ru:'Онлайн с другом',es:'Online con un amigo',ar:'أونلاين مع صديق'},
-    ],
-    screenshots:[{src:'pics-b/rummynest-1.webp',w:412,h:860},{src:'pics-b/rummynest-2.webp',w:412,h:860}],
-    type:'free',
-    url:'https://rummynest.pages.dev',
-    badge:'updated',
-    category:'game',
-    rating:0, ratingCount:0,
-    btnColor:'#4A9EFF',btnTextColor:'#000',
   },
   {
     id:'classnest',
@@ -2081,8 +2028,29 @@ var APPS = [
     url:'https://classnest.pages.dev',
     badge:'',
     category:'edu',
-    rating:0, ratingCount:0,
     btnColor:'#E05656',btnTextColor:'#fff',
+  },
+  {
+    id:'rummynest',
+    emoji:'🀄',
+    heroColor:'linear-gradient(135deg,#0A0F1A 0%,#14243A 100%)',
+    heroImg:'pics-home/rummynest.webp',
+    name:{he:'RummyNest — ג׳ין רמי',en:'RummyNest — Gin Rummy',ru:'RummyNest — Джин рамми',es:'RummyNest — Gin Rummy',ar:'RummyNest — جين رامي'},
+    cat:{he:'🎮 משחק',en:'🎮 Game',ru:'🎮 Игра',es:'🎮 Juego',ar:'🎮 لعبة'},
+    tag:{he:'משחק',en:'Game',ru:'Игра',es:'Juego',ar:'لعبة'},
+    tagColor:'#4A9EFF1F',tagTextColor:'#4A9EFF',
+    desc:{he:'שלושה משחקי רמי באפליקציה אחת: ג׳ין רמי, רמי הורדות ורמיקוב. מול המחשב, בטלפון אחד או אונליין, עם קלפים או אבנים.',en:'Three rummy games in one app: gin rummy, meld rummy and tile rummy. Vs. computer, on one phone or online, with cards or tiles.',ru:'Три игры рамми в одном приложении: джин, рамми с выкладкой и рамми с фишками.',es:'Tres juegos de rummy en una app: gin rummy, rummy con bajadas y rummy de fichas.',ar:'ثلاث ألعاب رمي في تطبيق واحد: جين رمي ورمي بالتنزيل ورمي بالأحجار.'},
+    features:[
+      {icon:'🃏',he:'קלפים או אבנים',en:'Cards or tiles',ru:'Карты или фишки',es:'Cartas o fichas',ar:'ورق أو أحجار'},
+      {icon:'🤖',he:'מול המחשב',en:'Vs computer',ru:'Против ИИ',es:'Contra la máquina',ar:'ضد الحاسوب'},
+      {icon:'🌐',he:'אונליין עם חבר',en:'Online with a friend',ru:'Онлайн с другом',es:'Online con un amigo',ar:'أونلاين مع صديق'},
+    ],
+    screenshots:[{src:'pics-b/rummynest-1.webp',w:412,h:860},{src:'pics-b/rummynest-2.webp',w:412,h:860}],
+    type:'free',
+    url:'https://rummynest.pages.dev',
+    badge:'updated',
+    category:'game',
+    btnColor:'#4A9EFF',btnTextColor:'#000',
   },
   {
     id:'flagnest',
@@ -2105,8 +2073,29 @@ var APPS = [
     url:'https://flagnest.pages.dev',
     badge:'updated',
     category:'game',
-    rating:0, ratingCount:0,
     btnColor:'#E05656',btnTextColor:'#fff',
+  },
+  {
+    id:'worknest',
+    emoji:'⏱️',
+    heroColor:'linear-gradient(135deg,#0A1A14 0%,#123A2A 100%)',
+    heroImg:'pics-home/worknest.webp',
+    name:{he:'WorkNest — מעקב שעות העבודה שלי',en:'WorkNest — My Work Hours',ru:'WorkNest — Мои рабочие часы',es:'WorkNest — Mis horas de trabajo',ar:'WorkNest — ساعات عملي'},
+    cat:{he:'⏱️ עבודה · שכר',en:'⏱️ Work · Pay',ru:'⏱️ Работа',es:'⏱️ Trabajo',ar:'⏱️ عمل'},
+    tag:{he:'עבודה',en:'Work',ru:'Работа',es:'Trabajo',ar:'عمل'},
+    tagColor:'rgba(76,175,122,0.12)',tagTextColor:'#4CAF7A',
+    desc:{he:'מעקב משמרות, שעות ושכר — כניסה ויציאה בלחיצה, סיכומים חודשיים וגיבוי. המידע נשמר על המכשיר בלבד.',en:'Track shifts, hours and pay — one-tap clock in/out, monthly summaries and backup. Data stays on your device.',ru:'Учёт смен, часов и зарплаты — итоги за месяц.',es:'Registro de turnos, horas y salario — resúmenes mensuales.',ar:'تتبع الورديات والساعات والأجر — ملخصات شهرية.'},
+    features:[
+      {icon:'⏱️',he:'כניסה/יציאה בלחיצה',en:'One-tap clock in/out',ru:'Отметка в одно касание',es:'Fichaje en un toque',ar:'تسجيل بلمسة'},
+      {icon:'💰',he:'חישוב שכר',en:'Pay calculation',ru:'Расчёт зарплаты',es:'Cálculo de salario',ar:'حساب الأجر'},
+      {icon:'📊',he:'סיכום חודשי',en:'Monthly summary',ru:'Итоги месяца',es:'Resumen mensual',ar:'ملخص شهري'},
+    ],
+    screenshots:[{src:'pics-b/worknest-1.webp',w:412,h:860},{src:'pics-b/worknest-2.webp',w:412,h:860}],
+    type:'free',
+    url:'https://worknest-app.pages.dev',
+    badge:'',
+    category:'tool',
+    btnColor:'#4CAF7A',btnTextColor:'#000',
   },
   {
     id:'kangaroo3d',
@@ -2130,31 +2119,7 @@ var APPS = [
     url:'https://appnest-3d-arcade-collection.pages.dev/kangaroo/',
     badge:'updated',
     category:'game',
-    rating:0, ratingCount:0,
     btnColor:'#f5c842',btnTextColor:'#000',
-  },
-  {
-    id:'worknest',
-    emoji:'⏱️',
-    heroColor:'linear-gradient(135deg,#0A1A14 0%,#123A2A 100%)',
-    heroImg:'pics-home/worknest.webp',
-    name:{he:'WorkNest — מעקב שעות העבודה שלי',en:'WorkNest — My Work Hours',ru:'WorkNest — Мои рабочие часы',es:'WorkNest — Mis horas de trabajo',ar:'WorkNest — ساعات عملي'},
-    cat:{he:'⏱️ עבודה · שכר',en:'⏱️ Work · Pay',ru:'⏱️ Работа',es:'⏱️ Trabajo',ar:'⏱️ عمل'},
-    tag:{he:'עבודה',en:'Work',ru:'Работа',es:'Trabajo',ar:'عمل'},
-    tagColor:'rgba(76,175,122,0.12)',tagTextColor:'#4CAF7A',
-    desc:{he:'מעקב משמרות, שעות ושכר — כניסה ויציאה בלחיצה, סיכומים חודשיים וגיבוי. המידע נשמר על המכשיר בלבד.',en:'Track shifts, hours and pay — one-tap clock in/out, monthly summaries and backup. Data stays on your device.',ru:'Учёт смен, часов и зарплаты — итоги за месяц.',es:'Registro de turnos, horas y salario — resúmenes mensuales.',ar:'تتبع الورديات والساعات والأجر — ملخصات شهرية.'},
-    features:[
-      {icon:'⏱️',he:'כניסה/יציאה בלחיצה',en:'One-tap clock in/out',ru:'Отметка в одно касание',es:'Fichaje en un toque',ar:'تسجيل بلمسة'},
-      {icon:'💰',he:'חישוב שכר',en:'Pay calculation',ru:'Расчёт зарплаты',es:'Cálculo de salario',ar:'حساب الأجر'},
-      {icon:'📊',he:'סיכום חודשי',en:'Monthly summary',ru:'Итоги месяца',es:'Resumen mensual',ar:'ملخص شهري'},
-    ],
-    screenshots:[{src:'pics-b/worknest-1.webp',w:412,h:860},{src:'pics-b/worknest-2.webp',w:412,h:860}],
-    type:'free',
-    url:'https://worknest-app.pages.dev',
-    badge:'',
-    category:'tool',
-    rating:0, ratingCount:0,
-    btnColor:'#4CAF7A',btnTextColor:'#000',
   },
   {
     id:'galaxy3d',
@@ -2179,8 +2144,29 @@ var APPS = [
     url:'https://appnest-3d-arcade-collection.pages.dev/galaxy/',
     badge:'updated',
     category:'game',
-    rating:0, ratingCount:0,
     btnColor:'#6366f1',btnTextColor:'#fff',
+  },
+  {
+    id:'appnest-studio',
+    emoji:'🎚️',
+    heroColor:'linear-gradient(135deg,#140A1A 0%,#2A1440 100%)',
+    heroImg:'pics-home/appnest-studio.webp',
+    name:{he:'אולפן AppNest — AppNest Studio',en:'AppNest Studio',ru:'AppNest Studio — Студия',es:'AppNest Studio — Estudio',ar:'AppNest Studio — استوديو'},
+    cat:{he:'🎚️ אודיו · וידאו',en:'🎚️ Audio · Video',ru:'🎚️ Аудио · Видео',es:'🎚️ Audio · Vídeo',ar:'🎚️ صوت · فيديو'},
+    tag:{he:'אולפן',en:'Studio',ru:'Студия',es:'Estudio',ar:'استوديو'},
+    tagColor:'rgba(170,110,255,0.12)',tagTextColor:'#AA6EFF',
+    desc:{he:'הקלטה, עריכת אודיו, קליפי מילים לשירים, ממיר קבצים ועמדת DJ שמחברת שירים לפי הביט. הכול בדפדפן, בלי העלאה לשרת.',en:'Recording, audio editing, lyric videos, a file converter and a DJ desk that mixes songs on the beat. All in the browser, no uploads.',ru:'Запись, монтаж аудио, клипы с текстом, конвертер и диджейский пульт. Всё в браузере.',es:'Grabación, edición de audio, vídeos con letra, conversor y mesa de DJ. Todo en el navegador.',ar:'تسجيل وتحرير صوت ومقاطع كلمات ومحول ملفات ومنصة DJ. كل ذلك في المتصفح.'},
+    features:[
+      {icon:'🎙️',he:'הקלטה ועריכה',en:'Record & edit',ru:'Запись и монтаж',es:'Grabar y editar',ar:'تسجيل وتحرير'},
+      {icon:'🎬',he:'שיר ← קליפ מילים',en:'Song → lyric clip',ru:'Песня → клип',es:'Canción → clip',ar:'أغنية ← مقطع'},
+      {icon:'🎧',he:'עמדת DJ',en:'DJ deck',ru:'DJ-пульт',es:'Mesa DJ',ar:'منصة DJ'},
+    ],
+    screenshots:[{src:'pics-b/appnest-studio-1.webp',w:412,h:860},{src:'pics-b/appnest-studio-2.webp',w:412,h:860},{src:'pics-b/appnest-studio-3.webp',w:412,h:860}],
+    type:'free',
+    url:'https://appnest-studio.pages.dev',
+    badge:'updated',
+    category:'tool',
+    btnColor:'#AA6EFF',btnTextColor:'#fff',
   },
   {
     id:'starcoop',
@@ -2205,31 +2191,7 @@ var APPS = [
     url:'https://appnest-3d-arcade-collection.pages.dev/coop/',
     badge:'updated',
     category:'game',
-    rating:0, ratingCount:0,
     btnColor:'#a06cf5',btnTextColor:'#fff',
-  },
-  {
-    id:'appnest-studio',
-    emoji:'🎚️',
-    heroColor:'linear-gradient(135deg,#140A1A 0%,#2A1440 100%)',
-    heroImg:'pics-home/appnest-studio.webp',
-    name:{he:'אולפן AppNest — AppNest Studio',en:'AppNest Studio',ru:'AppNest Studio — Студия',es:'AppNest Studio — Estudio',ar:'AppNest Studio — استوديو'},
-    cat:{he:'🎚️ אודיו · וידאו',en:'🎚️ Audio · Video',ru:'🎚️ Аудио · Видео',es:'🎚️ Audio · Vídeo',ar:'🎚️ صوت · فيديو'},
-    tag:{he:'אולפן',en:'Studio',ru:'Студия',es:'Estudio',ar:'استوديو'},
-    tagColor:'rgba(170,110,255,0.12)',tagTextColor:'#AA6EFF',
-    desc:{he:'הקלטה, עריכת אודיו, קליפי מילים לשירים, ממיר קבצים ועמדת DJ שמחברת שירים לפי הביט. הכול בדפדפן, בלי העלאה לשרת.',en:'Recording, audio editing, lyric videos, a file converter and a DJ desk that mixes songs on the beat. All in the browser, no uploads.',ru:'Запись, монтаж аудио, клипы с текстом, конвертер и диджейский пульт. Всё в браузере.',es:'Grabación, edición de audio, vídeos con letra, conversor y mesa de DJ. Todo en el navegador.',ar:'تسجيل وتحرير صوت ومقاطع كلمات ومحول ملفات ومنصة DJ. كل ذلك في المتصفح.'},
-    features:[
-      {icon:'🎙️',he:'הקלטה ועריכה',en:'Record & edit',ru:'Запись и монтаж',es:'Grabar y editar',ar:'تسجيل وتحرير'},
-      {icon:'🎬',he:'שיר ← קליפ מילים',en:'Song → lyric clip',ru:'Песня → клип',es:'Canción → clip',ar:'أغنية ← مقطع'},
-      {icon:'🎧',he:'עמדת DJ',en:'DJ deck',ru:'DJ-пульт',es:'Mesa DJ',ar:'منصة DJ'},
-    ],
-    screenshots:[{src:'pics-b/appnest-studio-1.webp',w:412,h:860},{src:'pics-b/appnest-studio-2.webp',w:412,h:860},{src:'pics-b/appnest-studio-3.webp',w:412,h:860}],
-    type:'free',
-    url:'https://appnest-studio.pages.dev',
-    badge:'updated',
-    category:'tool',
-    rating:0, ratingCount:0,
-    btnColor:'#AA6EFF',btnTextColor:'#fff',
   },
   {
     id:'poker3d',
@@ -2253,7 +2215,6 @@ var APPS = [
     url:'https://appnest-3d-arcade-collection.pages.dev/poker/',
     badge:'updated',
     category:'game',
-    rating:0, ratingCount:0,
     btnColor:'#f5c842',btnTextColor:'#000',
   },
   {
@@ -2276,7 +2237,6 @@ var APPS = [
     url:'https://body-atlas-appnest.pages.dev',
     badge:'',
     category:'edu',
-    rating:0, ratingCount:0,
     btnColor:'#E07A4F',btnTextColor:'#000',
   },
   {
@@ -2299,7 +2259,6 @@ var APPS = [
     url:'https://pcguide-app.pages.dev',
     badge:'',
     category:'tool',
-    rating:0, ratingCount:0,
     btnColor:'#4A9EFF',btnTextColor:'#000',
   },
   {
@@ -2322,7 +2281,6 @@ var APPS = [
     url:'https://locknest.pages.dev',
     badge:'',
     category:'edu',
-    rating:0, ratingCount:0,
     btnColor:'#D4AF37',btnTextColor:'#000',
   },
   {
@@ -2345,7 +2303,6 @@ var APPS = [
     url:'https://scout-s-guide.pages.dev',
     badge:'',
     category:'edu',
-    rating:0, ratingCount:0,
     btnColor:'#4CAF7A',btnTextColor:'#000',
   },
   {
@@ -2368,7 +2325,6 @@ var APPS = [
     url:'https://taichi24.pages.dev',
     badge:'',
     category:'edu',
-    rating:0, ratingCount:0,
     btnColor:'#E0E0E0',btnTextColor:'#000',
   },
   {
@@ -2391,7 +2347,6 @@ var APPS = [
     url:'https://teachnest-app.pages.dev',
     badge:'',
     category:'edu',
-    rating:0, ratingCount:0,
     btnColor:'#4AC0D0',btnTextColor:'#000',
   },
   {
@@ -2414,7 +2369,6 @@ var APPS = [
     url:'https://skannest.pages.dev',
     badge:'updated',
     category:'tool',
-    rating:0, ratingCount:0,
     btnColor:'#4A9EFF',btnTextColor:'#000',
   },
   {
@@ -2437,7 +2391,6 @@ var APPS = [
     url:'https://convertnest-app.pages.dev',
     badge:'updated',
     category:'tool',
-    rating:0, ratingCount:0,
     btnColor:'#4CAF7A',btnTextColor:'#000',
   },
   {
@@ -2460,7 +2413,6 @@ var APPS = [
     url:'https://audio-transcriptions.pages.dev',
     badge:'updated',
     category:'tool',
-    rating:0, ratingCount:0,
     btnColor:'#E075A8',btnTextColor:'#000',
   },
   {
@@ -2483,7 +2435,6 @@ var APPS = [
     url:'https://xray-camera.pages.dev',
     badge:'',
     category:'app',
-    rating:0, ratingCount:0,
     btnColor:'#4AC0D0',btnTextColor:'#000',
   },
   {
@@ -2514,7 +2465,6 @@ var APPS = [
     url:'https://mysticnest.pages.dev',
     badge:'',
     category:'app',
-    rating:0, ratingCount:0,
     btnColor:'#D4AF37',btnTextColor:'#000',
   },
   {
@@ -2539,7 +2489,6 @@ var APPS = [
     url:'https://exercisesapp.pages.dev',
     badge:'updated',
     category:'tool',
-    rating:0, ratingCount:0,
     btnColor:'#a06cf5',btnTextColor:'#fff',
   },
   {
@@ -2570,7 +2519,6 @@ var APPS = [
     url:'https://bdk-app.pages.dev',
     badge:'updated',
     category:'tool',
-    rating:0, ratingCount:0,
     btnColor:'#c9a84c',btnTextColor:'#000',
   },
   {
@@ -2601,7 +2549,6 @@ var APPS = [
     url:'https://autoclear-app.pages.dev',
     badge:'',
     category:'tool',
-    rating:0, ratingCount:0,
     btnColor:'#22d0d8',btnTextColor:'#000',
   },
   {
@@ -2631,7 +2578,6 @@ var APPS = [
     url:'https://vehicle-check-p0w7.onrender.com',
     badge:'',
     category:'tool',
-    rating:0, ratingCount:0,
     btnColor:'#6366f1',btnTextColor:'#fff',
   },
   {
@@ -2661,7 +2607,6 @@ var APPS = [
     url:'https://obd-scanner-pro.pages.dev',
     badge:'updated',
     category:'tool',
-    rating:0, ratingCount:0,
     btnColor:'#E05050',btnTextColor:'#fff',
   },
   {
@@ -2692,7 +2637,6 @@ var APPS = [
     url:'https://autodiag-pro.pages.dev',
     badge:'updated',
     category:'tool',
-    rating:0, ratingCount:0,
     btnColor:'#4CAF7A',btnTextColor:'#000',
   },
   {
@@ -2717,7 +2661,6 @@ var APPS = [
     url:'https://sunoprep.pages.dev',
     badge:'updated',
     category:'tool',
-    rating:0, ratingCount:0,
     btnColor:'#a06cf5',btnTextColor:'#fff',
   },
 ];
@@ -2729,6 +2672,7 @@ var curLang = 'he';
 var curFilter = 'all';
 var curCat = null;
 var reviews = {};
+try{ reviews = JSON.parse(localStorage.getItem('appnest_store_reviews')) || {}; }catch(e){}
 
 /* ════════════════════════════════
    LANG
@@ -2805,6 +2749,7 @@ document.addEventListener('click', function(e){
    FILTER & SEARCH
 ════════════════════════════════ */
 function setFilter(f, btn){
+  curPicks = null;
   curFilter = f;
   curCat = null;
   document.querySelectorAll('.filter-btn').forEach(function(b){ b.classList.remove('active'); });
@@ -2813,6 +2758,7 @@ function setFilter(f, btn){
 }
 
 function filterCat(cat){
+  curPicks = null; document.getElementById('searchInput').value = '';
   curCat = cat;
   curFilter = 'all';
   document.querySelectorAll('.filter-btn').forEach(function(b){ b.classList.remove('active'); });
@@ -2822,23 +2768,60 @@ function filterCat(cat){
 }
 
 function filterApps(){
+  curPicks = null;
   renderApps();
 }
 
 /* ════════════════════════════════
    RENDER CARDS
 ════════════════════════════════ */
+var curPicks = null;
+function appSearchText(app){
+  if(!app._s){
+    var o = [];
+    ['name','desc','tag','cat'].forEach(function(k){ for(var l in app[k]) o.push(app[k][l]); });
+    app.features.forEach(function(f){ for(var l in f) if(l!=='icon') o.push(f[l]); });
+    Object.defineProperty(app,'_s',{value:o.join(' ').toLowerCase()});
+  }
+  return app._s;
+}
+/* נסטי קורא לזה: מציג בחנות בדיוק את האפליקציות שנמצאו */
+function showPicks(ids, label){
+  curPicks = {ids:ids, label:label}; curCat = null; curFilter = 'all';
+  document.getElementById('searchInput').value = '';
+  document.querySelectorAll('.filter-btn').forEach(function(b){ b.classList.remove('active'); });
+  document.getElementById('filterAll').classList.add('active');
+  renderApps();
+  document.getElementById('apps').scrollIntoView({behavior:'smooth'});
+}
+
 function renderApps(){
   var grid = document.getElementById('appsGrid');
-  var search = document.getElementById('searchInput').value.toLowerCase();
-  var filtered = APPS.filter(function(app){
-    var name = TApp(app,'name').toLowerCase();
-    var desc = TApp(app,'desc').toLowerCase();
-    var matchSearch = !search || name.includes(search) || desc.includes(search);
-    var matchFilter = curFilter==='all' || app.type===curFilter;
-    var matchCat = !curCat || app.category===curCat;
-    return matchSearch && matchFilter && matchCat;
-  });
+  var search = document.getElementById('searchInput').value.toLowerCase().trim();
+  var ws = search.split(/[^\p{L}\p{N}+]+/u).filter(Boolean);
+  var fits = function(app){
+    return (curFilter==='all' || app.type===curFilter) && (!curCat || app.category===curCat);
+  };
+  var filtered;
+  if(curPicks){
+    filtered = curPicks.ids.map(function(id){ return APPS.find(function(a){ return a.id===id; }); }).filter(Boolean);
+  } else {
+    filtered = APPS.filter(function(app){
+      return fits(app) && ws.every(function(w){ return appSearchText(app).includes(w); });
+    });
+    // לא נמצאה התאמה מילולית? נסטי מנסה להבין את הכוונה
+    if(!filtered.length && ws.length && window.AppNestGuide){
+      filtered = (AppNestGuide.understand(search).all||[]).map(function(id){ return APPS.find(function(a){ return a.id===id; }); }).filter(function(a){ return a && fits(a); });
+    }
+  }
+  var bar = document.getElementById('picksBar');
+  if(!bar){ bar = document.createElement('div'); bar.id='picksBar'; bar.className='picks-bar'; grid.parentNode.insertBefore(bar, grid); }
+  bar.style.display = curPicks ? '' : 'none'; bar.textContent = '';
+  if(curPicks){
+    var lb = document.createElement('span'); lb.textContent = '🧭 '+T('nestyPicks')+curPicks.label+' ('+filtered.length+')';
+    var cb = document.createElement('button'); cb.textContent = T('clearPicks')+' ✕'; cb.onclick = function(){ curPicks = null; renderApps(); };
+    bar.appendChild(lb); bar.appendChild(cb);
+  }
 
   grid.innerHTML = '';
   if(!filtered.length){
@@ -2855,9 +2838,8 @@ function renderApps(){
     if(app.badge==='new') badges += '<span class="badge-pill badge-new">✨ NEW</span>';
     if(app.badge==='updated') badges += '<span class="badge-pill badge-updated">Updated</span>';
 
-    var ratingHtml = app.ratingCount > 0
-      ? '<span class="app-card-rating">★ '+app.rating+'</span><span class="app-card-views">('+app.ratingCount+')</span>'
-      : '';
+    var mine = (reviews[app.id]||[])[0];
+    var ratingHtml = mine ? '<span class="app-card-rating" title="'+T('myRating')+'">'+T('myRating')+' ★ '+mine.stars+'</span>' : '';
 
     var btnLabel = app.type==='free' ? TApp(app,'name')+' ›' : T('comingSoon');
 
@@ -2923,8 +2905,6 @@ document.addEventListener('keydown', function(e){
 function openModal(app){
   var box = document.getElementById('modalBox');
   var appReviews = reviews[app.id] || [];
-  var avgRating = app.rating;
-  var totalCount = app.ratingCount + appReviews.length;
 
   var featsHtml = app.features.map(function(f){
     return '<div class="feature-item"><span>'+f.icon+'</span><span>'+( f[curLang]||f.en )+'</span></div>';
@@ -2935,14 +2915,10 @@ function openModal(app){
     return '<button type="button" class="shot'+(s.w>s.h?' wide':'')+'" onclick="openShot(\''+app.id+'\','+i+')" aria-label="'+TApp(app,'name')+' '+(i+1)+'"><img src="'+s.src+'" width="'+s.w+'" height="'+s.h+'" alt="" loading="lazy"></button>';
   }).join('');
 
-  var starDisplay = avgRating > 0
-    ? '★'.repeat(Math.round(avgRating)) + '☆'.repeat(5-Math.round(avgRating))
-    : '☆☆☆☆☆';
-
   var reviewsHtml = appReviews.map(function(r){
     return '<div class="review-item">'+
       '<div class="review-stars">'+'★'.repeat(r.stars)+'☆'.repeat(5-r.stars)+'</div>'+
-      (r.text ? '<div class="review-text">'+r.text+'</div>' : '')+
+      (r.text ? '<div class="review-text">'+String(r.text).replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</div>' : '')+
       '<div class="review-date">'+r.date+'</div>'+
     '</div>';
   }).join('');
@@ -2968,7 +2944,6 @@ function openModal(app){
       '</div>'+
       '<div class="modal-name">'+TApp(app,'name')+'</div>'+
       '<div class="modal-meta">'+
-        (avgRating>0?'<div class="modal-meta-item">⭐ '+avgRating+' ('+totalCount+')</div>':'')+
         '<div class="modal-meta-item">🆓 '+T('free')+'</div>'+
       '</div>'+
       '<div class="modal-desc">'+TApp(app,'desc')+'</div>'+
@@ -2982,15 +2957,9 @@ function openModal(app){
 
       '<div class="ratings-section">'+
         '<div class="modal-section-title">'+T('ratings')+'</div>'+
-        '<div class="rating-summary">'+
-          (avgRating>0?'<div class="rating-big">'+avgRating+'</div>':'')+
-          '<div class="rating-stars-col">'+
-            '<div class="rating-stars">'+starDisplay+'</div>'+
-            '<div class="rating-count">'+totalCount+' '+( curLang==='he'?'דירוגים':curLang==='ru'?'оценок':curLang==='ar'?'تقييم':'ratings' )+'</div>'+
-          '</div>'+
-        '</div>'+
         '<div class="rate-prompt">'+
           '<p>'+T('rateThis')+'</p>'+
+          '<p style="font-size:11px;color:var(--text3);">'+T('rateLocal')+'</p>'+
           '<div class="star-btns" id="starBtns_'+app.id+'">'+
             [1,2,3,4,5].map(function(n){ return '<button class="star-btn" onclick="selectStar(\''+app.id+'\','+n+')">★</button>'; }).join('')+
           '</div>'+
@@ -3055,12 +3024,13 @@ function submitReview(appId){
   if(!stars){ showToast(curLang==='he'?'בחר דירוג קודם ⭐':curLang==='ru'?'Выберите оценку ⭐':'Please select a rating ⭐'); return; }
   var textEl = document.getElementById('reviewText_'+appId);
   var text = textEl ? textEl.value.trim() : '';
-  if(!reviews[appId]) reviews[appId] = [];
   var now = new Date();
-  reviews[appId].unshift({stars:stars, text:text, date:now.toLocaleDateString()});
+  reviews[appId] = [{stars:stars, text:text, date:now.toLocaleDateString()}];
+  try{ localStorage.setItem('appnest_store_reviews', JSON.stringify(reviews)); }catch(e){}
+  renderApps();
   var app = APPS.find(function(a){ return a.id===appId; });
   showToast(curLang==='he'?'תודה על הדירוג! ⭐':curLang==='ru'?'Спасибо за оценку! ⭐':curLang==='ar'?'شكراً على تقييمك! ⭐':'Thanks for your review! ⭐');
-  setTimeout(function(){ if(app) openModal(app); }, 800);
+  setTimeout(function(){ if(app && document.getElementById('appModal').classList.contains('on')) openModal(app); }, 800);
 }
 
 /* ════════════════════════════════

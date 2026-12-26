@@ -11,33 +11,33 @@
 
   /* ---------- UI strings ---------- */
   var UI = {
-    he: { btn: 'עזרה במציאת אפליקציה', title: 'נסטי · המדריך של AppNest', ph: 'מה אתה מחפש? למשל: משחק קלפים עם חברים',
+    he: { more: 'עוד נושאים…', btn: 'עזרה במציאת אפליקציה', title: 'נסטי · המדריך של AppNest', ph: 'מה אתה מחפש? למשל: משחק קלפים עם חברים',
       hello: 'היי! 👋 אני נסטי. ספר לי במילים שלך מה אתה מחפש, ואמצא לך את האפליקציה המתאימה.',
       found: 'מצאתי לך:', none: 'לא מצאתי בדיוק את זה 🤔 נסה לנסח אחרת, או בחר אחד מהנושאים:',
       showAll: 'הצג את כל התוצאות בחנות', open: 'פתח', cat: 'עברתי לקטגוריה', langDone: 'החלפתי שפה ✓',
       install: 'כדי להתקין את החנות: לחץ על "התקן את AppNest" למטה, או בתפריט הדפדפן ← "הוספה למסך הבית".',
       about: 'AppNest היא חנות של אפליקציות ומשחקים חינמיים — בלי פרסומות, בלי תשלום, ב-5 שפות. כל אפליקציה נשמרת על המכשיר שלך.',
       contact: 'אפשר לכתוב לנו ל-appnest55@gmail.com — נשמח לשמוע!', thanks: 'בכיף! 😊 עוד משהו?', send: 'שלח' },
-    en: { btn: 'Help me find an app', title: 'Nesty · AppNest guide', ph: 'What are you looking for? e.g. card game with friends',
+    en: { more: 'More topics…', btn: 'Help me find an app', title: 'Nesty · AppNest guide', ph: 'What are you looking for? e.g. card game with friends',
       hello: "Hi! 👋 I'm Nesty. Tell me in your own words what you're looking for and I'll find the right app.",
       found: 'Here is what I found:', none: "I couldn't find exactly that 🤔 Try other words, or pick a topic:",
       showAll: 'Show all results in the store', open: 'Open', cat: 'Switched to category', langDone: 'Language changed ✓',
       install: 'To install the store: tap "Install AppNest" below, or in the browser menu → "Add to Home screen".',
       about: 'AppNest is a store of free apps and games — no ads, no payments, in 5 languages. Every app keeps your data on your device.',
       contact: 'Write to us at appnest55@gmail.com — we would love to hear from you!', thanks: 'Anytime! 😊 Anything else?', send: 'Send' },
-    ru: { btn: 'Помочь найти', title: 'Нести · гид AppNest', ph: 'Что вы ищете? Например: карточная игра с друзьями',
+    ru: { more: 'Ещё темы…', btn: 'Помочь найти', title: 'Нести · гид AppNest', ph: 'Что вы ищете? Например: карточная игра с друзьями',
       hello: 'Привет! 👋 Я Нести. Опишите своими словами, что вы ищете, и я найду приложение.',
       found: 'Вот что я нашёл:', none: 'Не нашёл точно 🤔 Попробуйте иначе или выберите тему:',
       showAll: 'Показать все результаты', open: 'Открыть', cat: 'Категория', langDone: 'Язык изменён ✓',
       install: 'Чтобы установить: нажмите «Установить AppNest» внизу или меню браузера → «Добавить на главный экран».',
       about: 'AppNest — бесплатные приложения и игры без рекламы, на 5 языках.', contact: 'Пишите нам: appnest55@gmail.com', thanks: 'Пожалуйста! 😊', send: 'OK' },
-    es: { btn: 'Ayúdame a encontrar', title: 'Nesty · guía de AppNest', ph: '¿Qué buscas? Ej: juego de cartas con amigos',
+    es: { more: 'Más temas…', btn: 'Ayúdame a encontrar', title: 'Nesty · guía de AppNest', ph: '¿Qué buscas? Ej: juego de cartas con amigos',
       hello: '¡Hola! 👋 Soy Nesty. Dime con tus palabras qué buscas y te encuentro la app.',
       found: 'Esto es lo que encontré:', none: 'No encontré exactamente eso 🤔 Prueba otras palabras o elige un tema:',
       showAll: 'Ver todos los resultados', open: 'Abrir', cat: 'Categoría', langDone: 'Idioma cambiado ✓',
       install: 'Para instalar: pulsa «Instalar AppNest» abajo o menú del navegador → «Añadir a pantalla de inicio».',
       about: 'AppNest es una tienda de apps y juegos gratis, sin anuncios, en 5 idiomas.', contact: 'Escríbenos: appnest55@gmail.com', thanks: '¡De nada! 😊', send: 'OK' },
-    ar: { btn: 'ساعدني في الإيجاد', title: 'نستي · دليل AppNest', ph: 'ماذا تبحث؟ مثلاً: لعبة ورق مع الأصدقاء',
+    ar: { more: 'مواضيع أخرى…', btn: 'ساعدني في الإيجاد', title: 'نستي · دليل AppNest', ph: 'ماذا تبحث؟ مثلاً: لعبة ورق مع الأصدقاء',
       hello: 'مرحباً! 👋 أنا نستي. أخبرني بكلماتك عمّا تبحث وسأجد التطبيق المناسب.',
       found: 'هذا ما وجدته:', none: 'لم أجد ذلك بالضبط 🤔 جرّب كلمات أخرى أو اختر موضوعاً:',
       showAll: 'عرض كل النتائج', open: 'افتح', cat: 'الفئة', langDone: 'تم تغيير اللغة ✓',
@@ -83,6 +83,9 @@
     { id: 'vault', chip: { he: '🔐 סיסמאות ורעיונות', en: '🔐 Passwords & notes', ru: '🔐 Пароли', es: '🔐 Contraseñas', ar: '🔐 كلمات المرور' },
       k: ["סיסמה", "סיסמא", "סיסמאות", "כספת", "הצפנה", "פתק", "פתקים", "רעיון", "רעיונות", "password", "passwords", "vault", "secret", "notes", "ideas", "парол", "замет", "contraseña", "notas", "كلمة", "سر", "ملاحظات"],
       apps: ["vaultnest", "mythoughtsnest"] },
+    { id: 'satire', chip: { he: '🚦 סאטירה והומור', en: '🚦 Satire & humor', ru: '🚦 Сатира', es: '🚦 Sátira', ar: '🚦 سخرية' },
+      k: ["סאטירה", "הומור", "פוליטיקה", "הפגנה", "הפגנות", "קפלן", "בגין", "ממשלה", "satire", "humor", "politics", "protest", "сатира", "sátira", "سخرية"],
+      apps: ["beginkaplan", "sam-smuggler", "grandma-stocks"] },
     { id: 'faith', chip: { he: '🕯️ יהדות', en: '🕯️ Judaism', ru: '🕯️ Иудаизм', es: '🕯️ Judaísmo', ar: '🕯️ يهودية' },
       k: ["יהדות", "סידור", "תפילה", "תהילים", "מצוות", "תורה", "תנך", "צופן", "דת", "תפילין", "siddur", "prayer", "psalms", "torah", "bible", "jewish", "молитв", "тора", "oración", "biblia", "صلاة", "توراة"],
       apps: ["tzadik-nolad", "codenest"] },
@@ -126,6 +129,8 @@
       k: ['רנטגן', 'מצלמה', 'שלד', 'צחוק', 'מצחיק', 'xray', 'x-ray', 'camera', 'funny', 'рентген', 'cámara', 'أشعة'],
       apps: ['xray-camera'] }
   ];
+
+  var MAIN = ['cards', 'friends', 'kids', 'puzzles', 'action', 'learn', 'money', 'music', 'files'].map(function (id) { return TOPICS.filter(function (t) { return t.id === id; })[0]; });
 
   /* ---------- helpers ---------- */
   function L() { var c = (typeof curLang !== 'undefined' && curLang) || 'he'; return UI[c] ? c : 'en'; }
@@ -175,9 +180,10 @@
       if (!n) return;
       topicHits += n;
       if (t.cat && n > topCatScore) { topCat = t.cat; topCatScore = n; }
-      (t.apps || []).forEach(function (id, i) { scores[id] = (scores[id] || 0) + n * 10 - i; });
-      if (t.cat) allApps().forEach(function (a) { if (a.category === t.cat) scores[a.id] = (scores[a.id] || 0) + n * 3; });
+      (t.apps || []).forEach(function (id, i) { scores[id] = (scores[id] || 0) + 10 + Math.min(n, 2) - i; });
     });
+    // נושא כללי (כל המשחקים) נכנס רק כשלא נמצא נושא מדויק יותר
+    if (topCat && !Object.keys(scores).length) allApps().forEach(function (a) { if (a.category === topCat) scores[a.id] = topCatScore * 3; });
     // free-text match over every app's names/descriptions (all languages)
     var STOP = ['רוצה','משהו','אפליקציה','אפליקציות','בשביל','שאני','אני','איך','something','app','apps','want','with','for','the','что','для','quiero','una','para','أريد'];
     var ftW = topicHits ? 1 : 4;
@@ -187,7 +193,8 @@
       if (n) scores[a.id] = (scores[a.id] || 0) + n * ftW;
     });
     var ranked = Object.keys(scores).filter(byId).sort(function (a, b) { return scores[b] - scores[a]; });
-    return { type: 'apps', ids: ranked.slice(0, 5), cat: topCat && !ranked.length ? topCat : (topicHits ? topCat : null), q: q };
+    var all = topicHits ? ranked.filter(function (id) { return scores[id] >= 3; }) : ranked;
+    return { type: 'apps', ids: all.slice(0, 5), all: all, cat: topCat && !ranked.length ? topCat : (topicHits ? topCat : null), q: q };
   }
 
   /* ---------- UI ---------- */
@@ -200,7 +207,7 @@
     + '#ng-panel.on{display:flex}'
     + '#ng-head{display:flex;align-items:center;gap:8px;padding:12px 14px;background:#151519;border-bottom:1px solid #2a2a32;font-weight:800;color:#e8c068}'
     + '#ng-head button{margin-inline-start:auto;background:none;border:0;color:#999;font-size:20px;cursor:pointer}'
-    + '#ng-log{flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:8px}'
+    + '#ng-log{color-scheme:dark;scrollbar-width:thin;flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:8px}'
     + '.ng-msg{max-width:88%;padding:9px 12px;border-radius:14px;line-height:1.55;font-size:14px;white-space:pre-wrap}'
     + '.ng-bot{background:#1b1b21;align-self:flex-start;border-start-start-radius:4px}'
     + '.ng-me{background:#c9973a;color:#080808;align-self:flex-end;border-start-end-radius:4px;font-weight:600}'
@@ -223,7 +230,8 @@
   function say(text, who) { var m = el('div', 'ng-msg ' + (who === 'me' ? 'ng-me' : 'ng-bot'), text); log.appendChild(m); log.scrollTop = log.scrollHeight; return m; }
   function chips(list) {
     var box = el('div', 'ng-chips');
-    list.forEach(function (t) { var c = el('button', 'ng-chip', t.chip[L()] || t.chip.en); c.onclick = function () { ask(t.chip[L()] || t.chip.en); }; box.appendChild(c); });
+    list.forEach(function (t) { var c = el('button', 'ng-chip', t.chip[L()] || t.chip.en); c.onclick = function () { askTopic(t); }; box.appendChild(c); });
+    if (list.length < TOPICS.length) { var m = el('button', 'ng-chip', S('more')); m.onclick = function () { box.remove(); chips(TOPICS); }; box.appendChild(m); }
     log.appendChild(box); log.scrollTop = log.scrollHeight;
   }
   function appList(ids) {
@@ -240,6 +248,20 @@
     log.appendChild(box); log.scrollTop = log.scrollHeight;
   }
 
+  /* לחיצה על נושא: בדיוק האפליקציות של הנושא, בכל שפה, בלי לנחש מהמילים */
+  function askTopic(t) {
+    var name = t.chip[L()] || t.chip.en;
+    say(name, 'me');
+    var ids = t.apps ? t.apps.filter(byId) : allApps().filter(function (a) { return a.category === t.cat; }).map(function (a) { return a.id; });
+    setTimeout(function () { results({ ids: ids.slice(0, 5), all: ids }, name); log.scrollTop = log.scrollHeight; }, 180);
+  }
+  function results(r, name) {
+    say(S('found')); appList(r.ids);
+    var link = el('button', 'ng-link', S('showAll') + ' (' + r.all.length + ')');
+    link.onclick = function () { panel.classList.remove('on'); if (typeof showPicks === 'function') showPicks(r.all, name); };
+    log.appendChild(link);
+  }
+
   function ask(q) {
     q = String(q || '').trim(); if (!q) return;
     say(q, 'me');
@@ -251,19 +273,11 @@
       if (r.type === 'about') { say(S('about')); return; }
       if (r.type === 'thanks') { say(S('thanks')); return; }
       if (r.ids.length) {
-        say(S('found')); appList(r.ids);
-        var all = el('button', 'ng-link', S('showAll'));
-        all.onclick = function () {
-          panel.classList.remove('on');
-          if (r.cat && typeof filterCat === 'function') { filterCat(r.cat); return; }
-          var si = document.getElementById('searchInput');
-          if (si) { si.value = q; if (typeof renderApps === 'function') renderApps(); var ap = document.getElementById('apps'); if (ap) ap.scrollIntoView({ behavior: 'smooth' }); }
-        };
-        log.appendChild(all);
+        results(r, q);
       } else if (r.cat && typeof filterCat === 'function') {
         say(S('cat') + ' ✓'); panel.classList.remove('on'); filterCat(r.cat);
       } else {
-        say(S('none')); chips(TOPICS.slice(0, 9));
+        say(S('none')); chips(MAIN);
       }
       log.scrollTop = log.scrollHeight;
     }, 180);
@@ -296,7 +310,7 @@
     btn.onclick = function () {
       var on = !panel.classList.contains('on');
       panel.classList.toggle('on', on);
-      if (on && !started) { started = true; say(S('hello')); chips(TOPICS.slice(0, 9)); }
+      if (on && !started) { started = true; say(S('hello')); chips(MAIN); }
       if (on) setTimeout(function () { input.focus(); }, 50);
     };
     refreshUI();
