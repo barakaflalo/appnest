@@ -7,439 +7,306 @@
 (function(){try{if(location.hostname==='barakaflalo.github.io'){var p=location.pathname.replace(/^\/appnest/i,'')||'/';location.replace('https://appnest-store.pages.dev'+p+location.search+location.hash);}}catch(e){}})();
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="AppNest — קן האפליקציות. אפליקציות, משחקים וכלים בחינם לכולם.">
 <title>AppNest — קן האפליקציות</title>
+<meta name="description" content="AppNest — קן האפליקציות. אפליקציות, משחקים וכלים בחינם לכולם, רובם ב-5 שפות.">
+<link rel="canonical" href="https://appnest-store.pages.dev/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AppNest">
+<meta property="og:title" content="AppNest — קן האפליקציות">
+<meta property="og:description" content="אפליקציות, משחקים וכלים בחינם — בלי פרסומות, בלי תשלום, רובם ב-5 שפות.">
+<meta property="og:url" content="https://appnest-store.pages.dev/">
+<meta property="og:image" content="https://appnest-store.pages.dev/pics-share/_store.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#080808">
 <link rel="apple-touch-icon" href="icon-192.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800;900&family=Heebo:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="fonts/fonts.css">
 <style>
 *{box-sizing:border-box;margin:0;padding:0;}
 :root{
-  --bg:#080808;--bg2:#0f0f0f;--bg3:#141414;--bg4:#1c1c1c;
+  --bg:#080808;--bg3:#141414;--bg4:#1d1d1d;
   --gold:#c9973a;--gold2:#e8b84b;--gold3:#f5d080;
-  --gold-dim:rgba(201,151,58,0.10);--gold-border:rgba(201,151,58,0.22);
-  --text:#efefef;--text2:#aaa;--text3:#555;
-  --green:#3ecf6c;--teal:#22d0d8;--red:#f06060;--yellow:#f5c842;--purple:#a06cf5;
-  --r:10px;--r2:16px;--r3:24px;
+  --gold-dim:rgba(201,151,58,.10);--gold-border:rgba(201,151,58,.26);--line:rgba(255,255,255,.08);
+  --text:#f2f0ec;--text2:#b9b6b0;--text3:#8d8a84;
+  --green:#3ecf6c;--yellow:#f5c842;
+  --r:10px;--r2:16px;--r3:24px;--pad:40px;
+  --body:'Heebo',system-ui,'Segoe UI',Arial,sans-serif;--display:'Syne','Heebo',system-ui,'Segoe UI',Arial,sans-serif;
 }
-html{scroll-behavior:smooth;}
-body{background:var(--bg);color:var(--text);font-family:'Heebo',sans-serif;min-height:100vh;overflow-x:hidden;}
-body::before{
-  content:'';position:fixed;inset:0;z-index:0;pointer-events:none;
-  background-image:linear-gradient(rgba(201,151,58,0.025) 1px,transparent 1px),linear-gradient(90deg,rgba(201,151,58,0.025) 1px,transparent 1px);
-  background-size:48px 48px;
-}
+html{scroll-behavior:smooth;color-scheme:dark;}
+body{background:var(--bg);color:var(--text);font-family:var(--body);min-height:100vh;overflow-x:clip;}
+body::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:linear-gradient(rgba(201,151,58,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(201,151,58,.03) 1px,transparent 1px);background-size:48px 48px;}
+button{font-family:inherit;}
+:focus-visible{outline:2px solid var(--gold2);outline-offset:3px;}
+.wrap{max-width:1320px;margin:0 auto;padding-inline:var(--pad);}
 
 /* NAV */
-.nav{display:flex;justify-content:space-between;align-items:center;padding:0 40px;height:62px;position:sticky;top:0;z-index:200;background:rgba(8,8,8,0.92);backdrop-filter:blur(16px);border-bottom:1px solid var(--gold-border);}
-.logo-row{display:flex;align-items:center;gap:13px;text-decoration:none;}
-.logo-hex{width:38px;height:38px;flex-shrink:0;}
-.logo-name{font-family:'Syne',sans-serif;font-size:19px;font-weight:900;color:var(--gold2);letter-spacing:0.5px;line-height:1;}
-.logo-sub{font-size:8px;color:var(--text3);letter-spacing:2.5px;text-transform:uppercase;margin-top:2px;}
+.nav{position:sticky;top:0;z-index:200;background:rgba(8,8,8,.94);backdrop-filter:blur(16px);border-bottom:1px solid var(--gold-border);}
+.nav .wrap{display:flex;justify-content:space-between;align-items:center;height:62px;}
+.logo-row{display:flex;align-items:center;gap:12px;text-decoration:none;}
+.logo-row img{width:38px;height:38px;}
+.logo-name{font-family:var(--display);font-size:20px;font-weight:800;color:var(--gold2);line-height:1;}
+.logo-sub{font-size:11px;color:var(--text3);margin-top:4px;}
 .nav-center{display:flex;gap:4px;}
-.nav-link{font-size:12px;font-weight:500;color:var(--text2);padding:7px 14px;border-radius:20px;cursor:pointer;text-decoration:none;transition:color 0.15s,background 0.15s;}
+.nav-link{font-size:14px;font-weight:500;color:var(--text2);padding:8px 14px;border-radius:20px;text-decoration:none;}
 .nav-link:hover{color:var(--gold2);background:var(--gold-dim);}
-.nav-right{display:flex;gap:8px;align-items:center;}
-
-/* LANG DROPDOWN */
 .lang-wrap{position:relative;}
-.lang-btn{background:transparent;border:1px solid var(--gold-border);color:var(--gold);border-radius:20px;padding:6px 14px;font-size:12px;cursor:pointer;font-family:'Heebo',sans-serif;font-weight:600;display:flex;align-items:center;gap:6px;transition:background 0.15s;}
+.lang-btn{background:transparent;border:1px solid var(--gold-border);color:var(--gold2);border-radius:20px;padding:9px 14px;font-size:13px;cursor:pointer;font-weight:600;display:flex;align-items:center;gap:7px;}
 .lang-btn:hover{background:var(--gold-dim);}
-.lang-flag{font-size:15px;}
-.lang-dropdown{position:absolute;top:calc(100% + 8px);left:0;background:var(--bg3);border:1px solid var(--gold-border);border-radius:var(--r2);overflow:hidden;min-width:150px;box-shadow:0 8px 30px rgba(0,0,0,0.5);display:none;z-index:300;}
+.lang-dropdown{position:absolute;top:calc(100% + 8px);inset-inline-end:0;background:var(--bg3);border:1px solid var(--gold-border);border-radius:var(--r2);overflow:hidden;min-width:160px;box-shadow:0 8px 30px rgba(0,0,0,.6);display:none;}
 .lang-wrap.open .lang-dropdown{display:block;}
-.lang-option{display:flex;align-items:center;gap:10px;padding:10px 14px;cursor:pointer;font-size:13px;transition:background 0.1s;}
+.lang-option{display:flex;align-items:center;gap:10px;width:100%;padding:12px 16px;cursor:pointer;font-size:14px;background:none;border:0;color:var(--text);text-align:start;}
 .lang-option:hover{background:var(--bg4);}
-.lang-option.active{color:var(--gold2);}
-.lang-option-flag{font-size:18px;}
-.lang-option-name{font-weight:500;}
+.lang-option.active{color:var(--gold2);font-weight:700;}
 
 /* HERO */
-.hero{position:relative;z-index:1;text-align:center;padding:90px 24px 70px;overflow:hidden;}
-.hero::after{content:'';position:absolute;top:-60px;left:50%;transform:translateX(-50%);width:700px;height:400px;background:radial-gradient(ellipse,rgba(201,151,58,0.08) 0%,transparent 70%);pointer-events:none;z-index:0;}
-.hero-content{position:relative;z-index:1;}
-.hero-badge{display:inline-flex;align-items:center;gap:8px;background:var(--gold-dim);border:1px solid var(--gold-border);color:var(--gold2);border-radius:20px;padding:6px 18px;font-size:11px;margin-bottom:28px;letter-spacing:1px;font-weight:600;}
-.h1{font-family:'Syne',sans-serif;font-size:62px;font-weight:900;line-height:1.0;margin-bottom:10px;letter-spacing:-2px;}
-.h1 .grad{background:linear-gradient(135deg,var(--gold) 0%,var(--gold3) 50%,var(--gold) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
-.h1-sub{font-size:17px;color:var(--text2);margin-bottom:44px;line-height:1.7;max-width:520px;margin-left:auto;margin-right:auto;}
-.hero-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;}
-.btn-gold{background:linear-gradient(135deg,var(--gold),var(--gold2));color:#080808;border:none;border-radius:var(--r);padding:14px 34px;font-size:14px;font-weight:800;cursor:pointer;text-decoration:none;display:inline-block;transition:opacity 0.15s,transform 0.1s;font-family:'Heebo',sans-serif;box-shadow:0 4px 20px rgba(201,151,58,0.3);}
-.btn-gold:hover{opacity:0.88;transform:translateY(-1px);}
-.btn-outline{background:transparent;color:var(--gold2);border:1.5px solid var(--gold-border);border-radius:var(--r);padding:14px 28px;font-size:14px;cursor:pointer;text-decoration:none;display:inline-block;transition:background 0.15s;font-family:'Heebo',sans-serif;font-weight:600;}
-.btn-outline:hover{background:var(--gold-dim);}
-
-/* SPOTLIGHT */
-.spotlight{position:relative;z-index:1;padding:0 40px 40px;}
-.spotlight-inner{background:linear-gradient(135deg,rgba(201,151,58,0.08),rgba(201,151,58,0.03));border:1px solid var(--gold-border);border-radius:var(--r3);padding:32px;display:flex;gap:28px;align-items:center;position:relative;overflow:hidden;}
-.spotlight-inner::before{content:'⭐ APP OF THE WEEK';position:absolute;top:14px;right:20px;font-size:10px;letter-spacing:2px;color:var(--gold);font-weight:700;opacity:0.7;}
-.spotlight-emoji{font-size:72px;flex-shrink:0;}
-.spotlight-content{flex:1;}
-.spotlight-label{font-size:10px;color:var(--gold);letter-spacing:3px;text-transform:uppercase;font-weight:700;margin-bottom:8px;}
-.spotlight-name{font-family:'Syne',sans-serif;font-size:26px;font-weight:900;margin-bottom:8px;}
-.spotlight-desc{font-size:14px;color:var(--text2);line-height:1.7;margin-bottom:16px;}
-.spotlight-btn{display:inline-block;background:linear-gradient(135deg,var(--gold),var(--gold2));color:#080808;border:none;border-radius:var(--r);padding:11px 28px;font-size:13px;font-weight:800;cursor:pointer;text-decoration:none;font-family:'Heebo',sans-serif;}
-
-/* STATS */
-.stats-row{position:relative;z-index:1;display:flex;justify-content:center;border-top:1px solid rgba(255,255,255,0.04);border-bottom:1px solid rgba(255,255,255,0.04);background:rgba(255,255,255,0.015);}
-.stat{flex:1;max-width:150px;text-align:center;padding:22px 12px;border-left:1px solid rgba(255,255,255,0.04);}
-.stat:last-child{border-left:none;}
-.stat-n{font-family:'Syne',sans-serif;font-size:28px;font-weight:800;color:var(--gold2);}
-.stat-l{font-size:10px;color:var(--text3);margin-top:4px;letter-spacing:0.5px;text-transform:uppercase;}
-
-/* SECTIONS */
-.sec{position:relative;z-index:1;padding:52px 40px;}
-.sec-header{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:20px;}
-.sec-label{font-size:10px;color:var(--gold);letter-spacing:3px;text-transform:uppercase;font-weight:700;margin-bottom:6px;}
-.sec-title{font-family:'Syne',sans-serif;font-size:22px;font-weight:800;}
-
-/* SEARCH + FILTER */
-.search-filter-row{display:flex;gap:12px;align-items:center;margin-bottom:24px;flex-wrap:wrap;}
-.search-wrap{position:relative;flex:1;min-width:200px;}
-.search-input{width:100%;background:var(--bg3);border:1px solid rgba(255,255,255,0.08);border-radius:var(--r2);padding:11px 42px 11px 16px;font-size:13px;color:var(--text);font-family:'Heebo',sans-serif;transition:border-color 0.15s;outline:none;}
-.search-input:focus{border-color:var(--gold-border);}
+.hero{position:relative;overflow:hidden;background:radial-gradient(ellipse 60% 90% at 50% 0,rgba(201,151,58,.13),transparent 70%);}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:40px;padding-block:34px 30px;}
+.hero-badge{font-size:13px;color:var(--gold2);font-weight:600;margin-bottom:14px;}
+.h1{font-family:var(--display);font-size:clamp(38px,5.2vw,68px);font-weight:900;line-height:1.04;margin-bottom:16px;text-wrap:balance;}
+.h1 .grad{background:linear-gradient(135deg,var(--gold),var(--gold3) 50%,var(--gold));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;}
+.h1-sub{font-size:17px;color:var(--text2);line-height:1.65;max-width:480px;margin-bottom:24px;}
+.search-wrap{position:relative;max-width:500px;}
+.search-input{width:100%;height:54px;background:#121212;border:1.5px solid var(--gold-border);border-radius:27px;padding-inline:50px 46px;font:500 16px var(--body);color:var(--text);outline:none;}
+.search-input:focus{border-color:var(--gold2);box-shadow:0 0 0 4px var(--gold-dim);}
 .search-input::placeholder{color:var(--text3);}
-.search-icon{position:absolute;left:14px;top:50%;transform:translateY(-50%);font-size:15px;pointer-events:none;}
-body[dir="rtl"] .search-icon{left:auto;right:14px;}
-body[dir="rtl"] .search-input{padding:11px 42px 11px 16px;}
-body:not([dir="rtl"]) .search-input{padding:11px 16px 11px 42px;}
-.filter-btns{display:flex;gap:6px;flex-wrap:wrap;}
-.filter-btn{background:var(--bg3);border:1px solid rgba(255,255,255,0.07);border-radius:20px;padding:8px 16px;font-size:12px;color:var(--text2);cursor:pointer;font-family:'Heebo',sans-serif;font-weight:600;transition:all 0.15s;white-space:nowrap;}
-.filter-btn:hover{border-color:var(--gold-border);color:var(--gold2);}
-.filter-btn.active{background:var(--gold-dim);border-color:var(--gold-border);color:var(--gold2);}
+.search-input::-webkit-search-cancel-button{display:none;}
+.search-icon{position:absolute;inset-inline-start:19px;top:17px;width:20px;height:20px;color:var(--gold2);pointer-events:none;}
+.search-clear{position:absolute;inset-inline-end:8px;top:8px;width:38px;height:38px;border:0;border-radius:50%;background:none;color:var(--text2);font-size:16px;cursor:pointer;display:none;}
+.comb{position:relative;height:352px;width:440px;justify-self:center;direction:ltr;}
+.hexa{position:absolute;width:140px;height:158px;padding:2.5px;background:linear-gradient(150deg,var(--gold3),var(--gold) 45%,#5d4415);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);border:0;cursor:pointer;transition:transform .2s;}
+.hexa span{display:block;width:100%;height:100%;clip-path:inherit;background:#111 no-repeat 50% 0/auto 100%;}
+.hexa:hover{transform:scale(1.06);z-index:2;}
+.hexa:focus-visible{outline:0;transform:scale(1.1);z-index:2;background:#fff;}
 
-/* CATEGORIES */
-.cats{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;}
-@media(max-width:900px){.cats{grid-template-columns:repeat(3,1fr);}}
-@media(max-width:420px){.cats{grid-template-columns:repeat(2,1fr);}}
-.cat{background:var(--bg3);border:1px solid rgba(255,255,255,0.05);border-radius:var(--r2);padding:20px 12px 16px;text-align:center;cursor:pointer;transition:border-color 0.15s,background 0.15s;text-decoration:none;display:block;}
-.cat:hover{border-color:var(--gold-border);background:var(--bg4);}
-.cat-i{font-size:32px;margin-bottom:10px;display:block;}
-.cat-n{font-size:13px;font-weight:700;}
-.cat-c{font-size:10px;color:var(--text3);margin-top:4px;}
+/* CATEGORY BAR */
+.catbar{position:sticky;top:62px;z-index:150;background:rgba(8,8,8,.94);backdrop-filter:blur(16px);border-block:1px solid var(--line);}
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-block:10px;}
+.chips::-webkit-scrollbar,.shelf-row::-webkit-scrollbar,.screenshots-row::-webkit-scrollbar{display:none;}
+.chip{flex:none;height:40px;padding:0 16px;border-radius:20px;border:1px solid var(--line);background:var(--bg3);color:var(--text2);font-size:14px;font-weight:600;cursor:pointer;white-space:nowrap;}
+.chip:hover{border-color:var(--gold-border);color:var(--gold2);}
+.chip.active{background:var(--gold2);border-color:var(--gold2);color:#080808;}
 
-/* APP CARDS */
-.apps-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;}
-@media(max-width:900px){.apps-grid{grid-template-columns:repeat(2,1fr);}}
-@media(max-width:580px){.apps-grid{grid-template-columns:1fr;}}
-.picks-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px;padding:10px 16px;border:1px solid var(--gold-border);border-radius:var(--r);background:var(--gold-dim);color:var(--gold2);font-size:14px;font-weight:700;}
-.picks-bar button{background:none;border:1px solid var(--gold-border);border-radius:20px;color:var(--gold2);padding:6px 14px;font:inherit;font-size:12px;cursor:pointer;white-space:nowrap;}
-.no-results{grid-column:1/-1;text-align:center;padding:40px;color:var(--text3);font-size:14px;}
+/* SHELVES */
+#apps{scroll-margin-top:125px;padding-block:30px 44px;min-height:60vh;}
+.shelf{margin-bottom:34px;}
+.shelf-head{display:flex;align-items:center;gap:12px;margin-bottom:14px;}
+.shelf-title{font-size:21px;font-weight:800;line-height:1.25;flex:1;}
+.show-all{background:none;border:0;color:var(--gold2);font-size:14px;font-weight:600;cursor:pointer;padding:10px 4px;white-space:nowrap;}
+.show-all:hover{text-decoration:underline;text-underline-offset:4px;}
+.arrows{display:flex;gap:6px;}
+.arrow{width:36px;height:36px;border-radius:50%;border:1px solid var(--gold-border);background:var(--bg3);color:var(--gold2);cursor:pointer;display:grid;place-items:center;}
+.arrow:hover{background:var(--gold-dim);}
+.arrow svg{width:16px;height:16px;}
+[dir=rtl] .arrow svg{transform:scaleX(-1);}
+.shelf-row{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;margin-inline:calc(var(--pad) * -1);padding:4px var(--pad) 6px;scroll-padding-inline:var(--pad);}
+.shelf-row .card{flex:none;width:248px;scroll-snap-align:start;}
+.apps-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(258px,1fr));gap:18px;}
+.no-results{grid-column:1/-1;text-align:center;padding:50px 10px;color:var(--text2);font-size:16px;}
 
-.app-card{background:var(--bg3);border:1px solid rgba(255,255,255,0.06);border-radius:var(--r2);overflow:hidden;transition:border-color 0.2s,transform 0.2s,box-shadow 0.2s;cursor:pointer;display:flex;flex-direction:column;position:relative;}
-.app-card:hover{border-color:var(--gold-border);transform:translateY(-3px);box-shadow:0 12px 40px rgba(0,0,0,0.4);}
-.app-card-hero{aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;font-size:52px;position:relative;overflow:hidden;}
-.app-card-body{padding:14px;flex:1;display:flex;flex-direction:column;}
-.app-card-badges{position:absolute;top:10px;right:10px;display:flex;flex-direction:column;gap:5px;align-items:flex-end;}
-body[dir="ltr"] .app-card-badges{right:auto;left:10px;align-items:flex-start;}
-.badge-pill{font-size:9px;padding:3px 8px;border-radius:20px;font-weight:700;letter-spacing:0.5px;}
-.badge-new{background:rgba(6,30,14,0.88);color:var(--green);border:1px solid rgba(60,207,108,0.3);}
-.badge-coming{background:rgba(201,151,58,0.2);color:var(--gold2);border:1px solid var(--gold-border);}
-.badge-updated{background:rgba(4,28,32,0.88);color:var(--teal);border:1px solid rgba(34,208,216,0.25);}
-.app-card-tags{display:flex;gap:6px;margin-bottom:8px;flex-wrap:wrap;}
-.app-tag{font-size:10px;padding:3px 9px;border-radius:20px;font-weight:600;}
-.app-card-name{font-family:'Syne',sans-serif;font-size:15px;font-weight:800;margin-bottom:5px;line-height:1.2;}
-.app-card-desc{font-size:11px;color:var(--text2);line-height:1.6;flex:1;margin-bottom:12px;}
-.app-card-footer{display:flex;justify-content:space-between;align-items:center;margin-top:auto;}
-.app-card-meta{display:flex;align-items:center;gap:8px;}
-.app-card-rating{font-size:11px;color:var(--yellow);}
-.app-card-views{font-size:10px;color:var(--text3);}
-.app-card-btn{font-size:11px;font-weight:700;padding:7px 14px;border-radius:8px;border:none;cursor:pointer;text-decoration:none;display:inline-block;transition:opacity 0.15s;font-family:'Heebo',sans-serif;}
+/* CARD */
+.card{position:relative;background:var(--bg3);border:1px solid var(--line);border-radius:var(--r2);overflow:hidden;display:flex;flex-direction:column;transition:border-color .2s,transform .2s;}
+.card:hover{border-color:var(--gold-border);transform:translateY(-3px);}
+.card-main{color:inherit;text-decoration:none;display:block;flex:1;}
+.card-main::after{content:'';position:absolute;inset:0;}
+.card-main:focus-visible{outline:0;}
+.card:has(.card-main:focus-visible){outline:2px solid var(--gold2);outline-offset:3px;}
+.cover{aspect-ratio:4/3;position:relative;overflow:hidden;display:grid;place-items:center;font-size:52px;}
+.cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0;}
+.badge-new{position:absolute;top:10px;inset-inline-start:10px;background:var(--gold2);color:#080808;font-size:12px;font-weight:700;padding:3px 10px;border-radius:12px;}
+.card-text{padding:13px 14px 4px;}
+.card-name{font-family:var(--display);font-size:16px;font-weight:700;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.card-sub{font-size:13px;color:var(--text2);line-height:1.45;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-height:19px;}
+.card-desc{font-size:13px;color:var(--text2);line-height:1.55;margin-top:8px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;}
+.card-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 14px 14px;}
+.card-meta{font-size:13px;color:var(--text3);}
+.card-meta.mine{color:var(--yellow);}
+.card-open{position:relative;z-index:1;font-size:13px;font-weight:700;padding:9px 18px;border-radius:18px;text-decoration:none;background:var(--gold-dim);border:1px solid var(--gold-border);color:var(--gold2);}
+.card-open:hover{background:var(--gold2);color:#080808;}
 
-/* NOTIFY BANNER */
-.notify-bar{background:rgba(60,207,108,0.06);border:1px solid rgba(60,207,108,0.15);border-radius:var(--r);padding:10px 14px;margin-top:10px;display:flex;align-items:center;gap:10px;}
-.notify-bar input{flex:1;background:transparent;border:none;outline:none;font-size:12px;color:var(--text);font-family:'Heebo',sans-serif;}
-.notify-bar input::placeholder{color:var(--text3);}
-.notify-bar-btn{background:var(--green);color:#000;border:none;border-radius:6px;padding:6px 14px;font-size:11px;font-weight:700;cursor:pointer;font-family:'Heebo',sans-serif;white-space:nowrap;}
-
-/* MODAL */
-.modal-overlay{display:none;position:fixed;inset:0;z-index:500;background:rgba(0,0,0,0.85);backdrop-filter:blur(8px);align-items:center;justify-content:center;padding:20px;}
+/* APP WINDOW */
+.modal-overlay{display:none;position:fixed;inset:0;z-index:500;background:rgba(0,0,0,.86);backdrop-filter:blur(8px);align-items:center;justify-content:center;padding:20px;}
 .modal-overlay.on{display:flex;}
-.modal-box{background:var(--bg3);border:1px solid var(--gold-border);border-radius:var(--r3);max-width:700px;width:100%;max-height:90vh;overflow-y:auto;box-shadow:0 30px 80px rgba(0,0,0,0.7);}
-.modal-hero{aspect-ratio:4/3;max-height:340px;width:100%;overflow:hidden;display:flex;align-items:center;justify-content:center;font-size:80px;border-radius:var(--r3) var(--r3) 0 0;position:relative;}
-.modal-close{z-index:3;position:absolute;top:16px;right:16px;background:rgba(0,0,0,0.5);border:1px solid rgba(255,255,255,0.1);color:var(--text2);border-radius:50%;width:34px;height:34px;font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background 0.15s;}
-.modal-close:hover{background:rgba(255,255,255,0.1);}
-.modal-body{padding:28px;}
-.modal-tags{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;}
-.modal-name{font-family:'Syne',sans-serif;font-size:26px;font-weight:900;margin-bottom:8px;}
-.modal-meta{display:flex;gap:16px;margin-bottom:16px;flex-wrap:wrap;}
-.modal-meta-item{font-size:12px;color:var(--text2);display:flex;align-items:center;gap:5px;}
-.modal-desc{font-size:14px;color:var(--text2);line-height:1.8;margin-bottom:24px;}
-.modal-section-title{font-size:11px;color:var(--gold);letter-spacing:2px;text-transform:uppercase;font-weight:700;margin-bottom:12px;}
-.feature-list{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:24px;}
-@media(max-width:480px){.feature-list{grid-template-columns:1fr;}}
-.feature-item{display:flex;align-items:flex-start;gap:8px;background:var(--bg4);border-radius:var(--r);padding:10px 12px;font-size:12px;color:var(--text2);line-height:1.5;}
-.feature-item span:first-child{font-size:14px;flex-shrink:0;margin-top:1px;}
-.screenshots-row{display:flex;gap:10px;overflow-x:auto;padding-bottom:6px;scrollbar-width:none;margin-bottom:6px;}
-.screenshots-row::-webkit-scrollbar{display:none;}
-.hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0;display:block;transition:transform .35s;}
-.app-card:hover .hero-img{transform:scale(1.035);}
-.app-card-hero::after{content:'';position:absolute;inset:auto 0 0 0;height:34px;background:linear-gradient(transparent,var(--bg3));pointer-events:none;}
-.app-card-badges{z-index:2;top:auto;bottom:12px;}
-.shot{flex-shrink:0;height:300px;width:auto;border-radius:12px;border:1px solid rgba(255,255,255,0.1);background:var(--bg4);padding:0;overflow:hidden;cursor:zoom-in;display:block;}
+body.modal-on{overflow:hidden;}
+body.modal-on #ng-btn,body.modal-on #installBtn{visibility:hidden;}
+.modal-box{position:relative;background:var(--bg3);border:1px solid var(--gold-border);border-radius:var(--r3);max-width:760px;width:100%;max-height:90vh;overflow-y:auto;scrollbar-width:thin;}
+.modal-top{display:grid;grid-template-columns:230px 1fr;gap:22px;padding:26px 26px 0;align-items:center;}
+.modal-cover{aspect-ratio:4/3;border-radius:var(--r2);overflow:hidden;position:relative;display:grid;place-items:center;font-size:64px;border:1px solid var(--line);}
+.modal-cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0;}
+.modal-close{position:sticky;float:inline-end;top:12px;margin:12px;z-index:3;background:rgba(0,0,0,.75);border:1px solid rgba(255,255,255,.2);color:#fff;border-radius:50%;width:42px;height:42px;font-size:17px;cursor:pointer;}
+.modal-close + .modal-top{margin-top:0;}
+.modal-name{font-family:var(--display);font-size:25px;font-weight:800;line-height:1.2;margin-bottom:6px;text-wrap:balance;}
+.modal-meta{font-size:14px;color:var(--text2);margin-bottom:16px;}
+.modal-actions{display:flex;gap:10px;flex-wrap:wrap;}
+.modal-btn-main{flex:1;min-width:150px;padding:14px 20px;border-radius:var(--r);font-size:16px;font-weight:800;text-align:center;text-decoration:none;background:linear-gradient(135deg,var(--gold),var(--gold2));color:#080808;}
+.modal-btn-main:hover{filter:brightness(1.1);}
+.modal-btn-sec{padding:13px 18px;border-radius:var(--r);background:transparent;border:1.5px solid var(--gold-border);color:var(--gold2);font-size:14px;font-weight:700;cursor:pointer;}
+.modal-btn-sec:hover{background:var(--gold-dim);}
+.modal-body{padding:22px 26px 28px;clear:both;}
+.modal-desc{font-size:15px;color:#d5d2cc;line-height:1.75;margin-bottom:24px;}
+.modal-section-title{font-size:16px;color:var(--text);font-weight:800;margin-bottom:12px;}
+.screenshots-row{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;margin:0 -26px 26px;padding-inline:26px;}
+.shot{flex:none;height:320px;border-radius:12px;border:1px solid rgba(255,255,255,.12);background:var(--bg4);padding:0;overflow:hidden;cursor:zoom-in;}
 .shot img{height:100%;width:auto;display:block;}
-.shot.wide{height:200px;align-self:center;}
-@media(max-width:580px){.shot{height:260px;}.shot.wide{height:160px;}}
-.shot-big{position:fixed;inset:0;z-index:700;background:rgba(0,0,0,.93);display:none;align-items:center;justify-content:center;padding:14px;cursor:zoom-out;}
+.shot.wide{height:210px;}
+.feature-list{display:grid;grid-template-columns:1fr 1fr;gap:10px 20px;margin-bottom:26px;list-style:none;}
+.feature-list li{display:flex;gap:10px;font-size:14px;color:var(--text2);line-height:1.5;}
+.shot-big{position:fixed;inset:0;z-index:700;background:rgba(0,0,0,.94);display:none;align-items:center;justify-content:center;padding:14px;cursor:zoom-out;}
 .shot-big.on{display:flex;}
 .shot-big img{max-width:100%;max-height:100%;border-radius:12px;}
-.shot-big button{position:absolute;top:14px;width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(0,0,0,.6);color:#fff;font-size:20px;cursor:pointer;}
-.shot-big .sb-x{right:14px;}
-.shot-big .sb-p,.shot-big .sb-n{top:50%;transform:translateY(-50%);}
-.shot-big .sb-p{left:10px;}.shot-big .sb-n{right:10px;}
-.screenshot-ph{flex-shrink:0;width:110px;height:190px;border-radius:12px;background:var(--bg4);border:1px solid rgba(255,255,255,0.06);display:flex;align-items:center;justify-content:center;font-size:32px;}
+.shot-big button{position:absolute;top:14px;width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(0,0,0,.7);color:#fff;font-size:20px;cursor:pointer;}
+.shot-big .sb-x{right:14px;}.shot-big .sb-p,.shot-big .sb-n{top:50%;transform:translateY(-50%);}.shot-big .sb-p{left:10px;}.shot-big .sb-n{right:10px;}
 
-/* RATINGS */
-.ratings-section{margin-bottom:24px;}
-.rating-summary{display:flex;align-items:center;gap:20px;margin-bottom:16px;}
-.rating-big{font-family:'Syne',sans-serif;font-size:48px;font-weight:900;color:var(--gold2);line-height:1;}
-.rating-stars-col{}
-.rating-stars{font-size:18px;color:var(--yellow);letter-spacing:2px;}
-.rating-count{font-size:11px;color:var(--text3);margin-top:3px;}
-.rate-prompt{margin-bottom:12px;}
-.rate-prompt p{font-size:12px;color:var(--text2);margin-bottom:8px;}
-.star-btns{display:flex;gap:6px;}
-.star-btn{font-size:24px;cursor:pointer;opacity:0.4;transition:opacity 0.1s,transform 0.1s;background:none;border:none;padding:2px;}
-.star-btn:hover,.star-btn.lit{opacity:1;transform:scale(1.15);}
-.review-input-wrap{display:flex;gap:8px;margin-top:10px;}
-.review-input{flex:1;background:var(--bg4);border:1px solid rgba(255,255,255,0.08);border-radius:var(--r);padding:9px 12px;font-size:12px;color:var(--text);font-family:'Heebo',sans-serif;outline:none;resize:none;}
-.review-input:focus{border-color:var(--gold-border);}
-.review-submit{background:var(--gold);color:#000;border:none;border-radius:var(--r);padding:9px 18px;font-size:12px;font-weight:700;cursor:pointer;font-family:'Heebo',sans-serif;white-space:nowrap;}
-.reviews-list{display:flex;flex-direction:column;gap:10px;margin-top:14px;max-height:180px;overflow-y:auto;}
-.review-item{background:var(--bg4);border-radius:var(--r);padding:10px 14px;}
-.review-stars{font-size:12px;color:var(--yellow);margin-bottom:4px;}
-.review-text{font-size:12px;color:var(--text2);line-height:1.6;}
-.review-date{font-size:10px;color:var(--text3);margin-top:4px;}
+/* RATING */
+.rate-box{border-top:1px solid var(--line);padding-top:22px;}
+.rate-box p{font-size:14px;color:var(--text2);}
+.rate-box .small{font-size:13px;color:var(--text3);margin-top:2px;}
+.star-btns{display:flex;gap:2px;margin:8px -6px 10px;}
+.star-btn{font-size:34px;line-height:1;width:46px;height:46px;cursor:pointer;color:#5e5b55;background:none;border:0;transition:color .1s,transform .1s;}
+.star-btn:hover{transform:scale(1.12);color:var(--gold3);}
+.star-btn.lit{color:var(--yellow);}
+.review-form{display:flex;gap:8px;}
+.review-input{flex:1;min-width:0;background:var(--bg4);border:1px solid var(--line);border-radius:var(--r);padding:11px 13px;font:16px var(--body);color:var(--text);outline:none;resize:none;}
+.review-input:focus{border-color:var(--gold2);}
+.review-submit{background:var(--gold2);color:#080808;border:0;border-radius:var(--r);padding:9px 20px;font-size:14px;font-weight:700;cursor:pointer;}
+.review-item{background:var(--bg4);border-radius:var(--r);padding:12px 14px;margin-top:14px;font-size:14px;color:var(--text2);line-height:1.6;}
+.review-stars{color:var(--yellow);}
+.review-date{font-size:12px;color:var(--text3);}
 
-/* MODAL ACTIONS */
-.modal-actions{display:flex;gap:10px;flex-wrap:wrap;padding-top:4px;}
-.modal-btn-main{flex:1;min-width:160px;padding:14px 24px;border-radius:var(--r);border:none;font-size:14px;font-weight:800;cursor:pointer;text-align:center;text-decoration:none;display:inline-block;font-family:'Heebo',sans-serif;transition:opacity 0.15s,transform 0.1s;}
-.modal-btn-main:hover{opacity:0.88;transform:translateY(-1px);}
-.modal-btn-sec{padding:14px 20px;border-radius:var(--r);background:transparent;border:1.5px solid var(--gold-border);color:var(--gold2);font-size:13px;font-weight:700;cursor:pointer;font-family:'Heebo',sans-serif;transition:background 0.15s;text-decoration:none;display:inline-block;}
-.modal-btn-sec:hover{background:var(--gold-dim);}
-
-/* BETA BANNER */
-.beta-banner-sec{position:relative;z-index:1;padding:0 40px 40px;}
-@media(max-width:600px){.beta-banner-sec{padding:0 16px 28px;}}
-.beta-banner{display:flex;align-items:center;justify-content:space-between;gap:14px;background:linear-gradient(135deg,rgba(201,151,58,0.08),rgba(201,151,58,0.03));border:1px solid var(--gold-border);border-radius:var(--r2);padding:18px 22px;text-decoration:none;transition:background 0.15s;cursor:pointer;}
-.beta-banner:hover{background:rgba(201,151,58,0.13);}
-.beta-banner-left{display:flex;align-items:center;gap:14px;}
-.beta-banner-icon{font-size:30px;flex-shrink:0;}
-.beta-banner-title{font-size:14px;font-weight:700;color:var(--gold2);margin-bottom:3px;}
-.beta-banner-desc{font-size:12px;color:var(--text3);}
-.beta-banner-btn{background:var(--gold-dim);border:1px solid var(--gold-border);color:var(--gold2);font-size:12px;font-weight:700;padding:9px 18px;border-radius:20px;white-space:nowrap;flex-shrink:0;}
-@media(max-width:500px){.beta-banner{flex-direction:column;text-align:center;}.beta-banner-left{flex-direction:column;}.beta-banner-btn{width:100%;text-align:center;}}
-
-/* SUBMIT */
-.submit-sec{position:relative;z-index:1;background:linear-gradient(135deg,rgba(201,151,58,0.06),rgba(201,151,58,0.02));border-top:1px solid var(--gold-border);border-bottom:1px solid var(--gold-border);padding:52px 40px;text-align:center;}
-.submit-sec h2{font-family:'Syne',sans-serif;font-size:28px;font-weight:900;color:var(--gold2);margin-bottom:10px;}
-.submit-sec p{font-size:14px;color:var(--text2);margin-bottom:28px;line-height:1.8;max-width:500px;margin-left:auto;margin-right:auto;}
-.submit-steps{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-bottom:28px;}
-.submit-step{background:var(--bg3);border:1px solid rgba(255,255,255,0.06);border-radius:var(--r2);padding:16px 20px;min-width:120px;text-align:center;}
-.submit-step-n{font-family:'Syne',sans-serif;font-size:24px;color:var(--gold2);font-weight:900;margin-bottom:5px;}
-.submit-step div{font-size:12px;color:var(--text2);}
-
-/* ABOUT */
-.about-sec{position:relative;z-index:1;padding:52px 40px;text-align:center;}
-
-/* FOOTER */
-footer{position:relative;z-index:1;padding:28px 40px;border-top:1px solid rgba(255,255,255,0.05);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;}
-.footer-text{font-size:11px;color:var(--text3);margin-top:3px;}
-.footer-links{display:flex;gap:18px;flex-wrap:wrap;}
-.footer-link{font-size:12px;color:var(--text3);text-decoration:none;transition:color 0.15s;}
+/* LOWER PAGE */
+.beta-banner{display:flex;align-items:center;justify-content:space-between;gap:16px;border:1px solid var(--gold-border);background:var(--gold-dim);border-radius:var(--r2);padding:20px 24px;text-decoration:none;margin-bottom:44px;}
+.beta-banner:hover{background:rgba(201,151,58,.17);}
+.beta-banner-title{font-size:17px;font-weight:700;color:var(--gold2);margin-bottom:3px;}
+.beta-banner-desc{font-size:14px;color:var(--text2);}
+.beta-banner-btn{color:var(--gold2);font-size:14px;font-weight:700;white-space:nowrap;}
+.lower{border-top:1px solid var(--gold-border);background:#0c0b09;}
+.lower .wrap{display:grid;grid-template-columns:1fr 1fr;gap:60px;padding-block:48px;}
+.lower h2{font-family:var(--display);font-size:24px;font-weight:800;color:var(--gold2);margin-bottom:12px;}
+.lower p{font-size:15px;color:var(--text2);line-height:1.8;margin-bottom:16px;}
+.lower section{scroll-margin-top:130px;}
+.submit-steps{display:flex;gap:22px;flex-wrap:wrap;list-style:none;counter-reset:s;margin-bottom:22px;font-size:14px;color:var(--text);}
+.submit-steps li{counter-increment:s;display:flex;align-items:center;gap:8px;}
+.submit-steps li::before{content:counter(s);width:26px;height:26px;display:grid;place-items:center;border-radius:50%;border:1px solid var(--gold-border);color:var(--gold2);font-weight:700;font-size:13px;}
+.btn-gold{display:inline-block;background:linear-gradient(135deg,var(--gold),var(--gold2));color:#080808;border-radius:var(--r);padding:13px 26px;font-size:15px;font-weight:800;text-decoration:none;}
+footer{border-top:1px solid var(--line);}
+footer .wrap{padding-block:24px 96px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--text3);}
+.footer-links{display:flex;gap:20px;flex-wrap:wrap;}
+.footer-link{color:var(--text2);text-decoration:none;padding-block:8px;}
 .footer-link:hover{color:var(--gold2);}
+.toast{position:fixed;bottom:30px;left:50%;transform:translate(-50%,20px);background:var(--bg4);border:1px solid var(--gold-border);color:var(--gold2);padding:12px 24px;border-radius:20px;font-size:14px;font-weight:600;opacity:0;transition:all .3s;z-index:999;pointer-events:none;}
+.toast.show{opacity:1;transform:translate(-50%,0);}
 
-/* TOAST */
-.toast{position:fixed;bottom:30px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--bg4);border:1px solid var(--gold-border);color:var(--gold2);padding:12px 24px;border-radius:20px;font-size:13px;font-weight:600;opacity:0;transition:all 0.3s;z-index:999;pointer-events:none;}
-.toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
-
-@media(max-width:600px){
-  .nav{padding:0 16px;}
-  .h1{font-size:36px;}
-  .sec,.submit-sec,.about-sec{padding:32px 16px;}
-  footer{padding:20px 16px;}
-  .nav-center{display:none;}
-  .spotlight-inner{flex-direction:column;text-align:center;}
-  .spotlight-inner::before{display:none;}
+@media(min-width:861px){.catbar{position:relative;top:0;z-index:1;background:none;backdrop-filter:none;}.chips{flex-wrap:wrap;padding-block:14px;}#apps{scroll-margin-top:62px;}}
+@media(max-width:1000px){.comb{zoom:.8;}}
+@media(max-width:860px){
+  :root{--pad:16px;}
+  .nav-center,.comb,.arrows{display:none;}
+  .hero .wrap{grid-template-columns:1fr;padding-block:22px 20px;}
+  .h1{font-size:40px;margin-bottom:10px;}
+  :is([lang=en],[lang=es],[lang=ru]) .h1{font-size:33px;}
+  .h1-sub{font-size:16px;margin-bottom:18px;}
+  .hero-badge{margin-bottom:8px;}
+  #apps{padding-top:22px;}
+  .shelf{margin-bottom:26px;}.shelf-title{font-size:19px;}
+  .shelf-row{gap:12px;}.shelf-row .card{width:212px;}
+  .apps-grid{grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;}
+  .apps-grid .card-desc,.card-meta:not(.mine){display:none;}
+  .card-text{padding:11px 12px 2px;}.card-foot{padding:8px 12px 12px;}.card-open{flex:1;text-align:center;}
+  .lower .wrap{grid-template-columns:1fr;gap:40px;padding-block:36px;}
+  .beta-banner{padding:16px;}
 }
+@media(max-width:600px){
+  .modal-overlay{padding:0;align-items:flex-end;}
+  .modal-box{max-height:94dvh;border-radius:var(--r3) var(--r3) 0 0;border-width:1px 0 0;}
+  .modal-top{grid-template-columns:1fr;padding:0;gap:16px;}
+  .modal-cover{border-radius:0;border:0;aspect-ratio:16/10;}
+  .modal-close{position:sticky;margin-bottom:-54px;}
+  .modal-info{padding-inline:18px;}
+  .modal-body{padding:20px 18px 30px;}
+  .screenshots-row{margin-inline:-18px;padding-inline:18px;}
+  .shot{height:290px;}.shot.wide{height:170px;}
+  .feature-list{grid-template-columns:1fr;}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important;}}
 </style>
 </head>
 <body dir="rtl">
+<div class="toast" id="toast" role="status"></div>
 
-<!-- TOAST -->
-<div class="toast" id="toast"></div>
-
-<!-- NAV -->
-<nav class="nav">
-  <a class="logo-row" href="#">
-    <svg class="logo-hex" viewBox="0 0 58 58" xmlns="http://www.w3.org/2000/svg">
-      <polygon points="29,2 54,16 54,42 29,56 4,42 4,16" fill="#c9973a"/>
-      <polygon points="29,5 51,17.5 51,40.5 29,53 7,40.5 7,17.5" fill="#080808"/>
-      <ellipse cx="29" cy="19" rx="6.5" ry="6.5" fill="#e8e8e0"/>
-      <path d="M22 26 Q12 20 8 24 Q10 30 18 29Z" fill="#1a1a1a"/>
-      <path d="M36 26 Q46 20 50 24 Q48 30 40 29Z" fill="#1a1a1a"/>
-      <path d="M20 32 Q29 38 38 32 Q33 44 29 46 Q25 44 20 32Z" fill="#c9973a" opacity="0.6"/>
-      <ellipse cx="22" cy="29" rx="2" ry="2.5" fill="#111"/>
-      <ellipse cx="36" cy="29" rx="2" ry="2.5" fill="#111"/>
-    </svg>
-    <div>
-      <div class="logo-name">AppNest</div>
-      <div class="logo-sub" id="logoSub">קן האפליקציות</div>
-    </div>
+<nav class="nav"><div class="wrap">
+  <a class="logo-row" href="./" onclick="goHome(event)">
+    <img src="logo.svg" alt="" width="38" height="38">
+    <div><div class="logo-name">AppNest</div><div class="logo-sub" id="logoSub">קן האפליקציות</div></div>
   </a>
   <div class="nav-center">
     <a class="nav-link" href="#apps" id="nl-apps">אפליקציות</a>
-    <a class="nav-link" href="#cats" id="nl-cats">קטגוריות</a>
     <a class="nav-link" href="#submit" id="nl-submit">הגש אפליקציה</a>
     <a class="nav-link" href="#about" id="nl-about">אודות</a>
   </div>
-  <div class="nav-right">
-    <div class="lang-wrap" id="langWrap">
-      <button class="lang-btn" onclick="toggleLangMenu()">
-        <span class="lang-flag" id="currentFlag">🇮🇱</span>
-        <span id="currentLangName">עברית</span>
-        <span>▾</span>
-      </button>
-      <div class="lang-dropdown" id="langDropdown">
-        <div class="lang-option active" onclick="setLang('he')"><span class="lang-option-flag">🇮🇱</span><span class="lang-option-name">עברית</span></div>
-        <div class="lang-option" onclick="setLang('en')"><span class="lang-option-flag">🇬🇧</span><span class="lang-option-name">English</span></div>
-        <div class="lang-option" onclick="setLang('ru')"><span class="lang-option-flag">🇷🇺</span><span class="lang-option-name">Русский</span></div>
-        <div class="lang-option" onclick="setLang('es')"><span class="lang-option-flag">🇪🇸</span><span class="lang-option-name">Español</span></div>
-        <div class="lang-option" onclick="setLang('ar')"><span class="lang-option-flag">🇸🇦</span><span class="lang-option-name">العربية</span></div>
-      </div>
+  <div class="lang-wrap" id="langWrap">
+    <button class="lang-btn" onclick="toggleLangMenu()" aria-haspopup="true"><span id="currentFlag">🇮🇱</span><span id="currentLangName">עברית</span><span aria-hidden="true">▾</span></button>
+    <div class="lang-dropdown" id="langDropdown">
+      <button class="lang-option" data-l="he" onclick="setLang('he')"><span>🇮🇱</span>עברית</button>
+      <button class="lang-option" data-l="en" onclick="setLang('en')"><span>🇬🇧</span>English</button>
+      <button class="lang-option" data-l="ru" onclick="setLang('ru')"><span>🇷🇺</span>Русский</button>
+      <button class="lang-option" data-l="es" onclick="setLang('es')"><span>🇪🇸</span>Español</button>
+      <button class="lang-option" data-l="ar" onclick="setLang('ar')"><span>🇸🇦</span>العربية</button>
     </div>
   </div>
-</nav>
+</div></nav>
 
-<!-- HERO -->
-<section class="hero">
-  <div class="hero-content">
-    <div class="hero-badge">🪺 <span id="heroBadge">קן האפליקציות הישראלי</span></div>
+<header class="hero"><div class="wrap">
+  <div>
+    <div class="hero-badge" id="heroBadge">קן האפליקציות הישראלי</div>
     <h1 class="h1" id="heroTitle">אפליקציות<br><span class="grad">חינמיות</span> לכולם</h1>
-    <p class="h1-sub" id="heroSub">כלים, אפליקציות ומשחקים שנבנו עם אהבה — בלי פרסומות, בלי תשלום, ב-5 שפות.</p>
+    <p class="h1-sub" id="heroSub">כלים, אפליקציות ומשחקים שנבנו עם אהבה — בלי פרסומות, בלי תשלום, רובם ב-5 שפות.</p>
+    <form class="search-wrap" role="search" onsubmit="event.preventDefault();document.activeElement.blur();toApps();">
+      <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg>
+      <input class="search-input" id="searchInput" type="search" enterkeyhint="search" autocomplete="off" placeholder="חפש אפליקציה..." oninput="filterApps()">
+      <button class="search-clear" id="searchClear" type="button" onclick="clearSearch()">✕</button>
+    </form>
   </div>
-</section>
+  <div class="comb" id="comb"></div>
+</div></header>
 
-<!-- CATEGORIES -->
-<section class="sec" id="cats">
-  <div class="sec-header">
-    <div><div class="sec-label" id="catsLabel">גלה לפי קטגוריה</div><div class="sec-title" id="catsTitle">קטגוריות</div></div>
-  </div>
-  <div class="cats">
-    <div class="cat" onclick="filterCat('app')" style="background:rgba(201,151,58,0.05);">
-      <span class="cat-i">📱</span>
-      <div class="cat-n" style="color:var(--gold2);" id="catApps">אפליקציות</div>
-      <div class="cat-c" id="catAppsC"></div>
-    </div>
-    <div class="cat" onclick="filterCat('business')" style="background:rgba(60,207,108,0.04);">
-      <span class="cat-i">💼</span>
-      <div class="cat-n" style="color:var(--green);" id="catBiz">עסקים</div>
-      <div class="cat-c" id="catBizC"></div>
-    </div>
-    <div class="cat" onclick="filterCat('tool')">
-      <span class="cat-i">🔧</span>
-      <div class="cat-n" style="color:var(--teal);" id="catTools">כלים</div>
-      <div class="cat-c" id="catToolsC"></div>
-    </div>
-    <div class="cat" onclick="filterCat('game')">
-      <span class="cat-i">🎮</span>
-      <div class="cat-n" style="color:var(--purple);" id="catGames">משחקים</div>
-      <div class="cat-c" id="catGamesC"></div>
-    </div>
-    <div class="cat" onclick="filterCat('edu')">
-      <span class="cat-i">🎓</span>
-      <div class="cat-n" style="color:var(--red);" id="catEdu">חינוך</div>
-      <div class="cat-c" id="catEduC"></div>
-    </div>
-    <div class="cat" onclick="filterCat('party')">
-      <span class="cat-i">🎉</span>
-      <div class="cat-n" style="color:#c24ac8;" id="catParty">מסיבות</div>
-      <div class="cat-c" id="catPartyC"></div>
-    </div>
-  </div>
-</section>
+<div class="catbar" id="cats"><div class="wrap chips" id="chips"></div></div>
 
-<!-- APPS -->
-<section class="sec" id="apps" style="padding-top:0;">
-  <div class="sec-header">
-    <div><div class="sec-label" id="appsLabel">כל האפליקציות</div><div class="sec-title" id="appsTitle">האפליקציות שלנו</div></div>
-  </div>
-  <div class="search-filter-row">
-    <div class="search-wrap">
-      <span class="search-icon">🔍</span>
-      <input class="search-input" id="searchInput" placeholder="חפש אפליקציה..." oninput="filterApps()">
-    </div>
-    <div class="filter-btns">
-      <button class="filter-btn active" onclick="setFilter('all',this)" id="filterAll">הכל</button>
-    </div>
-  </div>
-  <div class="apps-grid" id="appsGrid"></div>
-</section>
+<main class="wrap" id="apps"></main>
 
-<!-- BETA BANNER -->
-<div class="beta-banner-sec">
-  <div class="beta-banner" onclick="window.open('beta_testers.html','_blank')">
-    <div class="beta-banner-left">
-      <div class="beta-banner-icon">🧪</div>
-      <div>
-        <div class="beta-banner-title" id="betaBannerTitle">🧪 הצטרף לצוות הבודקים של AppNest</div>
-        <div class="beta-banner-desc" id="betaBannerDesc">קבל גישה מוקדמת לאפליקציות חדשות לפני כולם</div>
-      </div>
-    </div>
+<div class="wrap">
+  <a class="beta-banner" href="beta_testers.html">
+    <div><div class="beta-banner-title" id="betaBannerTitle">🧪 הצטרף לצוות הבודקים של AppNest</div>
+    <div class="beta-banner-desc" id="betaBannerDesc">קבל גישה מוקדמת לאפליקציות חדשות לפני כולם</div></div>
     <div class="beta-banner-btn" id="betaBannerBtn">לחץ כאן ›</div>
-  </div>
+  </a>
 </div>
 
-<!-- SUBMIT -->
-<section class="submit-sec" id="submit">
-  <h2 id="submitTitle">🪺 יש לך אפליקציה?</h2>
-  <p id="submitDesc">AppNest פתוח לכולם! בנית אפליקציה, משחק או כלי שימושי?<br>שלח לנו ואנחנו נבדוק ונעלה אותו לאתר — בחינם.</p>
-  <div class="submit-steps">
-    <div class="submit-step"><div class="submit-step-n">1</div><div id="step1">שלח לנו</div></div>
-    <div class="submit-step"><div class="submit-step-n">2</div><div id="step2">בדיקת איכות</div></div>
-    <div class="submit-step"><div class="submit-step-n">3</div><div id="step3">עולה לאוויר!</div></div>
-  </div>
-  <a class="btn-gold" href="mailto:appnest55@gmail.com?subject=Submit App to AppNest" id="submitBtn">📧 שלח אפליקציה</a>
-</section>
+<div class="lower"><div class="wrap">
+  <section id="submit">
+    <h2 id="submitTitle">🪺 יש לך אפליקציה?</h2>
+    <p id="submitDesc"></p>
+    <ol class="submit-steps"><li><span id="step1"></span></li><li><span id="step2"></span></li><li><span id="step3"></span></li></ol>
+    <a class="btn-gold" href="mailto:appnest55@gmail.com?subject=Submit App to AppNest" id="submitBtn">📧 שלח אפליקציה</a>
+  </section>
+  <section id="about">
+    <h2 id="aboutLabel">אודות AppNest</h2>
+    <p id="aboutText"></p>
+    <p><span id="builtBy">נבנה על ידי </span><strong style="color:var(--gold2)">Barak Aflalo</strong> · 2026</p>
+  </section>
+</div></div>
 
-<!-- ABOUT -->
-<section class="about-sec" id="about">
-  <div class="sec-label" style="margin-bottom:14px;" id="aboutLabel">אודות AppNest</div>
-  <p style="font-size:15px;color:var(--text2);line-height:1.9;max-width:560px;margin:0 auto 16px;" id="aboutText">
-    AppNest נוצר מתוך אהבה לפיתוח ורצון לתת לכולם גישה לאפליקציות איכותיות — בחינם, ב-5 שפות, ללא פרסומות ובלי שטויות. כל אפליקציה עוברת בדיקת איכות ואבטחה לפני שעולה.
-  </p>
-  <p style="font-size:13px;color:var(--text3);">
-    <span id="builtBy">נבנה על ידי </span><span style="color:var(--gold2);font-weight:600;">Barak Aflalo</span> · 2026
-  </p>
-</section>
-
-<!-- FOOTER -->
-<footer>
-  <div style="display:flex;align-items:center;gap:10px;">
-    <svg width="30" height="30" viewBox="0 0 58 58" xmlns="http://www.w3.org/2000/svg">
-      <polygon points="29,2 54,16 54,42 29,56 4,42 4,16" fill="#c9973a"/>
-      <polygon points="29,5 51,17.5 51,40.5 29,53 7,40.5 7,17.5" fill="#080808"/>
-      <ellipse cx="29" cy="19" rx="6.5" ry="6.5" fill="#e8e8e0"/>
-      <path d="M22 26 Q12 20 8 24 Q10 30 18 29Z" fill="#1a1a1a"/>
-      <path d="M36 26 Q46 20 50 24 Q48 30 40 29Z" fill="#1a1a1a"/>
-    </svg>
-    <div>
-      <div style="font-size:14px;font-weight:700;color:var(--gold2);font-family:'Syne',sans-serif;">AppNest</div>
-      <div class="footer-text" id="footerRights">© 2026 · כל הזכויות שמורות לברק אפללו</div>
-    </div>
-  </div>
+<footer><div class="wrap">
+  <div id="footerRights">© 2026 · כל הזכויות שמורות לברק אפללו</div>
   <div class="footer-links">
     <a class="footer-link" href="mailto:appnest55@gmail.com">appnest55@gmail.com</a>
     <a class="footer-link" href="#about" id="footAbout">אודות</a>
-    <a class="footer-link" href="#submit" id="footPrivacy">פרטיות</a>
+    <a class="footer-link" href="privacy.html" id="footPrivacy">פרטיות</a>
   </div>
-</footer>
+</div></footer>
 
-<!-- MODAL -->
 <div class="modal-overlay" id="appModal" onclick="closeModalIfOverlay(event)">
-  <div class="modal-box" id="modalBox"></div>
+  <div class="modal-box" id="modalBox" role="dialog" aria-modal="true" aria-labelledby="modalName"></div>
 </div>
 
 <script>
@@ -448,11 +315,12 @@ footer{position:relative;z-index:1;padding:28px 40px;border-top:1px solid rgba(2
 ════════════════════════════════ */
 var LANGS = {
   he:{
+    home:'ראשי',newest:'חדש בקן',allApps:'כל האפליקציות',showAll:'הצג הכל',backHome:'חזרה לכל המדפים',results:'תוצאות חיפוש',open:'פתח',newBadge:'חדש',next:'הבא',prev:'הקודם',close:'סגור',pickStars:'בחר דירוג קודם ⭐',thanksRate:'תודה על הדירוג! ⭐',copied:'הקישור הועתק!',
     dir:'rtl',flag:'🇮🇱',name:'עברית',
     logoSub:'קן האפליקציות',
     heroBadge:'קן האפליקציות הישראלי',
     heroTitle:'אפליקציות<br><span class="grad">חינמיות</span> לכולם',
-    heroSub:'כלים, אפליקציות ומשחקים שנבנו עם אהבה — בלי פרסומות, בלי תשלום, ב-5 שפות.',
+    heroSub:'כלים, אפליקציות ומשחקים שנבנו עם אהבה — בלי פרסומות, בלי תשלום, רובם ב-5 שפות.',
     heroBtnMain:'🚀 גלה אפליקציות',heroBtnSec:'הגש אפליקציה',
     spotLabel:'האפליקציה של השבוע',spotBtn:'גלה עוד ›',
     statApps:'אפליקציות',statFree:'חינמי',statAds:'פרסומות',statLangs:'שפות',
@@ -465,7 +333,7 @@ var LANGS = {
     submitDesc:'AppNest פתוח לכולם! בנית אפליקציה, משחק או כלי שימושי?<br>שלח לנו ואנחנו נבדוק ונעלה אותו לאתר — בחינם.',
     step1:'שלח לנו',step2:'בדיקת איכות',step3:'עולה לאוויר!',submitBtn:'📧 שלח אפליקציה',
     aboutLabel:'אודות AppNest',
-    aboutText:'AppNest נוצר מתוך אהבה לפיתוח ורצון לתת לכולם גישה לאפליקציות איכותיות — בחינם, ב-5 שפות, ללא פרסומות. כל אפליקציה עוברת בדיקת איכות ואבטחה.',
+    aboutText:'AppNest נוצר מתוך אהבה לפיתוח ורצון לתת לכולם גישה לאפליקציות איכותיות — בחינם, רובן ב-5 שפות, ללא פרסומות. כל אפליקציה עוברת בדיקת איכות ואבטחה.',
     builtBy:'נבנה על ידי ',footAbout:'אודות',footPrivacy:'פרטיות',
     footerRights:'© 2026 · כל הזכויות שמורות לברק אפללו',
     nl_apps:'אפליקציות',nl_cats:'קטגוריות',nl_submit:'הגש אפליקציה',nl_about:'אודות',
@@ -481,11 +349,12 @@ var LANGS = {
     betaBannerBtn:'לחץ כאן ›',
   },
   en:{
+    home:'Home',newest:'New in the nest',allApps:'All apps',showAll:'Show all',backHome:'Back to all shelves',results:'Search results',open:'Open',newBadge:'New',next:'Next',prev:'Previous',close:'Close',pickStars:'Please pick a rating first ⭐',thanksRate:'Thanks for your rating! ⭐',copied:'Link copied!',
     dir:'ltr',flag:'🇬🇧',name:'English',
     logoSub:'The App Nest',
     heroBadge:"Israel's App Nest",
     heroTitle:'Free Apps<br>for <span class="grad">Everyone</span>',
-    heroSub:'Tools, apps and games built with love — no ads, no cost, in 5 languages.',
+    heroSub:'Tools, apps and games built with love — no ads, no cost, most in 5 languages.',
     heroBtnMain:'🚀 Explore Apps',heroBtnSec:'Submit Your App',
     spotLabel:'App of the Week',spotBtn:'Discover ›',
     statApps:'Apps',statFree:'Free',statAds:'Ads',statLangs:'Languages',
@@ -498,7 +367,7 @@ var LANGS = {
     submitDesc:'AppNest is open to everyone! Built an app, game, or useful tool?<br>Send it to us and we\'ll review and list it — for free.',
     step1:'Send It',step2:'Review',step3:'Goes Live!',submitBtn:'📧 Submit Your App',
     aboutLabel:'About AppNest',
-    aboutText:'AppNest was created out of passion for development and a desire to give everyone access to quality apps — free, in 5 languages, no ads. Every app is reviewed before listing.',
+    aboutText:'AppNest was created out of passion for development and a desire to give everyone access to quality apps — free, most in 5 languages, no ads. Every app is reviewed before listing.',
     builtBy:'Built by ',footAbout:'About',footPrivacy:'Privacy',
     footerRights:'© 2026 · All rights reserved — Barak Aflalo',
     nl_apps:'Apps',nl_cats:'Categories',nl_submit:'Submit App',nl_about:'About',
@@ -514,11 +383,12 @@ var LANGS = {
     betaBannerBtn:'Join Now ›',
   },
   ru:{
+    home:'Главная',newest:'Новинки',allApps:'Все приложения',showAll:'Показать все',backHome:'Назад ко всем полкам',results:'Результаты поиска',open:'Открыть',newBadge:'Новое',next:'Далее',prev:'Назад',close:'Закрыть',pickStars:'Сначала выберите оценку ⭐',thanksRate:'Спасибо за оценку! ⭐',copied:'Ссылка скопирована!',
     dir:'ltr',flag:'🇷🇺',name:'Русский',
     logoSub:'Гнездо приложений',
     heroBadge:'Гнездо израильских приложений',
     heroTitle:'Бесплатные<br><span class="grad">приложения</span> для всех',
-    heroSub:'Инструменты, приложения и игры, созданные с любовью — без рекламы, без оплаты, на 5 языках.',
+    heroSub:'Инструменты, приложения и игры, созданные с любовью — без рекламы, без оплаты, большинство на 5 языках.',
     heroBtnMain:'🚀 Смотреть приложения',heroBtnSec:'Отправить приложение',
     spotLabel:'Приложение недели',spotBtn:'Подробнее ›',
     statApps:'Приложений',statFree:'Бесплатно',statAds:'Рекламы',statLangs:'Языков',
@@ -531,7 +401,7 @@ var LANGS = {
     submitDesc:'AppNest открыт для всех! Создали приложение, игру или инструмент?<br>Отправьте нам — мы проверим и опубликуем бесплатно.',
     step1:'Отправьте',step2:'Проверка',step3:'Публикация!',submitBtn:'📧 Отправить приложение',
     aboutLabel:'О AppNest',
-    aboutText:'AppNest создан из любви к разработке и желания дать всем доступ к качественным приложениям — бесплатно, на 5 языках, без рекламы.',
+    aboutText:'AppNest создан из любви к разработке и желания дать всем доступ к качественным приложениям — бесплатно, большинство на 5 языках, без рекламы.',
     builtBy:'Создано ',footAbout:'О нас',footPrivacy:'Конфиденциальность',
     footerRights:'© 2026 · Все права защищены — Barak Aflalo',
     nl_apps:'Приложения',nl_cats:'Категории',nl_submit:'Отправить',nl_about:'О нас',
@@ -547,11 +417,12 @@ var LANGS = {
     betaBannerBtn:'Присоединиться ›',
   },
   es:{
+    home:'Inicio',newest:'Novedades',allApps:'Todas las apps',showAll:'Ver todo',backHome:'Volver a la tienda',results:'Resultados',open:'Abrir',newBadge:'Nuevo',next:'Siguiente',prev:'Anterior',close:'Cerrar',pickStars:'Elige primero una puntuación ⭐',thanksRate:'¡Gracias por tu valoración! ⭐',copied:'¡Enlace copiado!',
     dir:'ltr',flag:'🇪🇸',name:'Español',
     logoSub:'El Nido de Apps',
     heroBadge:'El Nido de Apps de Israel',
     heroTitle:'Apps <span class="grad">gratis</span><br>para todos',
-    heroSub:'Herramientas, apps y juegos hechos con amor — sin anuncios, sin costo, en 5 idiomas.',
+    heroSub:'Herramientas, apps y juegos hechos con amor — sin anuncios, sin costo, la mayoría en 5 idiomas.',
     heroBtnMain:'🚀 Explorar Apps',heroBtnSec:'Enviar tu App',
     spotLabel:'App de la Semana',spotBtn:'Descubrir ›',
     statApps:'Apps',statFree:'Gratis',statAds:'Anuncios',statLangs:'Idiomas',
@@ -564,7 +435,7 @@ var LANGS = {
     submitDesc:'¡AppNest está abierto a todos! ¿Creaste una app, juego o herramienta?<br>Envíanosla y la revisaremos — gratis.',
     step1:'Envíala',step2:'Revisión',step3:'¡En vivo!',submitBtn:'📧 Enviar App',
     aboutLabel:'Acerca de AppNest',
-    aboutText:'AppNest fue creado por amor al desarrollo y el deseo de dar acceso a apps de calidad — gratis, en 5 idiomas, sin anuncios.',
+    aboutText:'AppNest fue creado por amor al desarrollo y el deseo de dar acceso a apps de calidad — gratis, la mayoría en 5 idiomas, sin anuncios.',
     builtBy:'Creado por ',footAbout:'Acerca',footPrivacy:'Privacidad',
     footerRights:'© 2026 · Todos los derechos reservados — Barak Aflalo',
     nl_apps:'Apps',nl_cats:'Categorías',nl_submit:'Enviar',nl_about:'Acerca',
@@ -580,11 +451,12 @@ var LANGS = {
     betaBannerBtn:'Únete ›',
   },
   ar:{
+    home:'الرئيسية',newest:'جديد في العش',allApps:'كل التطبيقات',showAll:'عرض الكل',backHome:'العودة إلى كل الرفوف',results:'نتائج البحث',open:'فتح',newBadge:'جديد',next:'التالي',prev:'السابق',close:'إغلاق',pickStars:'اختر تقييماً أولاً ⭐',thanksRate:'شكراً على تقييمك! ⭐',copied:'تم نسخ الرابط!',
     dir:'rtl',flag:'🇸🇦',name:'العربية',
     logoSub:'عش التطبيقات',
     heroBadge:'عش التطبيقات الإسرائيلي',
     heroTitle:'تطبيقات<br><span class="grad">مجانية</span> للجميع',
-    heroSub:'أدوات وتطبيقات وألعاب مبنية بحب — بلا إعلانات، بلا تكلفة، بـ5 لغات.',
+    heroSub:'أدوات وتطبيقات وألعاب مبنية بحب — بلا إعلانات، بلا تكلفة، ومعظمها بـ5 لغات.',
     heroBtnMain:'🚀 استكشف التطبيقات',heroBtnSec:'أرسل تطبيقك',
     spotLabel:'تطبيق الأسبوع',spotBtn:'اكتشف ›',
     statApps:'تطبيقات',statFree:'مجاني',statAds:'إعلانات',statLangs:'لغات',
@@ -597,7 +469,7 @@ var LANGS = {
     submitDesc:'AppNest مفتوح للجميع! هل بنيت تطبيقاً أو لعبة أو أداة مفيدة؟<br>أرسل لنا وسنراجعه وننشره مجاناً.',
     step1:'أرسل لنا',step2:'مراجعة الجودة',step3:'ينطلق!',submitBtn:'📧 إرسال التطبيق',
     aboutLabel:'عن AppNest',
-    aboutText:'تم إنشاء AppNest من حب التطوير والرغبة في إتاحة الوصول للجميع — مجاناً، بـ5 لغات، بلا إعلانات. كل تطبيق يخضع لمراجعة الجودة.',
+    aboutText:'تم إنشاء AppNest من حب التطوير والرغبة في إتاحة الوصول للجميع — مجاناً، ومعظمها بـ5 لغات، بلا إعلانات. كل تطبيق يخضع لمراجعة الجودة.',
     builtBy:'بُني بواسطة ',footAbout:'عن',footPrivacy:'الخصوصية',
     footerRights:'© 2026 · جميع الحقوق محفوظة — Barak Aflalo',
     nl_apps:'التطبيقات',nl_cats:'الفئات',nl_submit:'إرسال',nl_about:'عن',
@@ -2666,116 +2538,139 @@ var APPS = [
 ];
 
 /* ════════════════════════════════
+   GROUPS — המדפים של דף הבית.
+   אפליקציה חדשה: מוסיפים ל-APPS למעלה, ואת ה-id שלה למדף המתאים כאן.
+   (שכחת? היא תופיע לבד במדף ברירת המחדל לפי ה-category שלה)
+════════════════════════════════ */
+var GROUPS = [
+  {id:'action', name:{he:'אקשן וספורט',en:'Action & sports',ru:'Экшен и спорт',es:'Acción y deportes',ar:'أكشن ورياضة'},
+   apps:'snakenest boltnest duonest orbitnest arrownest snipernest trapnest rescuenest dignest nestdefense sportnest cuenest arcadecol'},
+  {id:'threed', name:{he:'משחקי תלת־ממד',en:'3D games',ru:'3D-игры',es:'Juegos 3D',ar:'ألعاب ثلاثية الأبعاد'},
+   apps:'arcade3d kangaroo3d heli3d frogger3d naval3d waiter3d galaxy3d starcoop poker3d'},
+  {id:'think', name:{he:'חשיבה ופאזלים',en:'Puzzles & thinking',ru:'Головоломки',es:'Lógica y puzles',ar:'تفكير وألغاز'},
+   apps:'puzzlenest thinknest chessnest flagnest mindcol'},
+  {id:'cards', name:{he:'קלפים ולוח',en:'Cards & board',ru:'Карты и настольные',es:'Cartas y tablero',ar:'ورق وطاولة'},
+   apps:'yanivnest rummynest solitairenest tavlanest pokernest touchnest appnest-casino'},
+  {id:'family', name:{he:'משפחה ומסיבות',en:'Family & party',ru:'Для семьи и вечеринок',es:'Familia y fiesta',ar:'العائلة والحفلات'},
+   apps:'familynest trickynest partynest spotnest'},
+  {id:'trade', name:{he:'מסחר, טייקון והומור',en:'Trading, tycoon & humor',ru:'Торговля и юмор',es:'Comercio, magnates y humor',ar:'تجارة وفكاهة'},
+   apps:'beginkaplan falafel-king tycoonnest pirates-fortune startrader grandma-stocks sam-smuggler'},
+  {id:'learn', name:{he:'לימוד והעשרה',en:'Learning',ru:'Обучение',es:'Aprender',ar:'تعلّم'},
+   apps:'clocknest lingonest educol scout-guide body-atlas taichi24 locknest pcguide teachnest classnest tzadik-nolad codenest'},
+  {id:'life', name:{he:'יום־יום ועבודה',en:'Everyday & work',ru:'Быт и работа',es:'Día a día y trabajo',ar:'الحياة اليومية والعمل'},
+   apps:'mythoughtsnest vaultnest worknest lo-shachachti plateai exercisesapp makom-ai lexcalendar mysticnest'},
+  {id:'create', name:{he:'מוזיקה, תמונות וקבצים',en:'Music, photos & files',ru:'Музыка, фото и файлы',es:'Música, fotos y archivos',ar:'موسيقى وصور وملفات'},
+   apps:'appnest-studio sunoprep collagenest convertnest timlulai skannest xray-camera'},
+  {id:'car', name:{he:'רכב',en:'Cars',ru:'Авто',es:'Coches',ar:'سيارات'},
+   apps:'vehicle-check-pro bdk-app obd-scanner-pro autodiag-pro autoclear vehicle-check'},
+  {id:'money', name:{he:'כסף וסטטיסטיקה',en:'Money & statistics',ru:'Деньги и статистика',es:'Dinero y estadística',ar:'المال والإحصاء'},
+   apps:'moneynest lotto stockai toto'}
+];
+/* לאילו אפליקציות יש תמונת משחק אמיתית במקום צילום תפריט (pics-cover/<id>.webp) */
+var COVERS = 'trapnest arrownest nestdefense snipernest heli3d sportnest cuenest thinknest familynest tycoonnest poker3d arcade3d spotnest'.split(' ');
+/* לאילו אפליקציות יש דף שיתוף עם תמונה (a/<id>.html) */
+var SHARE_PAGES = 'trapnest beginkaplan clocknest boltnest rescuenest tzadik-nolad duonest orbitnest codenest dignest snakenest mythoughtsnest arcade3d snipernest vaultnest arrownest nestdefense makom-ai spotnest thinknest vehicle-check-pro sportnest cuenest collagenest puzzlenest familynest lo-shachachti tycoonnest chessnest moneynest trickynest pokernest lexcalendar solitairenest touchnest lotto pirates-fortune startrader toto falafel-king grandma-stocks stockai waiter3d heli3d educol naval3d frogger3d partynest arcadecol mindcol plateai sam-smuggler appnest-casino lingonest tavlanest yanivnest classnest rummynest flagnest worknest kangaroo3d galaxy3d appnest-studio starcoop poker3d body-atlas pcguide locknest scout-guide taichi24 teachnest skannest convertnest timlulai xray-camera mysticnest exercisesapp bdk-app autoclear vehicle-check obd-scanner-pro autodiag-pro sunoprep'.split(' ');
+/* המשושים בפתיח: id, איקס, וואי, הגדלה ומיקום של התמונה */
+var COMB = [['snakenest',78,0,'50% 45%/auto 125%'],['duonest',224,0,'50% 0/auto 112%'],['falafel-king',5,124,'50% 22%/auto 170%'],['boltnest',151,124,'6% 60%/auto 120%'],['startrader',297,124,'50% 22%/auto 170%']];
+var DEFAULT_GROUP = {game:'action',edu:'learn',app:'life',business:'life',tool:'life',party:'family'};
+
+function appById(id){ return APPS.find(function(a){ return a.id===id; }); }
+GROUPS.forEach(function(g){ g.ids = g.apps.split(' ').filter(appById); });
+APPS.forEach(function(a){
+  if(!GROUPS.some(function(g){ return g.ids.includes(a.id); }))
+    GROUPS.find(function(g){ return g.id===(DEFAULT_GROUP[a.category]||'life'); }).ids.unshift(a.id);
+});
+/* "חדש": אם לאפליקציה יש added:'2026-12-26' — 30 יום מהתאריך. בלי תאריך — 10 הראשונות ברשימה עם badge:'new'. */
+var NEW_IDS = (function(){
+  var undated = 0;
+  return APPS.filter(function(a){
+    if(a.added) return Date.now() - new Date(a.added).getTime() < 30*864e5;
+    return a.badge==='new' && undated++ < 10;
+  }).map(function(a){ return a.id; });
+})();
+
+/* ════════════════════════════════
    STATE
 ════════════════════════════════ */
 var curLang = 'he';
-var curFilter = 'all';
-var curCat = null;
+var view = 'home';            // home | all | new | <group id>
+var curCat = null;            // סינון קטגוריה ישן — נסטי משתמש בו
+var curPicks = null;
 var reviews = {};
 try{ reviews = JSON.parse(localStorage.getItem('appnest_store_reviews')) || {}; }catch(e){}
+
+function T(key){ return LANGS[curLang][key] || LANGS['en'][key] || key; }
+function TApp(app, key){ return (app[key] && app[key][curLang]) || (app[key] && app[key]['en']) || ''; }
+function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;'); }
+function $(id){ return document.getElementById(id); }
 
 /* ════════════════════════════════
    LANG
 ════════════════════════════════ */
-function T(key){ return LANGS[curLang][key] || LANGS['en'][key] || key; }
-function TApp(app, key){ return (app[key] && app[key][curLang]) || (app[key] && app[key]['en']) || ''; }
-
+function firstLang(){
+  var q = new URLSearchParams(location.search).get('lang'); if(LANGS[q]) return q;
+  try{ var s = localStorage.getItem('appnest_store_lang'); if(LANGS[s]) return s; }catch(e){}
+  var n = (navigator.language||'he').slice(0,2).toLowerCase(); if(n==='iw') n = 'he';
+  var tz = ''; try{ tz = Intl.DateTimeFormat().resolvedOptions().timeZone; }catch(e){}
+  if(/Jerusalem|Tel_Aviv/.test(tz) && n!=='ru' && n!=='ar') return 'he';
+  return LANGS[n] ? n : 'en';
+}
 function setLang(lang){
+  try{ localStorage.setItem('appnest_store_lang', lang); }catch(e){}
+  showLang(lang);
+}
+function showLang(lang){
   curLang = lang;
   var L = LANGS[lang];
   document.documentElement.lang = lang;
-  document.documentElement.dir = L.dir;
-  document.body.dir = L.dir;
-  // update flag
-  document.getElementById('currentFlag').textContent = L.flag;
-  document.getElementById('currentLangName').textContent = L.name;
-  // active option
-  document.querySelectorAll('.lang-option').forEach(function(el){ el.classList.remove('active'); });
-  document.querySelectorAll('.lang-option').forEach(function(el){
-    if(el.querySelector('.lang-option-name').textContent === L.name) el.classList.add('active');
+  document.documentElement.dir = document.body.dir = L.dir;
+  $('currentFlag').textContent = L.flag;
+  $('currentLangName').textContent = L.name;
+  document.querySelectorAll('.lang-option').forEach(function(el){ el.classList.toggle('active', el.dataset.l===lang); });
+  $('langWrap').classList.remove('open');
+  ['logoSub','heroBadge','heroTitle','heroSub','submitTitle','submitDesc','step1','step2','step3','submitBtn',
+   'aboutLabel','aboutText','builtBy','footAbout','footPrivacy','footerRights','nl-apps','nl-submit','nl-about',
+   'betaBannerTitle','betaBannerDesc','betaBannerBtn'].forEach(function(id){
+    var el = $(id), v = L[id.replace(/-/g,'_')];
+    if(el && v!==undefined) el.innerHTML = v;
   });
-  // close dropdown
-  document.getElementById('langWrap').classList.remove('open');
-  // apply all text
-  applyLang();
-  renderApps();
+  document.title = 'AppNest — '+L.logoSub;
+  $('searchInput').placeholder = T('searchPh');
+  $('searchInput').setAttribute('aria-label', T('searchPh'));
+  $('searchClear').setAttribute('aria-label', T('clearPicks'));
+  renderComb(); renderApps();
+  if(openId) fillModal(appById(openId));
 }
+function toggleLangMenu(){ $('langWrap').classList.toggle('open'); }
+document.addEventListener('click', function(e){ if(!$('langWrap').contains(e.target)) $('langWrap').classList.remove('open'); });
 
-function applyLang(){
-  var L = LANGS[curLang];
-  var ids = ['logoSub','heroBadge','heroSub','heroBtnMain','heroBtnSec',
-    'statApps','statFree','statAds','statLangs',
-    'catsLabel','catsTitle','catApps','catAppsC','catBiz','catBizC',
-    'catTools','catToolsC','catGames','catGamesC','catEdu','catEduC','catParty','catPartyC',
-    'appsLabel','appsTitle','filterAll','filterFree','filterComing',
-    'submitTitle','submitDesc','step1','step2','step3','submitBtn',
-    'aboutLabel','aboutText','builtBy','footAbout','footPrivacy','footerRights',
-    'spotLabel','spotBtn',
-    'nl-apps','nl-cats','nl-submit','nl-about',
-    'betaBannerTitle','betaBannerDesc','betaBannerBtn'];
-  ids.forEach(function(id){
-    var el = document.getElementById(id);
-    if(!el) return;
-    var key = id.replace(/-/g,'_');
-    if(L[key] !== undefined){
-      if(id === 'heroTitle' || id === 'submitDesc') el.innerHTML = L[key];
-      else el.textContent = L[key];
-    }
-  });
-  document.getElementById('searchInput').placeholder = T('searchPh');
-  updateCounts();
+/* ════════════════════════════════
+   NAVIGATION — כפתור החזרה בטלפון: תמונה ← חלון אפליקציה ← מדף ← דף הבית
+════════════════════════════════ */
+var openId = null, lastFocus = null;
+function nav(state, url){
+  // בפתיחה ישירה מקובץ במחשב הדפדפן לא מרשה לשנות כתובת — ממשיכים בלי
+  try{ history.pushState(state,'',url||location.pathname); }catch(e){ history.pushState(state,''); }
 }
-
-/* מספר האפליקציות בכל קטגוריה מחושב לבד מהרשימה */
-function updateCounts(){
-  var ids = {app:'catAppsC',business:'catBizC',tool:'catToolsC',game:'catGamesC',edu:'catEduC',party:'catPartyC'};
-  var word = {he:function(n){return n===1?'אחת זמינה':n+' זמינות';},en:function(n){return n+' available';},ru:function(n){return 'Доступно: '+n;},es:function(n){return 'Disponibles: '+n;},ar:function(n){return 'متاح: '+n;}};
-  for(var c in ids){
-    var n = APPS.filter(function(a){ return a.category===c; }).length, el = document.getElementById(ids[c]);
-    if(el) el.textContent = (word[curLang]||word.en)(n);
-  }
-}
-
-function toggleLangMenu(){
-  document.getElementById('langWrap').classList.toggle('open');
-}
-document.addEventListener('click', function(e){
-  if(!document.getElementById('langWrap').contains(e.target)){
-    document.getElementById('langWrap').classList.remove('open');
-  }
+window.addEventListener('popstate', function(e){
+  var s = e.state || {};
+  var b = $('shotBig'); if(b && !s.shot) b.classList.remove('on');
+  if((s.view||'home')!==view){ view = s.view||'home'; curCat = curPicks = null; $('searchInput').value=''; renderApps(); }
+  if(s.app && appById(s.app)){ if(openId!==s.app) showModal(appById(s.app)); } else hideModal();
 });
-
-/* ════════════════════════════════
-   FILTER & SEARCH
-════════════════════════════════ */
-function setFilter(f, btn){
-  curPicks = null;
-  curFilter = f;
-  curCat = null;
-  document.querySelectorAll('.filter-btn').forEach(function(b){ b.classList.remove('active'); });
-  btn.classList.add('active');
-  renderApps();
+function toApps(){ $('apps').scrollIntoView({behavior:'smooth'}); }
+function setView(v){
+  curCat = curPicks = null; $('searchInput').value = '';
+  if(v!==view){ view = v; nav({view:v}); }
+  renderApps(); toApps();
 }
+function goHome(e){ if(e) e.preventDefault(); setView('home'); window.scrollTo({top:0}); }
+function filterCat(cat){ setView('all'); curCat = cat; renderApps(); }
+function filterApps(){ curPicks = curCat = null; renderApps(); }
+function clearSearch(){ $('searchInput').value=''; filterApps(); $('searchInput').focus(); }
+/* נסטי קורא לזה: מציג בחנות בדיוק את האפליקציות שנמצאו */
+function showPicks(ids, label){ setView('all'); curPicks = {ids:ids,label:label}; renderApps(); toApps(); }
 
-function filterCat(cat){
-  curPicks = null; document.getElementById('searchInput').value = '';
-  curCat = cat;
-  curFilter = 'all';
-  document.querySelectorAll('.filter-btn').forEach(function(b){ b.classList.remove('active'); });
-  document.getElementById('filterAll').classList.add('active');
-  document.getElementById('apps').scrollIntoView({behavior:'smooth'});
-  renderApps();
-}
-
-function filterApps(){
-  curPicks = null;
-  renderApps();
-}
-
-/* ════════════════════════════════
-   RENDER CARDS
-════════════════════════════════ */
-var curPicks = null;
 function appSearchText(app){
   if(!app._s){
     var o = [];
@@ -2785,98 +2680,155 @@ function appSearchText(app){
   }
   return app._s;
 }
-/* נסטי קורא לזה: מציג בחנות בדיוק את האפליקציות שנמצאו */
-function showPicks(ids, label){
-  curPicks = {ids:ids, label:label}; curCat = null; curFilter = 'all';
-  document.getElementById('searchInput').value = '';
-  document.querySelectorAll('.filter-btn').forEach(function(b){ b.classList.remove('active'); });
-  document.getElementById('filterAll').classList.add('active');
-  renderApps();
-  document.getElementById('apps').scrollIntoView({behavior:'smooth'});
-}
-
-function renderApps(){
-  var grid = document.getElementById('appsGrid');
-  var search = document.getElementById('searchInput').value.toLowerCase().trim();
-  var ws = search.split(/[^\p{L}\p{N}+]+/u).filter(Boolean);
-  var fits = function(app){
-    return (curFilter==='all' || app.type===curFilter) && (!curCat || app.category===curCat);
-  };
-  var filtered;
-  if(curPicks){
-    filtered = curPicks.ids.map(function(id){ return APPS.find(function(a){ return a.id===id; }); }).filter(Boolean);
-  } else {
-    filtered = APPS.filter(function(app){
-      return fits(app) && ws.every(function(w){ return appSearchText(app).includes(w); });
-    });
-    // לא נמצאה התאמה מילולית? נסטי מנסה להבין את הכוונה
-    if(!filtered.length && ws.length && window.AppNestGuide){
-      filtered = (AppNestGuide.understand(search).all||[]).map(function(id){ return APPS.find(function(a){ return a.id===id; }); }).filter(function(a){ return a && fits(a); });
-    }
-  }
-  var bar = document.getElementById('picksBar');
-  if(!bar){ bar = document.createElement('div'); bar.id='picksBar'; bar.className='picks-bar'; grid.parentNode.insertBefore(bar, grid); }
-  bar.style.display = curPicks ? '' : 'none'; bar.textContent = '';
-  if(curPicks){
-    var lb = document.createElement('span'); lb.textContent = '🧭 '+T('nestyPicks')+curPicks.label+' ('+filtered.length+')';
-    var cb = document.createElement('button'); cb.textContent = T('clearPicks')+' ✕'; cb.onclick = function(){ curPicks = null; renderApps(); };
-    bar.appendChild(lb); bar.appendChild(cb);
-  }
-
-  grid.innerHTML = '';
-  if(!filtered.length){
-    grid.innerHTML = '<div class="no-results">'+T('noResults')+'</div>';
-    return;
-  }
-
-  filtered.forEach(function(app){
-    var card = document.createElement('div');
-    card.className = 'app-card';
-    card.onclick = function(){ openModal(app); };
-
-    var badges = '';
-    if(app.badge==='new') badges += '<span class="badge-pill badge-new">✨ NEW</span>';
-    if(app.badge==='updated') badges += '<span class="badge-pill badge-updated">Updated</span>';
-
-    var mine = (reviews[app.id]||[])[0];
-    var ratingHtml = mine ? '<span class="app-card-rating" title="'+T('myRating')+'">'+T('myRating')+' ★ '+mine.stars+'</span>' : '';
-
-    var btnLabel = app.type==='free' ? TApp(app,'name')+' ›' : T('comingSoon');
-
-    card.innerHTML =
-      '<div class="app-card-hero" style="background:'+app.heroColor+'">'+
-        '<span>'+app.emoji+'</span>'+heroImg(app)+
-        '<div class="app-card-badges">'+badges+'</div>'+
-      '</div>'+
-      '<div class="app-card-body">'+
-        '<div class="app-card-tags">'+
-          '<span class="app-tag" style="background:'+app.tagColor+';color:'+app.tagTextColor+';">'+TApp(app,'tag')+'</span>'+
-          '<span class="app-tag" style="background:rgba(60,207,108,0.08);color:var(--green);">'+T('free')+'</span>'+
-        '</div>'+
-        '<div class="app-card-name">'+TApp(app,'name')+'</div>'+
-        '<div class="app-card-desc">'+TApp(app,'desc')+'</div>'+
-        '<div class="app-card-footer">'+
-          '<div class="app-card-meta">'+ratingHtml+'</div>'+
-          '<span class="app-card-btn" style="background:'+app.btnColor+';color:'+app.btnTextColor+';">'+
-            (app.type==='free' ? T('openApp') : T('comingSoon'))+' ›'+
-          '</span>'+
-        '</div>'+
-      '</div>';
-    grid.appendChild(card);
-  });
+function searchApps(q){
+  var ws = q.split(/[^\p{L}\p{N}+]+/u).filter(Boolean);
+  var res = APPS.filter(function(a){ return ws.every(function(w){ return appSearchText(a).includes(w); }); });
+  // התאמה בשם עולה למעלה
+  var inName = function(a){ return ws.every(function(w){ return Object.values(a.name).join(' ').toLowerCase().includes(w); }) ? 0 : 1; };
+  res.sort(function(a,b){ return inName(a)-inName(b); });
+  // לא נמצאה התאמה מילולית? נסטי מנסה להבין את הכוונה
+  if(!res.length && ws.length && window.AppNestGuide) res = (AppNestGuide.understand(q).all||[]).map(appById).filter(Boolean);
+  return res;
 }
 
 /* ════════════════════════════════
-   MODAL
+   RENDER
 ════════════════════════════════ */
-function heroImg(app){
-  // תמונת דף הבית של האפליקציה; אם היא לא נטענת, רואים את הסמל שמתחתיה
-  return app.heroImg ? '<img class="hero-img" src="'+app.heroImg+'" width="560" height="420" alt="'+TApp(app,'name').replace(/"/g,'&quot;')+'" loading="lazy" onerror="this.remove()">' : '';
+function coverSrc(app){ return COVERS.includes(app.id) ? 'pics-cover/'+app.id+'.webp' : app.heroImg; }
+function coverHtml(app, lazy){
+  // אם התמונה לא נטענת, רואים את הסמל שמתחתיה
+  var s = coverSrc(app);
+  return '<span aria-hidden="true">'+app.emoji+'</span>'+(s ? '<img src="'+s+'" width="560" height="420" alt="" '+(lazy?'loading="lazy" ':'')+'onerror="this.remove()">' : '');
 }
+function splitName(app){
+  var n = TApp(app,'name'), i = n.indexOf(' — ');
+  return i<0 ? [n, TApp(app,'cat').replace(/^[^\p{L}\p{N}]+/u,'')] : [n.slice(0,i), n.slice(i+3)];
+}
+function appUrl(id){ return '?app='+id; }
+function cardHtml(app, full){
+  var n = splitName(app), mine = (reviews[app.id]||[])[0];
+  return '<article class="card">'+
+    '<a class="card-main" href="'+appUrl(app.id)+'" data-app="'+app.id+'">'+
+      '<div class="cover" style="background:'+app.heroColor+'">'+coverHtml(app,true)+
+        (NEW_IDS.includes(app.id) ? '<span class="badge-new">'+T('newBadge')+'</span>' : '')+'</div>'+
+      '<div class="card-text"><div class="card-name"><bdi>'+esc(n[0])+'</bdi></div><div class="card-sub">'+esc(n[1])+'</div>'+
+        (full ? '<div class="card-desc">'+TApp(app,'desc')+'</div>' : '')+'</div>'+
+    '</a>'+
+    '<div class="card-foot"><span class="card-meta'+(mine?' mine':'')+'">'+(mine ? T('myRating')+' ★ '+mine.stars : T('free'))+'</span>'+
+      '<a class="card-open" href="'+app.url+'" target="_blank" rel="noopener" aria-label="'+esc(T('open')+' '+n[0])+'">'+T('open')+'</a></div>'+
+  '</article>';
+}
+document.addEventListener('click', function(e){
+  var a = e.target.closest('[data-app]');
+  if(!a || e.ctrlKey || e.metaKey || e.shiftKey) return;
+  e.preventDefault(); openAppById(a.dataset.app);
+});
+
+function renderComb(){
+  $('comb').innerHTML = COMB.map(function(c){
+    var app = appById(c[0]); if(!app) return '';
+    return '<button class="hexa" data-app="'+app.id+'" style="left:'+c[1]+'px;top:'+(c[2]+34)+'px" aria-label="'+esc(TApp(app,'name'))+'"><span style="background:#111 url('+coverSrc(app)+') no-repeat '+c[3]+'"></span></button>';
+  }).join('');
+}
+function renderChips(active){
+  var list = [['home',T('home')],['new',T('newest')]].concat(GROUPS.map(function(g){ return [g.id, g.name[curLang]]; }), [['all',T('allApps')]]);
+  $('chips').innerHTML = list.map(function(c){ return '<button class="chip'+(c[0]===active?' active':'')+'"'+(c[0]===active?' aria-current="true"':'')+' data-view="'+c[0]+'">'+c[1]+'</button>'; }).join('');
+  var row = $('chips'), on = row.querySelector('.active');
+  if(on){ var r = on.getBoundingClientRect(), w = row.getBoundingClientRect(); row.scrollLeft += r.left + r.width/2 - (w.left + w.width/2); }
+}
+document.addEventListener('click', function(e){ var b = e.target.closest('[data-view]'); if(b) setView(b.dataset.view); });
+
+var ARROW = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3l5 5-5 5"/></svg>';
+function shelfHtml(id, name, ids){
+  return '<section class="shelf"><div class="shelf-head"><h2 class="shelf-title">'+name+'</h2>'+
+    '<button class="show-all" data-view="'+id+'" aria-label="'+esc(T('showAll')+' — '+name)+'">'+T('showAll')+' ('+ids.length+')</button>'+
+    '<div class="arrows"><button class="arrow" onclick="slide(this,-1)" aria-label="'+T('prev')+'"><span style="display:grid;transform:scaleX(-1)">'+ARROW+'</span></button><button class="arrow" onclick="slide(this,1)" aria-label="'+T('next')+'">'+ARROW+'</button></div>'+
+    '</div><div class="shelf-row">'+ids.map(function(i){ return cardHtml(appById(i)); }).join('')+'</div></section>';
+}
+function slide(btn, d){
+  var row = btn.closest('.shelf').querySelector('.shelf-row');
+  row.scrollBy({left: d*(LANGS[curLang].dir==='rtl'?-1:1)*row.clientWidth*.8, behavior:'smooth'});
+}
+function renderApps(){
+  var box = $('apps'), q = $('searchInput').value.toLowerCase().trim();
+  $('searchClear').style.display = q ? 'block' : 'none';
+  var title, list;
+  if(q){ list = searchApps(q); title = T('results'); }
+  else if(curPicks){ list = curPicks.ids.map(appById).filter(Boolean); title = '🧭 '+T('nestyPicks')+esc(curPicks.label); }
+  else if(curCat){ list = APPS.filter(function(a){ return a.category===curCat; }); title = {game:T('catGames'),edu:T('catEdu'),app:T('catApps'),tool:T('catTools'),business:T('catBiz'),party:T('catParty')}[curCat]||T('allApps'); }
+  else if(view==='all'){ list = APPS; title = T('allApps'); }
+  else if(view==='new'){ list = NEW_IDS.map(appById); title = T('newest'); }
+  else {
+    var g = GROUPS.find(function(x){ return x.id===view; });
+    if(g){ list = g.ids.map(appById); title = g.name[curLang]; }
+  }
+  renderChips(q||curPicks||curCat ? '' : view);
+  if(!list){
+    box.innerHTML = (NEW_IDS.length ? shelfHtml('new',T('newest'),NEW_IDS) : '')+GROUPS.filter(function(g){ return g.ids.length; }).map(function(g){ return shelfHtml(g.id,g.name[curLang],g.ids); }).join('');
+    return;
+  }
+  box.innerHTML = '<div class="shelf-head"><h2 class="shelf-title">'+title+' ('+list.length+')</h2><button class="show-all" data-view="home">'+T('backHome')+'</button></div>'+
+    '<div class="apps-grid">'+(list.length ? list.map(function(a){ return cardHtml(a,true); }).join('') : '<div class="no-results">'+T('noResults')+'</div>')+'</div>';
+}
+
+/* ════════════════════════════════
+   APP WINDOW
+════════════════════════════════ */
+function openModal(app){
+  if(openId===app.id) return;
+  lastFocus = document.activeElement;
+  nav({view:view,app:app.id}, appUrl(app.id));
+  showModal(app);
+}
+function openAppById(id){ var app = appById(id); if(app) openModal(app); }
+function showModal(app){
+  openId = app.id; fillModal(app);
+  $('appModal').classList.add('on'); document.body.classList.add('modal-on');
+  $('modalBox').scrollTop = 0;
+  $('modalBox').querySelector('.modal-close').focus({preventScroll:true});
+}
+function fillModal(app){
+  var n = TApp(app,'name');
+  var mine = (reviews[app.id]||[])[0];
+  var shots = app.screenshots.map(function(s,i){
+    return '<button type="button" class="shot'+(s.w>s.h?' wide':'')+'" onclick="openShot(\''+app.id+'\','+i+')" aria-label="'+esc(n)+' '+(i+1)+'"><img src="'+s.src+'" width="'+s.w+'" height="'+s.h+'" alt="" loading="lazy"></button>';
+  }).join('');
+  $('modalBox').innerHTML =
+    '<button class="modal-close" onclick="closeModal()" aria-label="'+T('close')+'">✕</button>'+
+    '<div class="modal-top">'+
+      '<div class="modal-cover" style="background:'+app.heroColor+'">'+coverHtml(app)+'</div>'+
+      '<div class="modal-info"><h2 class="modal-name" id="modalName">'+esc(n)+'</h2>'+
+        '<div class="modal-meta">'+TApp(app,'cat')+' · '+T('free')+'</div>'+
+        '<div class="modal-actions"><a class="modal-btn-main" href="'+app.url+'" target="_blank" rel="noopener">'+T('openApp')+'</a>'+
+        '<button class="modal-btn-sec" onclick="shareApp(\''+app.id+'\')">'+T('shareApp')+'</button></div></div>'+
+    '</div>'+
+    '<div class="modal-body">'+
+      '<div class="modal-desc">'+TApp(app,'desc')+'</div>'+
+      (shots ? '<h3 class="modal-section-title">'+T('screenshots')+'</h3><div class="screenshots-row">'+shots+'</div>' : '')+
+      '<h3 class="modal-section-title">'+T('features')+'</h3>'+
+      '<ul class="feature-list">'+app.features.map(function(f){ return '<li><span aria-hidden="true">'+f.icon+'</span><span>'+(f[curLang]||f.en)+'</span></li>'; }).join('')+'</ul>'+
+      '<div class="rate-box"><h3 class="modal-section-title">'+T('rateThis')+'</h3>'+
+        '<div class="star-btns" id="starBtns_'+app.id+'">'+[1,2,3,4,5].map(function(i){ return '<button class="star-btn'+(mine&&i<=mine.stars?' lit':'')+'" onclick="selectStar(\''+app.id+'\','+i+')" aria-label="'+i+'/5">★</button>'; }).join('')+'</div>'+
+        '<div class="review-form"><textarea class="review-input" id="reviewText_'+app.id+'" placeholder="'+esc(T('writeReview'))+'" aria-label="'+esc(T('writeReview'))+'" rows="2"></textarea>'+
+        '<button class="review-submit" onclick="submitReview(\''+app.id+'\')">'+T('submitReview')+'</button></div>'+
+        '<p class="small" style="margin-top:8px">'+T('rateLocal')+'</p>'+
+        (mine ? '<div class="review-item"><div class="review-stars">'+'★'.repeat(mine.stars)+'☆'.repeat(5-mine.stars)+'</div>'+(mine.text?'<div>'+esc(mine.text)+'</div>':'')+'<div class="review-date">'+esc(mine.date)+'</div></div>' : '')+
+      '</div>'+
+    '</div>';
+}
+function closeModal(){ if(openId) history.back(); }
+function hideModal(){
+  if(!openId) return;
+  openId = null;
+  $('appModal').classList.remove('on'); document.body.classList.remove('modal-on');
+  if(lastFocus && lastFocus.isConnected) lastFocus.focus({preventScroll:true});
+}
+function closeModalIfOverlay(e){ if(e.target===$('appModal')) closeModal(); }
+
 var shotApp = null, shotIdx = 0;
 function openShot(id, i){
-  shotApp = APPS.find(function(a){ return a.id===id; }); shotIdx = i;
-  var b = document.getElementById('shotBig');
+  shotApp = appById(id); shotIdx = i;
+  var b = $('shotBig');
   if(!b){
     b = document.createElement('div'); b.id='shotBig'; b.className='shot-big';
     b.innerHTML='<img alt=""><button class="sb-p" aria-label="previous">‹</button><button class="sb-n" aria-label="next">›</button><button class="sb-x" aria-label="close">✕</button>';
@@ -2887,190 +2839,68 @@ function openShot(id, i){
     };
     document.body.appendChild(b);
   }
-  stepShot(0); history.pushState({s:1},''); b.classList.add('on');
+  stepShot(0); nav({view:view,app:id,shot:1}, appUrl(id)); b.classList.add('on');
 }
 function stepShot(d){
   var n = shotApp.screenshots.length; shotIdx = (shotIdx+d+n)%n;
-  var b = document.getElementById('shotBig');
+  var b = $('shotBig');
   b.querySelector('img').src = shotApp.screenshots[shotIdx].src;
   b.querySelector('.sb-p').style.display = b.querySelector('.sb-n').style.display = n>1 ? '' : 'none';
 }
+function closeShot(){ if($('shotBig').classList.contains('on')) history.back(); }
 document.addEventListener('keydown', function(e){
-  var b = document.getElementById('shotBig'), on = b && b.classList.contains('on');
+  var b = $('shotBig'), on = b && b.classList.contains('on');
   if(e.key==='Escape'){ if(on) closeShot(); else closeModal(); }
   else if(on && e.key==='ArrowLeft') stepShot(-1);
   else if(on && e.key==='ArrowRight') stepShot(1);
+  else if(e.key==='Tab' && openId && !on){
+    var f = $('modalBox').querySelectorAll('button,a,textarea'), first = f[0], last = f[f.length-1];
+    if(e.shiftKey && document.activeElement===first){ e.preventDefault(); last.focus(); }
+    else if(!e.shiftKey && document.activeElement===last){ e.preventDefault(); first.focus(); }
+  }
 });
-
-function openModal(app){
-  var box = document.getElementById('modalBox');
-  var appReviews = reviews[app.id] || [];
-
-  var featsHtml = app.features.map(function(f){
-    return '<div class="feature-item"><span>'+f.icon+'</span><span>'+( f[curLang]||f.en )+'</span></div>';
-  }).join('');
-
-  var hasRealShots = app.screenshots.length > 0;
-  var screensHtml = app.screenshots.map(function(s,i){
-    return '<button type="button" class="shot'+(s.w>s.h?' wide':'')+'" onclick="openShot(\''+app.id+'\','+i+')" aria-label="'+TApp(app,'name')+' '+(i+1)+'"><img src="'+s.src+'" width="'+s.w+'" height="'+s.h+'" alt="" loading="lazy"></button>';
-  }).join('');
-
-  var reviewsHtml = appReviews.map(function(r){
-    return '<div class="review-item">'+
-      '<div class="review-stars">'+'★'.repeat(r.stars)+'☆'.repeat(5-r.stars)+'</div>'+
-      (r.text ? '<div class="review-text">'+String(r.text).replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</div>' : '')+
-      '<div class="review-date">'+r.date+'</div>'+
-    '</div>';
-  }).join('');
-
-  var actionBtn = app.type==='coming'
-    ? '<div class="modal-btn-main" style="background:rgba(60,207,108,0.07);color:var(--green);border:1.5px solid rgba(60,207,108,0.2);cursor:default;text-align:center;">'+T('comingStoreBtn')+'</div>'
-    : '<a class="modal-btn-main" href="'+app.url+'" target="_blank" style="background:'+app.btnColor+';color:'+app.btnTextColor+';text-align:center;">🚀 '+T('openApp')+'</a>';
-
-  var notifySection = app.type==='coming'
-    ? '<div class="notify-bar"><input id="notifyEmail_'+app.id+'" placeholder="'+T('notifyPh')+'"><button class="notify-bar-btn" onclick="submitNotify(\''+app.id+'\')">'+T('notifyBtn')+'</button></div>'
-    : '';
-
-  box.innerHTML =
-    '<div class="modal-hero" style="background:'+app.heroColor+'">'+
-      '<span style="font-size:80px;">'+app.emoji+'</span>'+heroImg(app)+
-      '<button class="modal-close" onclick="closeModal()">✕</button>'+
-    '</div>'+
-    '<div class="modal-body">'+
-      '<div class="modal-tags">'+
-        '<span class="app-tag" style="background:'+app.tagColor+';color:'+app.tagTextColor+';font-size:11px;padding:4px 12px;">'+TApp(app,'tag')+'</span>'+
-        '<span class="app-tag" style="background:rgba(60,207,108,0.08);color:var(--green);font-size:11px;padding:4px 12px;">'+T('free')+'</span>'+
-        (app.badge==='new'?'<span class="app-tag" style="background:rgba(201,151,58,0.15);color:var(--gold2);font-size:11px;padding:4px 12px;">✨ New</span>':'')+
-      '</div>'+
-      '<div class="modal-name">'+TApp(app,'name')+'</div>'+
-      '<div class="modal-meta">'+
-        '<div class="modal-meta-item">🆓 '+T('free')+'</div>'+
-      '</div>'+
-      '<div class="modal-desc">'+TApp(app,'desc')+'</div>'+
-
-      '<div class="modal-section-title">'+T('features')+'</div>'+
-      '<div class="feature-list">'+featsHtml+'</div>'+
-
-      '<div class="modal-section-title">'+T('screenshots')+'</div>'+
-      '<div class="screenshots-row">'+screensHtml+'</div>'+
-      (hasRealShots ? '<div style="margin-bottom:20px;"></div>' : '<p style="font-size:11px;color:var(--text3);margin-bottom:20px;">'+T('screenshotsSoon')+'</p>')+
-
-      '<div class="ratings-section">'+
-        '<div class="modal-section-title">'+T('ratings')+'</div>'+
-        '<div class="rate-prompt">'+
-          '<p>'+T('rateThis')+'</p>'+
-          '<p style="font-size:11px;color:var(--text3);">'+T('rateLocal')+'</p>'+
-          '<div class="star-btns" id="starBtns_'+app.id+'">'+
-            [1,2,3,4,5].map(function(n){ return '<button class="star-btn" onclick="selectStar(\''+app.id+'\','+n+')">★</button>'; }).join('')+
-          '</div>'+
-          '<div style="display:flex;gap:8px;margin-top:10px;">'+
-            '<textarea class="review-input" id="reviewText_'+app.id+'" placeholder="'+T('writeReview')+'" rows="2"></textarea>'+
-            '<button class="review-submit" onclick="submitReview(\''+app.id+'\')">'+T('submitReview')+'</button>'+
-          '</div>'+
-        '</div>'+
-        (reviewsHtml ? '<div class="reviews-list">'+reviewsHtml+'</div>' : '')+
-      '</div>'+
-
-      notifySection+
-
-      '<div class="modal-actions" style="margin-top:16px;">'+
-        actionBtn+
-        '<button class="modal-btn-sec" onclick="shareApp(\''+app.id+'\')">🔗 '+T('shareApp')+'</button>'+
-      '</div>'+
-    '</div>';
-
-  if(!document.getElementById('appModal').classList.contains('on')) history.pushState({m:1},'');
-  document.getElementById('appModal').classList.add('on');
-  document.body.style.overflow='hidden';
-}
-
-function openAppById(id){
-  var app = APPS.find(function(a){ return a.id===id; });
-  if(app) openModal(app);
-}
-
-/* כפתור החזרה בטלפון: קודם סוגר תמונה מוגדלת, אחר כך את חלון האפליקציה */
-function closeShot(){ if(document.getElementById('shotBig').classList.contains('on')) history.back(); }
-window.addEventListener('popstate', function(){
-  var b = document.getElementById('shotBig');
-  if(b && b.classList.contains('on')) b.classList.remove('on');
-  else if(document.getElementById('appModal').classList.contains('on')) hideModal();
-});
-function closeModal(){
-  if(document.getElementById('appModal').classList.contains('on')) history.back();
-}
-function hideModal(){
-  document.getElementById('appModal').classList.remove('on');
-  document.body.style.overflow='';
-}
-function closeModalIfOverlay(e){
-  if(e.target===document.getElementById('appModal')) closeModal();
-}
 
 /* ════════════════════════════════
-   RATINGS
+   RATINGS (בשלב הזה נשמר רק במכשיר של המדרג)
 ════════════════════════════════ */
 var selectedStars = {};
 function selectStar(appId, n){
   selectedStars[appId] = n;
-  var btns = document.getElementById('starBtns_'+appId);
-  if(!btns) return;
-  btns.querySelectorAll('.star-btn').forEach(function(b,i){
-    b.classList.toggle('lit', i < n);
-  });
+  $('starBtns_'+appId).querySelectorAll('.star-btn').forEach(function(b,i){ b.classList.toggle('lit', i < n); });
 }
 function submitReview(appId){
-  var stars = selectedStars[appId] || 0;
-  if(!stars){ showToast(curLang==='he'?'בחר דירוג קודם ⭐':curLang==='ru'?'Выберите оценку ⭐':'Please select a rating ⭐'); return; }
-  var textEl = document.getElementById('reviewText_'+appId);
-  var text = textEl ? textEl.value.trim() : '';
-  var now = new Date();
-  reviews[appId] = [{stars:stars, text:text, date:now.toLocaleDateString()}];
+  var stars = selectedStars[appId] || ((reviews[appId]||[])[0]||{}).stars;
+  if(!stars){ showToast(T('pickStars')); return; }
+  reviews[appId] = [{stars:stars, text:$('reviewText_'+appId).value.trim(), date:new Date().toLocaleDateString()}];
   try{ localStorage.setItem('appnest_store_reviews', JSON.stringify(reviews)); }catch(e){}
-  renderApps();
-  var app = APPS.find(function(a){ return a.id===appId; });
-  showToast(curLang==='he'?'תודה על הדירוג! ⭐':curLang==='ru'?'Спасибо за оценку! ⭐':curLang==='ar'?'شكراً على تقييمك! ⭐':'Thanks for your review! ⭐');
-  setTimeout(function(){ if(app && document.getElementById('appModal').classList.contains('on')) openModal(app); }, 800);
+  showToast(T('thanksRate'));
+  renderApps(); if(openId===appId) fillModal(appById(appId));
 }
 
 /* ════════════════════════════════
-   NOTIFY
-════════════════════════════════ */
-function submitNotify(appId){
-  var el = document.getElementById('notifyEmail_'+appId);
-  if(!el || !el.value.includes('@')){ showToast(curLang==='he'?'הכנס מייל תקין':'Enter a valid email'); return; }
-  el.value = '';
-  showToast(T('notifyDone'));
-}
-
-/* ════════════════════════════════
-   SHARE
+   SHARE + TOAST
 ════════════════════════════════ */
 function shareApp(appId){
-  var app = APPS.find(function(a){ return a.id===appId; });
-  var url = 'https://appnest-store.pages.dev/';
-  var name = app ? TApp(app,'name') : 'AppNest';
-  if(navigator.share){ navigator.share({title:name, url:url}).catch(function(){}); return; }
-  if(navigator.clipboard) navigator.clipboard.writeText(url);
-  showToast(curLang==='he'?'קישור הועתק!':curLang==='ru'?'Ссылка скопирована!':curLang==='ar'?'تم نسخ الرابط!':'Link copied!');
+  var url = 'https://appnest-store.pages.dev/'+(SHARE_PAGES.includes(appId) ? 'a/'+appId : '?app='+appId);
+  if(navigator.share){ navigator.share({title:TApp(appById(appId),'name'), url:url}).catch(function(){}); return; }
+  if(navigator.clipboard) navigator.clipboard.writeText(url).then(function(){ showToast(T('copied')); }, function(){ showToast(url); });
+  else showToast(url);
 }
-
-/* ════════════════════════════════
-   TOAST
-════════════════════════════════ */
+var toastT;
 function showToast(msg){
-  var t = document.getElementById('toast');
-  t.textContent = msg;
-  t.classList.add('show');
-  setTimeout(function(){ t.classList.remove('show'); }, 2500);
+  var t = $('toast'); t.textContent = msg; t.classList.add('show');
+  clearTimeout(toastT); toastT = setTimeout(function(){ t.classList.remove('show'); }, 2500);
 }
 
 /* ════════════════════════════════
    INIT
 ════════════════════════════════ */
 document.addEventListener('DOMContentLoaded', function(){
-  renderApps();
-  applyLang();
+  showLang(firstLang());
+  // קישור ישיר לאפליקציה: ‎/?app=duonest — "חזרה" מחזירה לחנות ולא יוצאת מהאתר
+  var id = new URLSearchParams(location.search).get('app');
+  try{ history.replaceState({view:'home'},'',location.pathname+location.hash); }catch(e){ history.replaceState({view:'home'},''); }
+  if(id && appById(id)) openAppById(id);
 });
 </script>
 <button id="installBtn" style="display:none;position:fixed;bottom:18px;left:50%;transform:translateX(-50%);z-index:9999;background:linear-gradient(135deg,#e8c068,#c9973a);color:#080808;border:0;border-radius:30px;padding:13px 24px;font:800 15px Heebo,system-ui,sans-serif;box-shadow:0 8px 28px rgba(0,0,0,.55)">📲 <span id="installTxt">התקן את AppNest</span></button>

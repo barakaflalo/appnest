@@ -4,8 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>AppNest — Beta Testers</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800;900&family=Heebo:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="fonts/fonts.css">
 <style>
 *{box-sizing:border-box;margin:0;padding:0;}
 :root{
@@ -581,6 +580,7 @@ var selCats = [];
 function T(k){ return LANGS[curLang][k] || LANGS['en'][k] || k; }
 
 function setLang(lang){
+  try{ localStorage.setItem('appnest_store_lang', lang); }catch(e){}
   curLang = lang;
   var L = LANGS[lang];
   document.documentElement.lang = lang;
@@ -723,5 +723,6 @@ renderCats();
 applyLang();
 buildGuideLink();
 </script>
+<script>try{var sl=localStorage.getItem('appnest_store_lang'); if(sl && sl!=='he' && LANGS[sl]) setLang(sl);}catch(e){}</script>
 </body>
 </html>
