@@ -1,6 +1,6 @@
 /* AppNest store SW — network-first (the catalog changes often), offline fallback, own caches only,
    cleans "redirected" page responses (Cloudflare pretty URLs). */
-const CACHE='appnest-store-v5';
+const CACHE='appnest-store-v6';
 const FILES=['./','./manifest.json','./icon-192.png','./icon-512.png','./logo.svg','./guide.js','./fonts/fonts.css','./fonts/heebo-hebrew-wght-normal.woff2','./fonts/heebo-latin-wght-normal.woff2','./fonts/syne-latin-wght-normal.woff2'];
 function cleanNav(r){ if(!r||!r.redirected) return r; return r.blob().then(b=>new Response(b,{status:r.status,statusText:r.statusText,headers:r.headers})); }
 self.addEventListener('install',e=>{ e.waitUntil(caches.open(CACHE).then(c=>Promise.allSettled(FILES.map(p=>fetch(new Request(p,{cache:'reload'})).then(r=>{ if(r&&r.ok) return c.put(p,r); })))).then(()=>self.skipWaiting())); });
